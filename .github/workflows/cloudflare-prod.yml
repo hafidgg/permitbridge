@@ -53,7 +53,8 @@ jobs:
 
       - name: Guard - no noindex in the production build
         run: |
-          if grep -qi "x-robots-tag" public/_headers; then echo "public/_headers has X-Robots-Tag"; exit 1; fi
+          # Header lines only (indented "Name: value"); comment lines starting with # are ignored.
+          if grep -qiE '^[[:space:]]+x-robots-tag[[:space:]]*:' public/_headers; then echo "public/_headers has X-Robots-Tag"; exit 1; fi
           if grep -qi "nofollow" .next/routes-manifest.json; then echo "routes manifest has nofollow"; exit 1; fi
           echo "no preview noindex in this build"
 
