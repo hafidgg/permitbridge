@@ -1,0 +1,90 @@
+name: Cloudflare production (workers.dev)
+
+# Builds and deploys the PRODUCTION Worker "permitbridge" (wrangler.jsonc) to *.workers.dev only: wrangler.jsonc
+# has no routes / custom domains, and this workflow never touches DNS. Manual dispatch only, from cloudflare-prod.
+# No PREVIEW_NOINDEX and no noindex step: production must not send X-Robots-Tag noindex.
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Create the production R2 bucket if missing and deploy to workers.dev"
+        type: boolean
+        default: false
+
+concurrency:
+  group: cloudflare-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/cloudflare-prod'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      # NEXT_PUBLIC_GA_MEASUREMENT_ID deliberately not passed: production (Vercel) does not set it.
+      NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run lint
+
+      - name: Copy Cloudflare static-asset headers into public/
+        run: |
+          cp cloudflare/_headers public/_headers
+          cat public/_headers
+
+      # Runs `npm run build` (prebuild + next build + postbuild checks) and fails on any of them.
+      - name: OpenNext Cloudflare build (production)
+        run: |
+          unset PREVIEW_NOINDEX
+          npx opennextjs-cloudflare build
+
+      - name: Guard - no noindex in the production build
+        run: |
+          if grep -qi "x-robots-tag" public/_headers; then echo "public/_headers has X-Robots-Tag"; exit 1; fi
+          if grep -qi "nofollow" .next/routes-manifest.json; then echo "routes manifest has nofollow"; exit 1; fi
+          echo "no preview noindex in this build"
+
+      # No Cloudflare credentials needed: --dry-run only bundles locally.
+      - name: Record bundle size
+        run: |
+          { du -sh .open-next .open-next/assets .open-next/server-functions 2>/dev/null || true; } | tee bundle-size.txt
+          npx wrangler deploy --dry-run --outdir .open-next/dry-run 2>&1 | tee -a bundle-size.txt
+          grep -i "total upload" bundle-size.txt || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-size-prod
+          path: bundle-size.txt
+          if-no-files-found: error
+
+      - name: Ensure production R2 incremental-cache bucket exists
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if npx wrangler r2 bucket list | grep -q "permitbridge-inc-cache"; then
+            echo "bucket exists"
+          else
+            npx wrangler r2 bucket create permitbridge-inc-cache
+          fi
+
+      - name: Deploy to workers.dev
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx opennextjs-cloudflare deploy
