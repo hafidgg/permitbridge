@@ -1,0 +1,48 @@
+// Cloudflare Workers config for the PRODUCTION OpenNext build (branch cloudflare-prod).
+// No "routes" / custom domains: until the cutover (docs/cloudflare-cutover.md section 6) the Worker is reachable
+// only on permitbridge.<account>.workers.dev. Separate from the preview Worker, bucket and Durable Object.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "permitbridge",
+  "main": ".open-next/worker.js",
+  // >= 2025-05-05 per OpenNext known-issues (FinalizationRegistry).
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "permitbridge"
+    }
+  ],
+  // ISR (revalidate = 3600): R2 incremental cache + Durable Object revalidation queue, as OpenNext requires
+  // for time-based revalidation. No tag cache: the app calls no revalidateTag/revalidatePath.
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "permitbridge-inc-cache"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler"
+      }
+    ]
+  },
+  // First migration of this (new) Worker; it does not share Durable Object state with permitbridge-preview.
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DOQueueHandler"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
