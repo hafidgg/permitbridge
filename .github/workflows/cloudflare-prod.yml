@@ -25,8 +25,12 @@ jobs:
     timeout-minutes: 45
     env:
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
-      # NEXT_PUBLIC_GA_MEASUREMENT_ID deliberately not passed: production (Vercel) does not set it.
-      NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+      # Match Vercel production: it sets NEXT_PUBLIC_GA_MEASUREMENT_ID to the GTM container ID
+      # (gtag/js?id=GTM-MQ78NGXJ) and does NOT set NEXT_PUBLIC_GTM_ID, so no gtm.js snippet or
+      # <noscript> iframe is rendered. Keep NEXT_PUBLIC_GTM_ID out of this env block.
+      # Read from the prod-only repo variable PROD_GA_MEASUREMENT_ID (not
+      # vars.NEXT_PUBLIC_GA_MEASUREMENT_ID) so cloudflare-preview.yml never picks up the real container.
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PROD_GA_MEASUREMENT_ID }}
     steps:
       - uses: actions/checkout@v4
 
