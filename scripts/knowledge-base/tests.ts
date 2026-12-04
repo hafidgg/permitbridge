@@ -11,6 +11,8 @@
  */
 import fs from "node:fs";
 import { isTradeTransferPublishable } from "../../lib/knowledge-base/trade-transfer-gate";
+import { getAllGuides } from "../../lib/guides";
+import { tradeHubDescription } from "../../lib/trade-state-meta";
 import path from "node:path";
 import type { ProfessionStateFacts, SourceRecord, VerifiedField } from "../../types/knowledge-base";
 import { loadAllSources, recomputeSourceUsage } from "../../lib/knowledge-base/sources";
@@ -6112,6 +6114,38 @@ await test("[PERMANENT] trade state summary pages and every surface listing them
       const dir = path.join(process.cwd(), "data", "transfers", prof);
       const passing = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf-8"))).filter((r) => r.toState === to && isTradeTransferPublishable(r, resolve).publishable);
       assert(passing.length >= 1, `/${prof}/${to} has no publishable pair and would be an empty, noindexed page`);
+    }
+  }
+});
+
+await test("meta lengths: groups changed in the 2026-12 meta audit (titles <=60, descriptions 120-160)", () => {
+  const inDesc = (s: string | undefined) => !!s && s.length >= 120 && s.length <= 160;
+  const guides = getAllGuides();
+  const guide = (slug: string) => guides.find((g) => g.slug === slug);
+  for (const slug of ["texas-plumbing-license-tsbpe", "california-plumbing-license-c36", "journeyman-electrician-license-reciprocity", "iowa-electrical-license-out-of-state"]) {
+    const t = guide(slug)?.metaTitle;
+    assert(!!t && t.length <= 60, `${slug}: metaTitle missing or over 60 chars (${t?.length})`);
+  }
+  for (const slug of ["texas-plumbing-license-tsbpe", "california-plumbing-license-c36", "illinois-rn-license-by-endorsement"]) {
+    assert(inDesc(guide(slug)?.description), `${slug}: description outside 120-160 chars (${guide(slug)?.description.length})`);
+  }
+  for (const p of ["electrician", "contractor"]) {
+    const d: string | undefined = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "professions", `${p}.json`), "utf-8")).metaDescription;
+    assert(inDesc(d), `/profession/${p}: metaDescription outside 120-160 chars (${d?.length})`);
+  }
+  // Hubs: same pair selection as the summary pages (lib/trade-state-summary.ts imports "server-only").
+  const allSources = loadAllSources();
+  const resolve = (u: string) => allSources.find((x) => x.website === u);
+  const stateName = (slug: string): string => JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "states", `${slug}.json`), "utf-8")).name;
+  const label = { "hvac-technician": { article: "an", noun: "HVAC contractor" }, plumber: { article: "a", noun: "plumbing" } } as const;
+  for (const prof of ["hvac-technician", "plumber"] as const) {
+    const dir = path.join(process.cwd(), "data", "transfers", prof);
+    for (const to of ["california", "florida", "ohio", "texas"]) {
+      const origins = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf-8")))
+        .filter((r) => r.toState === to && isTradeTransferPublishable(r, resolve).publishable)
+        .map((r) => stateName(r.fromState));
+      const d = tradeHubDescription({ ...label[prof], destination: stateName(to), origins });
+      assert(inDesc(d), `/${prof}/${to}: hub description outside 120-160 chars (${d.length})`);
     }
   }
 });

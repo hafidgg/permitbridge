@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!isKnownGuide(slug)) return {};
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
-  return buildMetadata({ title: guide.title, description: guide.description, path: `/guides/${guide.slug}` });
+  return buildMetadata({ title: guide.metaTitle ?? guide.title, description: guide.description, path: `/guides/${guide.slug}` });
 }
 
 export default async function GuideDetailPage({ params }: { params: Promise<{ slug: string }> }) {

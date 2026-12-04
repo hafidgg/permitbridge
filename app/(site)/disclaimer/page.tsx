@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Disclaimer",
-  description: `Important information about the limitations of licensing data on ${SITE_NAME}.`,
+  description: `${SITE_NAME} is not official government information or legal or professional advice. Always verify directly with the licensing board; no guarantee of accuracy.`,
   path: "/disclaimer",
 });
 
