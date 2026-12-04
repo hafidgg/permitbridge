@@ -5,6 +5,7 @@
   "category": "Skilled Trades",
   "icon": "zap",
   "description": "How to transfer an electrician license between US states.",
+  "metaDescription": "Electrician license reciprocity in Colorado, Virginia, Texas, Arkansas, Minnesota, Utah, Wyoming and Iowa, with Journeyman and Master tiers sourced separately.",
   "longDescription": "Electricians are licensed state by state, and each state sets its own license levels and reciprocity terms. PermitBridge publishes an electrician transfer page only after checking the requirements against the licensing board's own source.",
   "averageTransferDays": [
     21,

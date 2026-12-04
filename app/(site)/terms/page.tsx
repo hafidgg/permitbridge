@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Service",
-  description: `The terms that govern your use of ${SITE_NAME}.`,
+  description: `${SITE_NAME} terms: no professional or legal advice, accuracy of information, third-party links, limitation of liability and changes to these terms.`,
   path: "/terms",
 });
 

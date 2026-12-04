@@ -6,7 +6,7 @@ import { Mail, Flag, Handshake } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us",
-  description: `Get in touch with the ${SITE_NAME} team — corrections, partnerships, or general questions.`,
+  description: `Contact ${SITE_NAME} to report an error on a licensing page, ask about partnerships or send a general question. Tell us which page and what changed.`,
   path: "/contact",
 });
 

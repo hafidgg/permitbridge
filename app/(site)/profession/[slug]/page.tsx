@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!profession) return {};
   return buildMetadata({
     title: `${profession.name} Reciprocity & Transfer Requirements by State`,
-    description: profession.description,
+    description: profession.metaDescription ?? profession.description,
     path: `/profession/${profession.slug}`,
   });
 }
