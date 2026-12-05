@@ -46,7 +46,7 @@ export interface TradeStateSummary {
   destination: State;
   pairs: TradeSummaryPair[];
   /** The destination's route, only when every passing pair agrees on it; otherwise null and rows carry their own. */
-  shared: { pathway: PathwayType; feeUsd: number | null; examRequired: boolean; minimumYearsLicensed: number; source: SourceRecord } | null;
+  shared: { pathway: PathwayType; feeUsd: number | null; examRequired: boolean; minimumYearsLicensed: number; minimumYearsExperience: number; source: SourceRecord } | null;
   /** Origin states whose pair was researched but is blocked on an official answer from the board. */
   pendingOrigins: Array<{ origin: State; board: string; question: string }>;
   sharedSteps: SharedStep[];
@@ -132,7 +132,7 @@ export function getTradeStateSummary(profession: TradeSummaryProfession, destina
   const agree =
     first &&
     pairs.every(
-      (p) => p.rule.pathway === first.rule.pathway && p.rule.feeUsd === first.rule.feeUsd && p.rule.examRequired === first.rule.examRequired && p.rule.minimumYearsLicensed === first.rule.minimumYearsLicensed && p.source.id === first.source.id
+      (p) => p.rule.pathway === first.rule.pathway && p.rule.feeUsd === first.rule.feeUsd && p.rule.examRequired === first.rule.examRequired && p.rule.minimumYearsLicensed === first.rule.minimumYearsLicensed && (p.rule.minimumYearsExperience ?? 0) === (first.rule.minimumYearsExperience ?? 0) && p.source.id === first.source.id
     );
 
   const covered = new Set(pairs.map((p) => p.origin.slug));
@@ -146,7 +146,7 @@ export function getTradeStateSummary(profession: TradeSummaryProfession, destina
     profession,
     destination,
     pairs,
-    shared: agree ? { pathway: first.rule.pathway, feeUsd: first.rule.feeUsd, examRequired: first.rule.examRequired, minimumYearsLicensed: first.rule.minimumYearsLicensed, source: first.source } : null,
+    shared: agree ? { pathway: first.rule.pathway, feeUsd: first.rule.feeUsd, examRequired: first.rule.examRequired, minimumYearsLicensed: first.rule.minimumYearsLicensed, minimumYearsExperience: first.rule.minimumYearsExperience ?? 0, source: first.source } : null,
     pendingOrigins,
     sharedSteps,
     boardProcedure,
