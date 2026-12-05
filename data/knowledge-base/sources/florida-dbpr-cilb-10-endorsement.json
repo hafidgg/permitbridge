@@ -11,11 +11,11 @@
   "sourceType": "official-board",
   "official": true,
   "authorityLevel": "authoritative",
-  "authorityRationale": "DBPR CILB 10, 'Endorsement as Certified Contractor' (s. 489.115(3), F.S.), the form incorporated by reference in Rule 61-35.010, F.A.C., served from Florida's official administrative-rules site (flrules.org, Florida Department of State). Read directly 2026-10-01: header names DBPR / CILB; Options A-C endorsement criteria present.",
+  "authorityRationale": "DBPR CILB 10, 'Endorsement as Certified Contractor' (s. 489.115(3), F.S.), the form incorporated by reference in Rule 61-35.010, F.A.C., served from Florida's official administrative-rules site (flrules.org, Florida Department of State). Read directly 2026-10-01: header names DBPR / CILB; Options A-C endorsement criteria present. Re-read 2026-12-05 (file byte-identical to the 2026-12-04 download): the checklist states 'Fee: $350 for Endorsement application. Make check payable to the Florida Department of Business and Professional Regulation.'",
   "specificity": "profession-specific",
   "reliabilityScore": 0.9,
-  "reliabilityRationale": "Official primary document from the licensing agency itself, verified by direct read on 2026-10-01.",
+  "reliabilityRationale": "Official primary document from the licensing agency itself, verified by direct read on 2026-12-05.",
   "lastCrawl": null,
-  "lastManualVerification": "2026-10-01",
+  "lastManualVerification": "2026-12-05",
   "fieldsUsingThisSource": 0
 }
