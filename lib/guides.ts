@@ -136,7 +136,7 @@ export function getAllGuides(): GuideSummary[] {
       title: "Iowa Electrical License for Out-of-State Electricians: Agreements, Rules and Fees",
       metaTitle: "Iowa Electrical License for Out-of-State Electricians",
       description:
-        "Iowa Electrical Examining Board: the 13 reciprocal agreements, rule 481—401 conditions including 16,000 hours or apprenticeship, the testing route, fees and continuing education.",
+        "Iowa Electrical Examining Board: 13 reciprocal agreements, rule 481—401 conditions including 16,000 hours or apprenticeship, the testing route and fees.",
       category: "State Guide",
       publishedAt: "2026-11-20",
       updatedAt: "2026-11-20",
