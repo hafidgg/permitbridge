@@ -79,13 +79,13 @@ export function getAllGuides(): GuideSummary[] {
     },
     {
       slug: "hvac-license-reciprocity-by-state",
-      title: "HVAC License Reciprocity: What Four State Documents Say",
+      title: "HVAC License Reciprocity by State: TX, CA, FL, OH Compared",
       description:
-        "What official documents from Texas, California, Florida and Ohio say about reciprocity for HVAC and air-conditioning licenses: the states each one names and what applicants must submit.",
+        "Texas ACR reciprocity names Georgia and South Carolina, CSLB maps Arizona and Nevada classes to C-20, Florida has CILB 10 endorsement, and seven Ohio forms.",
       category: "Fundamentals",
       publishedAt: "2026-10-30",
-      updatedAt: "2026-10-30",
-      readingMinutes: 5,
+      updatedAt: "2026-12-05",
+      readingMinutes: 9,
       searchKeywords: ["HVAC", "air conditioning", "ACR", "C-20", "reciprocity", "CILB", "endorsement"],
       linkedFrom: [
         "/profession/hvac-technician",
