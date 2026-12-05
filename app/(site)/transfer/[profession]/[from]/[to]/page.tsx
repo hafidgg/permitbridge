@@ -24,6 +24,7 @@ import { buildMetadata, articleJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PairNotesSection } from "@/components/content/PairNotesSection";
 import { getPairNotes } from "@/lib/pair-notes";
+import { transferMetaDescription } from "@/lib/transfer-meta";
 
 interface TransferParams {
   profession: string;
@@ -57,7 +58,18 @@ export async function generateMetadata({ params }: { params: Promise<TransferPar
   const { profession, from, to, rule } = data;
   return buildMetadata({
     title: `${profession.shortName} License: Transfer From ${from.name} to ${to.name}`,
-    description: `${rule.pathwayLabel} — ${rule.examRequired ? "exam required" : "no exam required"}, ${rule.processingDaysSourced ? `est. ${rule.estimatedProcessingDays[0]}-${rule.estimatedProcessingDays[1]} days` : "processing time not published by the board"}${rule.feeUsd !== null ? `, ${rule.feeUsd} USD fee` : ""}. Full step-by-step guide for ${inSentence(profession.shortName)}s moving from ${from.name} to ${to.name}.`,
+    description: transferMetaDescription({
+      profession: profession.slug,
+      professionShortName: profession.shortName,
+      fromSlug: from.slug,
+      toSlug: to.slug,
+      fromName: from.name,
+      toName: to.name,
+      pathwayLabel: rule.pathwayLabel,
+      examRequired: rule.examRequired,
+      feeUsd: rule.feeUsd,
+      officialSourceName: rule.officialSourceName,
+    }),
     path: `/transfer/${profession.slug}/${from.slug}/${to.slug}`,
     // Content-trust hardening: only pages whose sourceUrl is a registered,
     // authoritative, jurisdiction-matched SourceRecord are indexable — see

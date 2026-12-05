@@ -13,6 +13,8 @@ export interface ProfessionSummary {
   category: string;
   icon: string;
   description: string;
+  /** Meta description only (<title>/meta tags). Falls back to description. */
+  metaDescription?: string;
 }
 
 export interface Profession extends ProfessionSummary {
@@ -146,6 +148,8 @@ export interface TransferRule {
 export interface GuideSummary {
   slug: string;
   title: string;
+  /** <title> only (<=60 chars). H1, breadcrumbs, feed, llms.txt and search keep `title`. */
+  metaTitle?: string;
   description: string;
   category: string;
   publishedAt: string;

@@ -12,6 +12,7 @@ import { getTradeStateNotes } from "@/lib/trade-state-notes";
 import { SourceList } from "@/components/trade-state/SourceList";
 import { RelatedGuides } from "@/components/content/RelatedGuides";
 import { getSourceByUrl } from "@/lib/knowledge-base/transfer-rule-data";
+import { tradeHubDescription } from "@/lib/trade-state-meta";
 import type { PathwayType } from "@/types";
 
 const PROFESSION_LABEL: Record<TradeSummaryProfession, { title: string; noun: string; article: string }> = {
@@ -32,9 +33,8 @@ function titleFor(s: TradeStateSummary): string {
 }
 
 function descriptionFor(s: TradeStateSummary): string {
-  const origins = s.pairs.map((p) => p.origin.name).join(", ");
-  const route = s.shared ? `${PATHWAY_SUMMARY[s.shared.pathway]}, ${s.shared.feeUsd !== null ? `${formatUsd(s.shared.feeUsd)} in fees, ` : ""}${s.shared.examRequired ? "exam required" : "no exam"}. ` : "";
-  return `Transferring an existing ${PROFESSION_LABEL[s.profession].noun} license into ${s.destination.name}: ${route}Sourced from the ${s.destination.name} board, with details for licenses from ${origins}.`;
+  const label = PROFESSION_LABEL[s.profession];
+  return tradeHubDescription({ article: label.article, noun: label.noun, destination: s.destination.name, origins: s.pairs.map((p) => p.origin.name) });
 }
 
 export function tradeStateMetadata(profession: TradeSummaryProfession, state: string): Metadata {

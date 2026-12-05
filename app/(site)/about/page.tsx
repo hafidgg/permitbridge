@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, OPERATOR_NAME, SITE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Us",
-  description: `Learn why ${SITE_NAME} exists, how we research licensing rules, and who runs the site.`,
+  description: `Every fee, exam and processing-time requirement on ${SITE_NAME} comes from an official source linked on the page. What this site is not, and corrections.`,
   path: "/about",
 });
 
