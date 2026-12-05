@@ -96,6 +96,12 @@ export function TradeStateSummaryPage({ profession, state }: { profession: Trade
                     <dd className="font-semibold">{formatUsd(s.shared.feeUsd)}</dd>
                   </div>
                 )}
+                {s.shared.minimumYearsExperience > 0 && (
+                  <div>
+                    <dt className="text-muted-foreground">Minimum years of experience</dt>
+                    <dd className="font-semibold">{s.shared.minimumYearsExperience}</dd>
+                  </div>
+                )}
                 {s.shared.minimumYearsLicensed > 0 && (
                   <div>
                     <dt className="text-muted-foreground">Minimum years licensed</dt>
