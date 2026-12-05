@@ -88,6 +88,7 @@ TSBPE has a page titled "TSBPE Signs Reciprocal License Agreement with Louisiana
 - [Plumber license transfer from Florida to Texas](/transfer/plumber/florida/texas)
 - [Texas licensing overview](/state/texas)
 - [Plumber licensing by state](/profession/plumber)
+- [Plumbing license reciprocity by state: CA, TX, FL, OH](/guides/plumbing-license-reciprocity-by-state)
 - [How to request license verification](/guides/how-to-request-license-verification)
 
 ## Sources
