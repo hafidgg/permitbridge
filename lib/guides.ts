@@ -79,13 +79,13 @@ export function getAllGuides(): GuideSummary[] {
     },
     {
       slug: "hvac-license-reciprocity-by-state",
-      title: "HVAC License Reciprocity: What Four State Documents Say",
+      title: "HVAC License Reciprocity by State: TX, CA, FL, OH Compared",
       description:
-        "What official documents from Texas, California, Florida and Ohio say about reciprocity for HVAC and air-conditioning licenses: the states each one names and what applicants must submit.",
+        "Texas ACR reciprocity names Georgia and South Carolina, CSLB maps Arizona and Nevada classes to C-20, Florida has CILB 10 endorsement, and seven Ohio forms.",
       category: "Fundamentals",
       publishedAt: "2026-10-30",
-      updatedAt: "2026-10-30",
-      readingMinutes: 5,
+      updatedAt: "2026-12-05",
+      readingMinutes: 9,
       searchKeywords: ["HVAC", "air conditioning", "ACR", "C-20", "reciprocity", "CILB", "endorsement"],
       linkedFrom: [
         "/profession/hvac-technician",
@@ -155,6 +155,30 @@ export function getAllGuides(): GuideSummary[] {
       readingMinutes: 4,
       searchKeywords: ["nurse", "registered nurse", "RN", "Illinois", "IDFPR", "endorsement", "temporary permit", "Nursys"],
       linkedFrom: ["/profession/nurse", "/registered-nurse/georgia-to-illinois"],
+    },
+    {
+      slug: "plumbing-license-reciprocity-by-state",
+      title: "Plumbing License Reciprocity by State: CA, TX, FL, OH",
+      description:
+        "What CSLB, TSBPE, Florida's CILB and Ohio's OCILB publish for out-of-state plumbers: Arizona classes mapped to C-36, Louisiana, Option C, five Ohio forms.",
+      category: "Fundamentals",
+      publishedAt: "2026-12-05",
+      updatedAt: "2026-12-05",
+      readingMinutes: 9,
+      searchKeywords: ["plumber", "plumbing", "reciprocity", "transfer", "CSLB", "C-36", "TSBPE", "Louisiana", "CILB", "OCILB", "out-of-state"],
+      linkedFrom: ["/profession/plumber", "/plumber/california", "/plumber/florida", "/plumber/ohio", "/plumber/texas"],
+    },
+    {
+      slug: "florida-cilb-option-c-10-year-endorsement",
+      title: "Florida Plumbing & HVAC Reciprocity: CILB Option C",
+      description:
+        "Florida's CILB 32 reciprocity form has no plumbing or air-conditioning category. CILB 10 Option C: a license held 10 years, active within 2, and a $350 fee.",
+      category: "State Guide",
+      publishedAt: "2026-12-05",
+      updatedAt: "2026-12-05",
+      readingMinutes: 6,
+      searchKeywords: ["Florida", "CILB", "endorsement", "Option C", "10 years", "HVAC", "air conditioning", "plumbing", "reciprocity"],
+      linkedFrom: ["/hvac-technician/florida", "/plumber/florida"],
     },
   ];
 }

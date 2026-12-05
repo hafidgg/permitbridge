@@ -74,7 +74,8 @@ Confirm these with OCILB before you apply:
 - [Ohio licensing overview](/state/ohio)
 - [Ohio HVAC license reciprocity and transfer](/hvac-technician/ohio)
 - [Ohio plumber license reciprocity and transfer](/plumber/ohio)
-- [HVAC license reciprocity: what four state documents say](/guides/hvac-license-reciprocity-by-state)
+- [Plumbing license reciprocity by state: CA, TX, FL, OH](/guides/plumbing-license-reciprocity-by-state)
+- [HVAC license reciprocity by state: TX, CA, FL, OH compared](/guides/hvac-license-reciprocity-by-state)
 - [Reciprocity vs. endorsement vs. comity](/guides/reciprocity-vs-endorsement-vs-comity)
 - [How to request license verification](/guides/how-to-request-license-verification)
 

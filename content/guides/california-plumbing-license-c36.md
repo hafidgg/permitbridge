@@ -94,6 +94,7 @@ The page also covers the opposite direction: "If a California contractor wants t
 - [Plumber license transfer from California to Texas](/transfer/plumber/california/texas)
 - [California licensing overview](/state/california)
 - [Plumber licensing by state](/profession/plumber)
+- [Plumbing license reciprocity by state: CA, TX, FL, OH](/guides/plumbing-license-reciprocity-by-state)
 - [Reciprocity vs. endorsement vs. comity](/guides/reciprocity-vs-endorsement-vs-comity)
 
 ## Sources

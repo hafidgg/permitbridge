@@ -6236,6 +6236,44 @@ await test("meta: every /registered-nurse description claim matches its stored, 
   }
 });
 
+// Week-1 content batch (2026-12-05): every external link in these guides must be a registered official
+// source, the guide must state when it was last verified, and its meta must meet the title/description rules.
+const OFFICIAL_SOURCE_GUIDES = [
+  "florida-cilb-option-c-10-year-endorsement",
+  "plumbing-license-reciprocity-by-state",
+  "hvac-license-reciprocity-by-state",
+];
+
+await test("guides: week-1 guides link only to registered official sources and state a last-verified date", () => {
+  const official = new Set(loadAllSources().filter((s) => s.official === true).map((s) => s.website));
+  for (const slug of OFFICIAL_SOURCE_GUIDES) {
+    const body = fs.readFileSync(path.join(process.cwd(), "content", "guides", `${slug}.md`), "utf-8");
+    const urls = [...body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]!);
+    assert(urls.length > 0, `${slug} cites no external sources`);
+    for (const u of urls) assert(official.has(u), `${slug} links to ${u}, which is not a registered official source`);
+    assert(/Last verified: [A-Z][a-z]+ \d{1,2}, \d{4}/.test(body), `${slug} has no "Last verified:" line`);
+    assert(!/licence/i.test(body), `${slug} uses UK spelling "licence"`);
+  }
+});
+
+await test("guides: week-1 guide titles <=60 chars, descriptions 120-160 chars, no 7-word run shared with another guide description", () => {
+  const guides = getAllGuides();
+  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9$ ]/g, " ").split(/\s+/).filter(Boolean);
+  const longestRun = (a: string[], b: string[]) => { let best = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) { let k = 0; while (a[i + k] && a[i + k] === b[j + k]) k++; best = Math.max(best, k); } return best; };
+  for (const slug of OFFICIAL_SOURCE_GUIDES) {
+    const g = guides.find((x) => x.slug === slug);
+    assert(!!g, `${slug} missing from lib/guides.ts`);
+    const t = g!.metaTitle ?? g!.title;
+    assert(t.length <= 60, `${slug} title is ${t.length} chars`);
+    assert(g!.description.length >= 120 && g!.description.length <= 160, `${slug} description is ${g!.description.length} chars`);
+    for (const o of guides) {
+      if (o.slug === slug) continue;
+      const run = longestRun(words(g!.description), words(o.description));
+      assert(run <= 6, `${slug} and ${o.slug} descriptions share a ${run}-word run`);
+    }
+  }
+});
+
 
 console.log(`Results: ${passed} passed, ${failed} failed (${passed + failed} total)`);
 if (failed > 0) {
