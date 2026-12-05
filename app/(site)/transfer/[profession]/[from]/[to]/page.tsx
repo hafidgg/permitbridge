@@ -211,10 +211,17 @@ export default async function TransferPage({ params }: { params: Promise<Transfe
           <aside className="rounded-lg border border-border p-6">
             <h3 className="mb-4 font-semibold">Quick Facts</h3>
             <dl className="space-y-3 text-sm">
-              <div className="flex justify-between">
-                <dt className="text-muted-foreground">Minimum years licensed</dt>
-                <dd className="font-medium">{rule.minimumYearsLicensed || "None"}</dd>
-              </div>
+              {rule.minimumYearsExperience ? (
+                <div className="flex justify-between">
+                  <dt className="text-muted-foreground">Minimum years of experience</dt>
+                  <dd className="font-medium">{rule.minimumYearsExperience}</dd>
+                </div>
+              ) : (
+                <div className="flex justify-between">
+                  <dt className="text-muted-foreground">Minimum years licensed</dt>
+                  <dd className="font-medium">{rule.minimumYearsLicensed || "None"}</dd>
+                </div>
+              )}
               {rule.pathway !== "none" && (
                 <div className="flex justify-between">
                   <dt className="text-muted-foreground">Pathway type</dt>

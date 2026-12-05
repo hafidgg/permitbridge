@@ -12,7 +12,8 @@
     30,
     90
   ],
-  "minimumYearsLicensed": 4,
+  "minimumYearsLicensed": 0,
+  "minimumYearsExperience": 4,
   "difficultyScore": 7,
   "portabilityScore": 35,
   "steps": [

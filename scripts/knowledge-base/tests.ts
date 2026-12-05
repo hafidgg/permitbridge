@@ -6091,6 +6091,16 @@ await test("[PERMANENT] no sourced data/transfers record carries generate-transf
       if (r.minimumYearsLicensed > 0) {
         assert(new RegExp(`(${r.minimumYearsLicensed}|${WORDS[r.minimumYearsLicensed]})[- ](\\(\\d+\\) )?years?`, "i").test(text), `${id}: minimumYearsLicensed ${r.minimumYearsLicensed} is never stated in its text`);
       }
+      // Years of experience are not years licensed and are labelled differently on the page (2026-12-05: 9 HVAC/plumbing
+      // -> CA/TX records had CSLB/TDLR experience years under "Minimum years licensed"). Those 9 stay pinned.
+      if (/^(hvac-technician\/(florida|ohio|texas)--california|hvac-technician\/(california|florida|ohio)--texas|plumber\/(florida|ohio|texas)--california)\.json$/.test(id)) {
+        assert(r.minimumYearsExperience === 4 && r.minimumYearsLicensed === 0, `${id}: CSLB/TDLR four years are experience, not licensure — minimumYearsExperience 4, minimumYearsLicensed 0`);
+      }
+      if (r.minimumYearsExperience !== undefined) {
+        const n = r.minimumYearsExperience;
+        assert(n > 0 && r.minimumYearsLicensed === 0, `${id}: set minimumYearsExperience (>0) or minimumYearsLicensed, not both`);
+        assert(new RegExp(`(${n}|${WORDS[n]})[- ]years?( of[\\w- ]{0,40})? experience|${n * 12} months \\(${n} years?\\) of [\\w ]{0,30}experience`, "i").test(text), `${id}: minimumYearsExperience ${n} is never stated as experience in its text`);
+      }
     }
   }
 });

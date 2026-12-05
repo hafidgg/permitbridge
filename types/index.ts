@@ -94,6 +94,12 @@ export interface TransferRule {
   estimatedProcessingDays: [number, number];
   minimumYearsLicensed: number;
   /**
+   * Years of qualifying work experience the destination requires (e.g. CSLB's four years of journey-level experience,
+   * TDLR's 48 months), when that is the requirement rather than years of holding a license. Rendered as
+   * "Minimum years of experience"; never put an experience requirement in minimumYearsLicensed.
+   */
+  minimumYearsExperience?: number;
+  /**
    * UNSOURCED generator output (scripts/generate-transfers.ts). Do not render
    * on any public surface; scripts/check-built-output.ts fails the build if it
    * appears.
