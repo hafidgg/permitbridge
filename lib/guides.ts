@@ -41,8 +41,9 @@ export function getAllGuides(): GuideSummary[] {
     {
       slug: "california-plumbing-license-c36",
       title: "California Plumbing License (C-36): Experience, Exams, Fees and Reciprocity",
+      metaTitle: "California C-36 Plumbing License: Experience, Exams & Fees",
       description:
-        "What CSLB's own pages say about the C-36 Plumbing Contractor license: the four-years-in-ten experience rule, exams, sole owner fees, and which states' licenses CSLB accepts by reciprocity.",
+        "CSLB C-36 plumbing contractor license: four years within the last ten, trade and business and law exams, $450 application fee and $200 sole owner initial fee.",
       category: "State Guide",
       publishedAt: "2026-10-30",
       updatedAt: "2026-10-30",
@@ -53,8 +54,9 @@ export function getAllGuides(): GuideSummary[] {
     {
       slug: "texas-plumbing-license-tsbpe",
       title: "Texas Plumbing Licenses (TSBPE): License Types and Applying From Another State",
+      metaTitle: "Texas Plumbing License (TSBPE): Out-of-State Exam & Types",
       description:
-        "Texas plumbing license types and their requirements, section by section from the TSBPE rules, plus the Out-of-State Examination and the Louisiana agreement.",
+        "TSBPE out-of-state exam: license held two years, $40 for Journeyman or $25 for Master, fingerprints, Pearson VUE, license types and the Louisiana agreement.",
       category: "State Guide",
       publishedAt: "2026-10-30",
       updatedAt: "2026-10-30",
@@ -65,6 +67,7 @@ export function getAllGuides(): GuideSummary[] {
     {
       slug: "journeyman-electrician-license-reciprocity",
       title: "Journeyman Electrician License Reciprocity: What Texas, Minnesota and Iowa Require",
+      metaTitle: "Journeyman Electrician License Reciprocity: TX, MN, IA",
       description:
         "What the Texas, Minnesota and Iowa reciprocity pages each say for journeyman electricians: the states listed, holding periods, exam conditions and fees.",
       category: "Fundamentals",
@@ -131,8 +134,9 @@ export function getAllGuides(): GuideSummary[] {
     {
       slug: "iowa-electrical-license-out-of-state",
       title: "Iowa Electrical License for Out-of-State Electricians: Agreements, Rules and Fees",
+      metaTitle: "Iowa Electrical License for Out-of-State Electricians",
       description:
-        "Iowa Electrical Examining Board: the 13 reciprocal agreements, rule 481—401 conditions including 16,000 hours or apprenticeship, the testing route, fees and continuing education.",
+        "Iowa Electrical Examining Board: 13 reciprocal agreements, rule 481—401 conditions including 16,000 hours or apprenticeship, the testing route and fees.",
       category: "State Guide",
       publishedAt: "2026-11-20",
       updatedAt: "2026-11-20",
@@ -144,7 +148,7 @@ export function getAllGuides(): GuideSummary[] {
       slug: "illinois-rn-license-by-endorsement",
       title: "Illinois RN License by Endorsement: What IDFPR's Application Requires",
       description:
-        "IDFPR endorsement for RNs licensed elsewhere: the $50 fee, the six-month temporary permit, Nursys verification, the 60-day fingerprint window and the three-year application limit.",
+        "IDFPR endorsement for RNs licensed elsewhere: $50 fee, six-month temporary permit, Nursys verification, 60-day fingerprint window, three-year application limit.",
       category: "State Guide",
       publishedAt: "2026-11-20",
       updatedAt: "2026-11-20",

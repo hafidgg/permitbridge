@@ -21,6 +21,7 @@ import { buildMetadata, articleJsonLd, faqJsonLd } from "@/lib/seo";
 import { formatDate, formatUsd } from "@/lib/utils";
 import type { TransferRule } from "@/types/transfer-rule";
 import type { VerifiedField } from "@/types/knowledge-base";
+import { RN_PAIR_META } from "@/lib/rn-pair-meta";
 
 // Per Step 17 ("No Mass Generation") and "no fabricated fallback pages":
 // generateStaticParams returns ONLY the real records on disk, and
@@ -176,7 +177,9 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
 
   return buildMetadata({
     title: `Registered Nurse License Transfer: ${from} to ${to}`,
-    description: `What it actually takes for a Registered Nurse licensed in ${from} to become licensed in ${to}${mechanism ? ` (${mechanism})` : ""} — sourced directly from official state licensing boards, with evidence and uncertainty shown clearly.`,
+    description:
+      RN_PAIR_META[resolvedParams.transfer]?.description ??
+      `What it actually takes for a Registered Nurse licensed in ${from} to become licensed in ${to}${mechanism ? ` (${mechanism})` : ""} — sourced directly from official state licensing boards, with evidence and uncertainty shown clearly.`,
     path: `/${resolvedParams.profession}/${resolvedParams.transfer}`,
   });
 }
