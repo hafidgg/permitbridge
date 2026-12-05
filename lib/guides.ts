@@ -157,6 +157,18 @@ export function getAllGuides(): GuideSummary[] {
       linkedFrom: ["/profession/nurse", "/registered-nurse/georgia-to-illinois"],
     },
     {
+      slug: "plumbing-license-reciprocity-by-state",
+      title: "Plumbing License Reciprocity by State: CA, TX, FL, OH",
+      description:
+        "What CSLB, TSBPE, Florida's CILB and Ohio's OCILB publish for out-of-state plumbers: Arizona classes mapped to C-36, Louisiana, Option C, five Ohio forms.",
+      category: "Fundamentals",
+      publishedAt: "2026-12-05",
+      updatedAt: "2026-12-05",
+      readingMinutes: 9,
+      searchKeywords: ["plumber", "plumbing", "reciprocity", "transfer", "CSLB", "C-36", "TSBPE", "Louisiana", "CILB", "OCILB", "out-of-state"],
+      linkedFrom: ["/profession/plumber", "/plumber/california", "/plumber/florida", "/plumber/ohio", "/plumber/texas"],
+    },
+    {
       slug: "florida-cilb-option-c-10-year-endorsement",
       title: "Florida Plumbing & HVAC Reciprocity: CILB Option C",
       description:
