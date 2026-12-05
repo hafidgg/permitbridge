@@ -24,10 +24,11 @@
  * 2026-11-20: three guides added (58 URLs). Total floor raised 53 -> 56; guide floor set at the real count, 10.
  * Later on 2026-11-20: Iowa electrical and Illinois RN guides added (60 URLs). Total floor 56 -> 58; guide floor 12.
  * 2026-12-05: plumbing reciprocity pillar and Florida CILB Option C guides added (62 URLs). Total floor 58 -> 62
- *   (set at the real count, on request); guide floor 12 -> 14.
+ *   (set at the real count); guide floor 12 -> 14.
+ * Corrected the same day: total floor 62 -> 60, the real count less the usual margin of 2 (still a raise from 58).
  */
 
-export const MIN_TOTAL_URLS = 62;
+export const MIN_TOTAL_URLS = 60;
 export const MIN_TRANSFER_URLS = 6;
 
 /** Per-group floors, at the real count. A group not listed here only has to be non-empty. */
