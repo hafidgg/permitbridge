@@ -5870,7 +5870,7 @@ await test("[PERMANENT] sitemap floor: the post-consolidation sitemap passes, an
   assert(checkSitemapFloor(without(/\/hvac-technician\//)).some((p: string) => p.includes("/hvac-technician/")), "3 HVAC summary pages must fail");
   assert(checkSitemapFloor(without(/\/plumber\//)).some((p: string) => p.includes("/plumber/")), "3 plumber summary pages must fail");
   assert(checkSitemapFloor(base.filter((u) => !/\/electrician\//.test(u))).some((p: string) => p.includes('"singleStateProfession" is empty')), "no electrician pages must fail");
-  assert(checkSitemapFloor(base.slice(0, 61)).some((p: string) => p.includes("floor 62")), "61 URLs must fail the total");
+  assert(checkSitemapFloor(base.slice(0, 59)).some((p: string) => p.includes("floor 60")), "59 URLs must fail the total");
 });
 
 // 2026-10-22: trade summary pages can carry destination-level facts (data/trade-state-notes/), e.g. how TSBPE
