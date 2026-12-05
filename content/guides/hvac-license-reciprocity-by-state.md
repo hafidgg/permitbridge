@@ -90,7 +90,7 @@ The same list states: "If an applicant is granted reciprocity, the CSLB may waiv
 This is the same route as for every CSLB classification:
 
 - **Experience.** At least "four (4) years of journeyman-level or higher experience in the classification for which they are applying," obtained "within the last 10 years." CSLB's form defines a contractor to include "an out-of-state licensed contractor."
-- **Exams.** "a trade exam and/or a business and law exam."
+- **Exams.** "After CSLB accepts the application, the qualifier will need to pass a trade exam and/or a business and law exam."
 - **Fees.** $450 for the Original Application and $200 for the sole owner Initial License Fee.
 
 ## Florida: CILB
