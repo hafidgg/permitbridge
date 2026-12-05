@@ -156,6 +156,18 @@ export function getAllGuides(): GuideSummary[] {
       searchKeywords: ["nurse", "registered nurse", "RN", "Illinois", "IDFPR", "endorsement", "temporary permit", "Nursys"],
       linkedFrom: ["/profession/nurse", "/registered-nurse/georgia-to-illinois"],
     },
+    {
+      slug: "florida-cilb-option-c-10-year-endorsement",
+      title: "Florida Plumbing & HVAC Reciprocity: CILB Option C",
+      description:
+        "Florida's CILB 32 reciprocity form has no plumbing or air-conditioning category. CILB 10 Option C: a license held 10 years, active within 2, and a $350 fee.",
+      category: "State Guide",
+      publishedAt: "2026-12-05",
+      updatedAt: "2026-12-05",
+      readingMinutes: 6,
+      searchKeywords: ["Florida", "CILB", "endorsement", "Option C", "10 years", "HVAC", "air conditioning", "plumbing", "reciprocity"],
+      linkedFrom: ["/hvac-technician/florida", "/plumber/florida"],
+    },
   ];
 }
 
