@@ -13,6 +13,8 @@ import fs from "node:fs";
 import { isTradeTransferPublishable } from "../../lib/knowledge-base/trade-transfer-gate";
 import { getAllGuides } from "../../lib/guides";
 import { tradeHubDescription } from "../../lib/trade-state-meta";
+import { transferMetaDescription } from "../../lib/transfer-meta";
+import { RN_PAIR_META } from "../../lib/rn-pair-meta";
 import path from "node:path";
 import type { ProfessionStateFacts, SourceRecord, VerifiedField } from "../../types/knowledge-base";
 import { loadAllSources, recomputeSourceUsage } from "../../lib/knowledge-base/sources";
@@ -6147,6 +6149,80 @@ await test("meta lengths: groups changed in the 2026-12 meta audit (titles <=60,
       const d = tradeHubDescription({ ...label[prof], destination: stateName(to), origins });
       assert(inDesc(d), `/${prof}/${to}: hub description outside 120-160 chars (${d.length})`);
     }
+  }
+  const iowa = guide("iowa-electrical-license-out-of-state")?.description;
+  assert(inDesc(iowa), `iowa-electrical-license-out-of-state: description outside 120-160 chars (${iowa?.length})`);
+});
+
+await test("meta: /transfer descriptions are 120-160 chars, never use processing-day estimates or minimum years, and do not repeat each other", () => {
+  const routes: string[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib", "generated", "route-params.json"), "utf-8")).transfers;
+  assert(routes.length > 0, "route-params.json lists no /transfer pages");
+  const stateName = (slug: string): string => JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "states", `${slug}.json`), "utf-8")).name;
+  const descriptions: string[] = [];
+  for (const route of routes) {
+    const [prof, from, to] = route.split("/") as [string, string, string];
+    const r = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "transfers", prof, `${from}--${to}.json`), "utf-8"));
+    const p = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "professions", `${prof}.json`), "utf-8"));
+    const d = transferMetaDescription({ profession: prof, professionShortName: p.shortName, fromSlug: from, toSlug: to, fromName: stateName(from), toName: stateName(to), pathwayLabel: r.pathwayLabel, examRequired: r.examRequired, feeUsd: r.feeUsd, officialSourceName: r.officialSourceName });
+    assert(d.length >= 120 && d.length <= 160, `/transfer/${route}: description outside 120-160 chars (${d.length})`);
+    assert(!/\bdays?\b/i.test(d), `/transfer/${route}: description mentions days (processing estimates are unsourced)`);
+    // A year figure may appear only as part of the record's own pathway label (e.g. "10-Year Licensure History (Option C)").
+    for (const m of d.matchAll(/\b\d+[ -]years?\b/gi)) assert(r.pathwayLabel.includes(m[0]), `/transfer/${route}: "${m[0]}" is not from the pathway label (minimumYearsLicensed must not be used)`);
+    if (r.feeUsd !== null) assert(d.includes(`$${r.feeUsd}`), `/transfer/${route}: fee missing from description`);
+    for (const m of d.matchAll(/\$(\d+)/g)) assert(Number(m[1]) === r.feeUsd, `/transfer/${route}: $${m[1]} is not the record's feeUsd`);
+    descriptions.push(d);
+  }
+  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9$ ]/g, " ").split(/\s+/).filter(Boolean);
+  const longestRun = (a: string[], b: string[]) => { let best = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) { let k = 0; while (a[i + k] && a[i + k] === b[j + k]) k++; best = Math.max(best, k); } return best; };
+  for (let i = 0; i < descriptions.length; i++) for (let j = i + 1; j < descriptions.length; j++) {
+    const run = longestRun(words(descriptions[i]!), words(descriptions[j]!));
+    assert(run <= 6, `/transfer/${routes[i]} and /transfer/${routes[j]} share a ${run}-word run`);
+  }
+});
+
+await test("meta: every /registered-nurse description claim matches its stored, officially sourced field", () => {
+  const allSources = loadAllSources();
+  const official = (url: string | null | undefined) => !!url && allSources.find((s) => s.website === url)?.official === true;
+  const rulesDir = path.join(process.cwd(), "data", "knowledge-base", "transfer-rules", "registered-nurse");
+  const factsDir = path.join(process.cwd(), "data", "knowledge-base", "facts", "registered-nurse");
+  const descriptions: string[] = [];
+  for (const [slug, meta] of Object.entries(RN_PAIR_META)) {
+    const file = path.join(rulesDir, `${slug}.json`);
+    assert(fs.existsSync(file), `RN_PAIR_META has ${slug}, but no transfer rule file exists`);
+    const rule = JSON.parse(fs.readFileSync(file, "utf-8"));
+    const d = meta.description;
+    assert(d.length >= 120 && d.length <= 160, `${slug}: description outside 120-160 chars (${d.length})`);
+    // Fee: every $ figure is the pair's official application fee.
+    const dollars = [...d.matchAll(/\$(\d+)/g)].map((m) => Number(m[1]));
+    if (meta.feeUsd !== undefined) {
+      assert(rule.applicationFeeUsd.value === meta.feeUsd, `${slug}: feeUsd ${meta.feeUsd} != stored applicationFeeUsd ${rule.applicationFeeUsd.value}`);
+      assert(official(rule.applicationFeeUsd.sourceUrl), `${slug}: applicationFeeUsd source is not an official registered source`);
+      assert(dollars.length === 1 && dollars[0] === meta.feeUsd, `${slug}: description's $ figures ${JSON.stringify(dollars)} != [${meta.feeUsd}]`);
+    } else {
+      assert(dollars.length === 0, `${slug}: description has a $ figure but no feeUsd is declared`);
+    }
+    // Processing time: only a phrase found verbatim in an officially sourced processingTime.
+    if (meta.processing !== undefined) {
+      assert(String(rule.processingTime.value).includes(meta.processing), `${slug}: "${meta.processing}" not found in stored processingTime`);
+      assert(official(rule.processingTime.sourceUrl), `${slug}: processingTime source is not an official registered source`);
+      assert(d.includes(meta.processing), `${slug}: description does not contain its declared processing phrase`);
+    } else {
+      assert(!/\b(days?|weeks?|months?)\b/i.test(d), `${slug}: description mentions a duration but declares no processing phrase`);
+    }
+    // NLC: each named state's stored compactMembership, officially sourced; and any NLC claim must be declared.
+    for (const [state, member] of Object.entries(meta.nlc)) {
+      const facts = JSON.parse(fs.readFileSync(path.join(factsDir, `${state}.json`), "utf-8"));
+      assert(facts.compactMembership?.value === member, `${slug}: ${state} compactMembership is ${facts.compactMembership?.value}, description claims ${member}`);
+      assert(official(facts.compactMembership?.sourceUrl), `${slug}: ${state} compactMembership source is not an official registered source`);
+    }
+    if (/\bNLC\b|Nurse Licensure Compact|compact/i.test(d)) assert(Object.keys(meta.nlc).length > 0, `${slug}: description makes an NLC claim but declares no states`);
+    descriptions.push(d);
+  }
+  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9$ ]/g, " ").split(/\s+/).filter(Boolean);
+  const longestRun = (a: string[], b: string[]) => { let best = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) { let k = 0; while (a[i + k] && a[i + k] === b[j + k]) k++; best = Math.max(best, k); } return best; };
+  for (let i = 0; i < descriptions.length; i++) for (let j = i + 1; j < descriptions.length; j++) {
+    const run = longestRun(words(descriptions[i]!), words(descriptions[j]!));
+    assert(run <= 6, `two /registered-nurse descriptions share a ${run}-word run`);
   }
 });
 
