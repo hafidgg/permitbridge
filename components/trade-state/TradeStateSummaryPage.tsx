@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { articleJsonLd, buildMetadata } from "@/lib/seo";
-import { formatDate, formatUsd, PROCESSING_TIME_NOT_PUBLISHED } from "@/lib/utils";
+import { formatDate, formatProcessingTime, formatUsd } from "@/lib/utils";
 import { getTradeStateSummary, type TradeStateSummary, type TradeSummaryProfession } from "@/lib/trade-state-summary";
 import { getTradeStateNotes } from "@/lib/trade-state-notes";
 import { SourceList } from "@/components/trade-state/SourceList";
@@ -32,6 +32,15 @@ function titleFor(s: TradeStateSummary): string {
   return `${s.destination.name} ${PROFESSION_LABEL[s.profession].title} License Reciprocity & Transfer`;
 }
 
+/** One processing time for the whole route, only when every pair has a sourced, identical range; otherwise null (omitted). */
+function sharedProcessingTime(s: TradeStateSummary): string | null {
+  const rules = s.pairs.map((p) => p.rule);
+  const first = rules[0];
+  if (!first || !rules.every((r) => r.processingDaysSourced)) return null;
+  const [lo, hi] = first.estimatedProcessingDays;
+  return rules.every((r) => r.estimatedProcessingDays[0] === lo && r.estimatedProcessingDays[1] === hi) ? formatProcessingTime(first) : null;
+}
+
 function descriptionFor(s: TradeStateSummary): string {
   const label = PROFESSION_LABEL[s.profession];
   return tradeHubDescription({ article: label.article, noun: label.noun, destination: s.destination.name, origins: s.pairs.map((p) => p.origin.name) });
@@ -55,6 +64,7 @@ export function TradeStateSummaryPage({ profession, state }: { profession: Trade
   const path = `/${profession}/${state}`;
   const board = s.shared?.source ?? s.pairs[0]?.source;
   const notes = getTradeStateNotes(profession, state);
+  const processingTime = sharedProcessingTime(s);
   // Folded pairs with an originRow render as table rows; kept pairs (own page) stay as cards.
   const rows = s.pairs.filter((p) => !p.hasPage && p.rule.originRow);
   const rowSources = (urls: string[]) => urls.map((u) => getSourceByUrl(u)).filter((x): x is NonNullable<typeof x> => !!x);
@@ -112,10 +122,12 @@ export function TradeStateSummaryPage({ profession, state }: { profession: Trade
                   <dt className="text-muted-foreground">Exam</dt>
                   <dd className="font-semibold">{s.shared.examRequired ? "Required" : "Not required"}</dd>
                 </div>
-                <div>
-                  <dt className="text-muted-foreground">Processing time</dt>
-                  <dd className="font-semibold">{PROCESSING_TIME_NOT_PUBLISHED}</dd>
-                </div>
+                {processingTime && (
+                  <div>
+                    <dt className="text-muted-foreground">Processing time</dt>
+                    <dd className="font-semibold">{processingTime}</dd>
+                  </div>
+                )}
               </dl>
               <p className="mt-4 text-xs text-muted-foreground">
                 Fees are the state fees recorded for this route
@@ -128,7 +140,7 @@ export function TradeStateSummaryPage({ profession, state }: { profession: Trade
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
-              The route differs by origin state, so it is shown separately for each one below. Processing time: {PROCESSING_TIME_NOT_PUBLISHED.toLowerCase()}.
+              The route differs by origin state, so it is shown separately for each one below.{processingTime && ` Processing time: ${processingTime}.`}
             </p>
           )}
           {board && (

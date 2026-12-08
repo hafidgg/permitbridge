@@ -6130,6 +6130,12 @@ await test("[PERMANENT] trade state summary pages and every surface listing them
   }
 });
 
+await test("metadata: no page or layout under app/ sets a keywords meta tag", () => {
+  const walkSrc = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkSrc(path.join(d, e.name)) : /\.(ts|tsx)$/.test(e.name) ? [path.join(d, e.name)] : []));
+  const offenders = walkSrc(path.join(process.cwd(), "app")).filter((f) => /\bkeywords\s*:/.test(fs.readFileSync(f, "utf-8")));
+  assert(offenders.length === 0, `keywords metadata found in: ${offenders.map((f) => path.relative(process.cwd(), f)).join(", ")}`);
+});
+
 await test("meta lengths: groups changed in the 2026-12 meta audit (titles <=60, descriptions 120-160)", () => {
   const inDesc = (s: string | undefined) => !!s && s.length >= 120 && s.length <= 160;
   const guides = getAllGuides();
@@ -6141,7 +6147,7 @@ await test("meta lengths: groups changed in the 2026-12 meta audit (titles <=60,
   for (const slug of ["texas-plumbing-license-tsbpe", "california-plumbing-license-c36", "illinois-rn-license-by-endorsement"]) {
     assert(inDesc(guide(slug)?.description), `${slug}: description outside 120-160 chars (${guide(slug)?.description.length})`);
   }
-  for (const p of ["electrician", "contractor"]) {
+  for (const p of ["electrician", "contractor", "hvac-technician", "nurse", "plumber"]) {
     const d: string | undefined = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "professions", `${p}.json`), "utf-8")).metaDescription;
     assert(inDesc(d), `/profession/${p}: metaDescription outside 120-160 chars (${d?.length})`);
   }
