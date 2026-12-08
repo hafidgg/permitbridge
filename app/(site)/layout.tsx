@@ -25,13 +25,6 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "license reciprocity",
-    "professional license transfer",
-    "contractor license by state",
-    "nurse licensure compact",
-    "electrician license reciprocity",
-  ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,

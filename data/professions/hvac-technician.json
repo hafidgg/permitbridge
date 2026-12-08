@@ -5,6 +5,7 @@
   "category": "Skilled Trades",
   "icon": "thermometer",
   "description": "How to transfer an HVAC contractor license between US states.",
+  "metaDescription": "HVAC license reciprocity in Texas, California, Florida and Ohio: Texas ACR reciprocity, CSLB C-20 mapping, Florida CILB 10 endorsement and Ohio OCILB forms.",
   "longDescription": "HVAC contractors are licensed by state boards with different license classes, and reciprocity is limited to specific state agreements. PermitBridge publishes an HVAC transfer page only after checking the requirements against the licensing board's own source.",
   "averageTransferDays": [
     21,

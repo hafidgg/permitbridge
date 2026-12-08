@@ -120,6 +120,8 @@ for (const file of walk(APP)) {
     if (m) failures.push(`${path.relative(APP, file)}: ${label} ("${m[0]}")`);
   }
   if (!file.endsWith(".html")) continue;
+  // 2026-12 meta cleanup: no page emits a meta keywords tag.
+  if (/<meta name="keywords"/.test(text)) failures.push(`${path.relative(APP, file)}: meta keywords tag`);
   const visible = visibleText(text);
   for (const { label, re } of visibleForbidden) {
     const m = visible.match(re);
