@@ -1,0 +1,19 @@
+{
+  "id": "california-brn-processing-times",
+  "agencyName": "California Board of Registered Nursing (BRN)",
+  "website": "https://www.rn.ca.gov/times.shtml",
+  "jurisdiction": "california",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "BRN's own Processing Times page, listing the timeframes the Board publishes for examination, endorsement and temporary-license applications.",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official board page on rn.ca.gov; the Board itself calls the timeframes \"a general guideline\" and updates them periodically.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-09",
+  "fieldsUsingThisSource": 0
+}
