@@ -26,9 +26,10 @@
  * 2026-12-05: plumbing reciprocity pillar and Florida CILB Option C guides added (62 URLs). Total floor 58 -> 62
  *   (set at the real count); guide floor 12 -> 14.
  * Corrected the same day: total floor 62 -> 60, the real count less the usual margin of 2 (still a raise from 58).
+ * 2026-12-09: California RN endorsement guide added (63 URLs). Total floor 60 -> 61; guide floor 14 -> 15.
  */
 
-export const MIN_TOTAL_URLS = 60;
+export const MIN_TOTAL_URLS = 61;
 export const MIN_TRANSFER_URLS = 6;
 
 /** Per-group floors, at the real count. A group not listed here only has to be non-empty. */
@@ -39,7 +40,8 @@ export const MIN_GROUP_URLS: Readonly<Partial<Record<SitemapGroup, number>>> = {
   // 7 -> 10 on 2026-11-20: Ohio OCILB reciprocity, Texas RN endorsement and Florida RN endorsement vs upgrade guides.
   // 10 -> 12 later on 2026-11-20: Iowa electrical license for out-of-state electricians and Illinois RN endorsement guides.
   // 12 -> 14 on 2026-12-05: plumbing license reciprocity by state and Florida CILB Option C guides.
-  guide: 14,
+  // 14 -> 15 on 2026-12-09: California RN license by endorsement guide.
+  guide: 15,
 };
 
 /** Trade summary pages per profession (/hvac-technician/{state}, /plumber/{state}), at the real count. */

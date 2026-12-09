@@ -1,0 +1,19 @@
+{
+  "id": "california-brn-coursework-exemption-form",
+  "agencyName": "California Board of Registered Nursing (BRN)",
+  "website": "https://www.rn.ca.gov/pdfs/applicants/ccr1410-5_form.pdf",
+  "jurisdiction": "california",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "BRN's own Coursework Exemption Attestation Form for out-of-state applicants under 16 CCR 1410.5.",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Primary official form hosted on rn.ca.gov.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-09",
+  "fieldsUsingThisSource": 0
+}
