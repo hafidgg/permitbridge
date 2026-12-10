@@ -6295,6 +6295,18 @@ await test("plumber florida->texas: apprentice-route prior-license label, source
   assert(/rule\.priorLicenseLabel \?/.test(page) && page.includes("Prior license required"), "transfer page must render priorLicenseLabel as \"Prior license required\"");
 });
 
+await test("report-error link: mailto to the contact address, page title in subject, URL and question in body", async () => {
+  const { reportErrorHref, REPORT_ERROR_QUESTION } = await import("../../lib/report-error");
+  const href = reportErrorHref("Plumber License Transfer & Reciprocity in Texas", "/plumber/texas");
+  assert(href.startsWith("mailto:contact@getpermitbridge.com?"), `href must start with mailto:contact@getpermitbridge.com: ${href}`);
+  const q = new URLSearchParams(href.slice(href.indexOf("?") + 1));
+  assertEqual(q.get("subject"), "Error report: Plumber License Transfer & Reciprocity in Texas", "subject");
+  const body = q.get("body") ?? "";
+  assert(/^Page: https:\/\/[^\s]+\/plumber\/texas\r\n/.test(body), `body must start with the page URL: ${JSON.stringify(body)}`);
+  assert(body.includes(REPORT_ERROR_QUESTION), "body must contain the question");
+  assertEqual(REPORT_ERROR_QUESTION, "What is wrong, and which official source says otherwise?", "question text");
+});
+
 console.log(`Results: ${passed} passed, ${failed} failed (${passed + failed} total)`);
 if (failed > 0) {
   console.log("\nFailures:");

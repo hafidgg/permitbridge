@@ -22,6 +22,7 @@ import {
 } from "@/lib/data";
 import { buildMetadata, articleJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ReportErrorLink } from "@/components/content/ReportErrorLink";
 import { PairNotesSection } from "@/components/content/PairNotesSection";
 import { getPairNotes } from "@/lib/pair-notes";
 import { transferMetaDescription } from "@/lib/transfer-meta";
@@ -159,6 +160,11 @@ export default async function TransferPage({ params }: { params: Promise<Transfe
           )}
           <Badge variant="outline">Updated {formatDate(rule.updatedAt)}</Badge>
         </div>
+        <ReportErrorLink
+          title={`${profession.shortName} License: Transfer From ${from.name} to ${to.name}`}
+          path={`/transfer/${profession.slug}/${from.slug}/${to.slug}`}
+          className="mt-3"
+        />
         {!rule.sourceUrl && (
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
             The figures on this page are current best estimates and have not yet been individually confirmed against an

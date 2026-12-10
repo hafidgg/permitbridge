@@ -24,21 +24,23 @@ export default function AboutPage() {
           </p>
           <p>
             It is written and maintained by {OPERATOR_NAME}, an independent researcher. {SITE_NAME} is not a law firm, a
-            licensing board, or a government agency.
+            licensing board, or a government agency, and it is not affiliated with any licensing authority mentioned on
+            the site. No licensing board has reviewed or endorsed these pages.
           </p>
           <h2>How I Work</h2>
           <ul>
-            <li>
-              I read the official sources published by each state board, link to them on every page, and quote the exact
-              wording where it matters, so you can check each requirement yourself.
-            </li>
             <li>
               Every fee, exam, experience or processing-time requirement comes from an official source linked on the page:
               a state licensing board or agency, its forms and rules, or for nursing the Nurse Licensure Compact and Nursys.
             </li>
             <li>
+              I take each rule from the board&apos;s own published wording and quote the exact wording where it matters, so
+              you can check each requirement yourself.
+            </li>
+            <li>
               If I can&apos;t confirm a detail in an official source, I leave it off the page. When a board does not publish
-              something, such as a processing time, the page says so.
+              something, such as a processing time, the page says so. When a question can only be answered by the board
+              itself, the page says it is pending an official answer instead of guessing.
             </li>
             <li>
               Pages show the date their information was last researched or updated. The full process is on the{" "}
@@ -48,17 +50,19 @@ export default function AboutPage() {
           <h2>What This Site Is Not</h2>
           <p>
             {SITE_NAME} does not issue licenses, process applications, or give legal advice. Rules change, so always confirm
-            with the licensing board before you apply. No licensing board has reviewed or endorsed these pages.
+            with the licensing board before you apply.
           </p>
           <p>
-            The site may display advertising in the future. Advertising never influences the licensing information on any
-            page.
+            The Site does not currently show advertising. If advertising is added in the future, it will be clearly labeled
+            and will not influence what I publish or how I describe a board&apos;s requirements.
           </p>
           <h2>Corrections</h2>
           <p>
-            If you find an error or an outdated requirement, write to me at{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (also listed on the{" "}
-            <Link href="/contact">Contact</Link> page) and I will check it against the official source.
+            Guide, transfer and state pages have a &quot;Report an error on this page&quot; link next to their date. It opens
+            an email to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (also listed on the{" "}
+            <Link href="/contact">Contact</Link> page) with the page address filled in. Tell me what is wrong and, if you
+            have it, which official source says otherwise. I re-check the rule against the board and update the page and
+            its date, as described under Corrections on the <Link href="/methodology">Methodology</Link> page.
           </p>
         </div>
       </article>
