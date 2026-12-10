@@ -145,6 +145,23 @@ for (const [profession, min] of Object.entries(MIN_TRADE_SUMMARY_URLS)) {
   if (indexable < min) failures.push(`${profession}: only ${indexable} indexable built trade state page(s) checked for a date (floor ${min})`);
 }
 
+// Records with a priorLicenseLabel must render it, never a bare "Minimum years licensed: None".
+for (const prof of fs.readdirSync(path.join(process.cwd(), "data", "transfers"))) {
+  for (const f of fs.readdirSync(path.join(process.cwd(), "data", "transfers", prof))) {
+    if (!f.endsWith(".json")) continue;
+    const rule = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "transfers", prof, f), "utf-8"));
+    if (!rule.priorLicenseLabel || rule.minimumYearsExperience) continue;
+    const [from, to] = f.replace(/\.json$/, "").split("--");
+    if (!from || !to) continue;
+    const file = path.join(APP, "transfer", prof, from, `${to}.html`);
+    if (!fs.existsSync(file)) continue;
+    const text = visibleText(fs.readFileSync(file, "utf-8"));
+    const rel = path.relative(APP, file);
+    if (!text.includes("Prior license required") || !text.includes(rule.priorLicenseLabel)) failures.push(`${rel}: priorLicenseLabel not rendered`);
+    if (/Minimum years licensed\s*None/.test(text)) failures.push(`${rel}: bare "Minimum years licensed: None"`);
+  }
+}
+
 console.log("Built-output check — unsourced generator data, leaked internal tokens, trade-page dates");
 if (failures.length) {
   for (const f of failures.slice(0, 50)) console.error(`  ✖ ${f}`);

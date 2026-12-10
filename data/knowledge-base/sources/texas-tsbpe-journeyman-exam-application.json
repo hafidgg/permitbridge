@@ -1,0 +1,19 @@
+{
+  "id": "texas-tsbpe-journeyman-exam-application",
+  "agencyName": "Texas State Board of Plumbing Examiners (TSBPE)",
+  "website": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_JourneymanPlumberExaminationApplication.pdf",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "plumber"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TSBPE's own Journeyman Plumber Examination Application (revised August 2026). Read raw 2026-12-10: $40 exam fee; 'Once you pass the computer-based test, the TSBPE will schedule your practical exam (if applicable)'; IdentoGO fingerprint fee $39.05.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing agency itself, verified by direct raw read on 2026-12-10.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-10",
+  "fieldsUsingThisSource": 0
+}

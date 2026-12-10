@@ -1,0 +1,19 @@
+{
+  "id": "texas-tsbpe-rmp-page",
+  "agencyName": "Texas State Board of Plumbing Examiners (TSBPE)",
+  "website": "https://tsbpe.texas.gov/license-types/responsible-master-plumber/",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "plumber"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TSBPE's own Responsible Master Plumber page. Read raw 2026-12-10: 'Initial Application Fee: $225*', 'Renewal Fee: $300'; the footnote waives the $225 when applying during the renewal period. Differs from 22 TAC 361.6 ($300 RMP license).",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.85,
+  "reliabilityRationale": "Official page of the licensing agency itself, verified by direct raw read on 2026-12-10.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-10",
+  "fieldsUsingThisSource": 0
+}

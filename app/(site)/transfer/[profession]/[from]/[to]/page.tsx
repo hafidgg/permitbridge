@@ -216,6 +216,11 @@ export default async function TransferPage({ params }: { params: Promise<Transfe
                   <dt className="text-muted-foreground">Minimum years of experience</dt>
                   <dd className="font-medium">{rule.minimumYearsExperience}</dd>
                 </div>
+              ) : rule.priorLicenseLabel ? (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">Prior license required</dt>
+                  <dd className="text-right font-medium">{rule.priorLicenseLabel}</dd>
+                </div>
               ) : (
                 <div className="flex justify-between">
                   <dt className="text-muted-foreground">Minimum years licensed</dt>
