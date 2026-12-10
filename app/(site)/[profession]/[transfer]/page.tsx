@@ -11,6 +11,7 @@ import { TrustMethodologySection } from "@/components/transfer-knowledge-base/Tr
 import { ColoradoElectricianContent } from "@/components/electrician-state/ColoradoElectricianContent";
 import { TexasNotListedSection } from "@/components/electrician-state/TexasNotListedSection";
 import { RelatedGuides } from "@/components/content/RelatedGuides";
+import { ReportErrorLink } from "@/components/content/ReportErrorLink";
 import { PairNotesSection } from "@/components/content/PairNotesSection";
 import { getPairNotes } from "@/lib/pair-notes";
 import { getAllPublicTransferRuleSlugs, getPublicTransferRule, getSourceByUrl, summarizeEvidence, CRITICAL_TRANSFER_RULE_FIELDS, ALL_TRANSFER_FIELD_KEYS } from "@/lib/knowledge-base/transfer-rule-data";
@@ -299,6 +300,10 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
               </span>
             )}
           </div>
+          <ReportErrorLink
+            title={`Registered Nurse License Transfer: ${from} to ${to}`}
+            path={`/${resolvedParams.profession}/${resolvedParams.transfer}`}
+          />
         </div>
 
         {/* Blocked notice */}

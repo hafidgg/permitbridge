@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportErrorLink } from "@/components/content/ReportErrorLink";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { getSourceByUrl } from "@/lib/knowledge-base/transfer-rule-data";
@@ -155,6 +156,7 @@ export function ColoradoElectricianContent({
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{stateName} Electrician License Reciprocity</h1>
         <p className="mt-1 text-lg text-muted-foreground">By License Tier — Journeyman and Master are genuinely different</p>
         {latestVerifiedAt && <p className="mt-4 text-xs text-muted-foreground">Last researched {formatDate(latestVerifiedAt)}</p>}
+        <ReportErrorLink title={`${stateName} Electrician License Reciprocity`} path={`/electrician/${state}`} />
       </div>
 
       <div className="mt-6 rounded-lg border border-border bg-muted/30 p-4 text-sm">

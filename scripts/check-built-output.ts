@@ -145,6 +145,33 @@ for (const [profession, min] of Object.entries(MIN_TRADE_SUMMARY_URLS)) {
   if (indexable < min) failures.push(`${profession}: only ${indexable} indexable built trade state page(s) checked for a date (floor ${min})`);
 }
 
+// Guides, /transfer pages, trade hubs and /[profession]/[transfer] pages show a "Report an error on this page"
+// mailto link in their main content (2026-12 report-error link).
+const REPORT_LINK = /<a href="mailto:contact@getpermitbridge\.com\?subject=Error%20report%3A%20[^"]+&amp;body=Page%3A%20[^"]+"[^>]*>Report an error on this page<\/a>/;
+const walkHtml = (dir: string): string[] =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkHtml(path.join(dir, e.name)) : e.name.endsWith(".html") ? [path.join(dir, e.name)] : []))
+    : [];
+const reportLinkGroups: Record<string, string[]> = {
+  guide: walkHtml(path.join(APP, "guides")).filter((f) => path.dirname(f) !== APP),
+  transfer: walkHtml(path.join(APP, "transfer")),
+  "trade hub": [...walkHtml(path.join(APP, "plumber")), ...walkHtml(path.join(APP, "hvac-technician"))],
+  "electrician state": walkHtml(path.join(APP, "electrician")),
+  "nurse pair": walkHtml(path.join(APP, "registered-nurse")),
+};
+for (const [group, files] of Object.entries(reportLinkGroups)) {
+  const live = files.filter((f) => {
+    const html = fs.readFileSync(f, "utf-8");
+    return !/<meta name="robots" content="[^"]*noindex/.test(html) && /<main[^>]*>/.test(html);
+  });
+  if (live.length === 0) failures.push(`report-error link: no indexable built ${group} page found to check`);
+  console.log(`  report-error link: ${live.length} indexable ${group} page(s) checked`);
+  for (const f of live) {
+    const main = fs.readFileSync(f, "utf-8").match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? "";
+    if (!REPORT_LINK.test(main)) failures.push(`${path.relative(APP, f)}: no "Report an error on this page" mailto link in main content`);
+  }
+}
+
 // Records with a priorLicenseLabel must render it, never a bare "Minimum years licensed: None".
 for (const prof of fs.readdirSync(path.join(process.cwd(), "data", "transfers"))) {
   for (const f of fs.readdirSync(path.join(process.cwd(), "data", "transfers", prof))) {
