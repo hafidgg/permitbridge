@@ -4,6 +4,7 @@
 # Updated 2026-11-20: added the three batch-1 guides (Ohio OCILB, Texas RN, Florida RN). 123 rows: 58x200, 40x410, 25x308.
 # Updated 2026-11-21: added the Iowa electrical and Illinois RN guides. 125 rows: 60x200, 40x410, 25x308.
 # Updated 2026-12-05: added the plumbing reciprocity pillar and Florida CILB Option C guides. 127 rows: 62x200, 40x410, 25x308.
+# Updated 2026-12-10: added the California RN endorsement guide. 128 rows: 63x200, 40x410, 25x308.
 # Re-run (bash): grep -v '^#' scripts/monitoring/status-baseline.tsv | while IFS=$'	' read s p t; do r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.getpermitbridge.com$p"); [ "$r" != "$s ${t}" ] && [ "$r" != "$s " ] && echo "DIFF want=$s $t got=$r $p"; sleep 0.5; done; echo done
 # Note: bursts of requests trip Vercel's bot challenge (403 + X-Vercel-Mitigated: challenge); keep the sleep.
 200	/
@@ -44,6 +45,7 @@
 200	/guides/florida-rn-endorsement-vs-multistate-upgrade
 200	/guides/iowa-electrical-license-out-of-state
 200	/guides/illinois-rn-license-by-endorsement
+200	/guides/california-rn-license-by-endorsement
 200	/guides/plumbing-license-reciprocity-by-state
 200	/guides/florida-cilb-option-c-10-year-endorsement
 200	/registered-nurse/california-to-florida
