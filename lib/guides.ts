@@ -157,6 +157,19 @@ export function getAllGuides(): GuideSummary[] {
       linkedFrom: ["/profession/nurse", "/registered-nurse/georgia-to-illinois"],
     },
     {
+      slug: "california-rn-license-by-endorsement",
+      title: "California RN License by Endorsement: What the BRN's Application Requires",
+      metaTitle: "California RN License by Endorsement: BRN Fees and Steps",
+      description:
+        "California BRN endorsement for RNs licensed in another state: $350 fee, $100 six-month temporary license, Live Scan or FD-258 fingerprints and Nursys.",
+      category: "State Guide",
+      publishedAt: "2026-12-09",
+      updatedAt: "2026-12-09",
+      readingMinutes: 5,
+      searchKeywords: ["nurse", "registered nurse", "RN", "California", "BRN", "endorsement", "temporary license", "Nursys", "1410.5"],
+      linkedFrom: ["/profession/nurse", "/registered-nurse/texas-to-california", "/registered-nurse/new-york-to-california"],
+    },
+    {
       slug: "plumbing-license-reciprocity-by-state",
       title: "Plumbing License Reciprocity by State: CA, TX, FL, OH",
       description:

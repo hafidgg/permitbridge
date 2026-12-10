@@ -5,6 +5,7 @@
   "category": "Healthcare",
   "icon": "heart-pulse",
   "description": "How to transfer a Registered Nurse (RN) license between US states, including the Nurse Licensure Compact (NLC).",
+  "metaDescription": "RN license transfer by endorsement or through the Nurse Licensure Compact (NLC), which NCSBN says has 43 jurisdictions, plus Nursys verification steps.",
   "longDescription": "Registered nurses can practice across member states of the Nurse Licensure Compact (NLC) with one multistate license. NCSBN's Nurse Licensure Compact site states that \"43 jurisdictions are currently part of the NLC\" and that \"nurses who live in a compact state can apply for a multistate license if they meet the licensure requirements.\" Nurses moving to a state outside the compact apply to that state's board, usually by endorsement.",
   "averageTransferDays": [
     14,

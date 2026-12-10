@@ -100,6 +100,12 @@ export interface TransferRule {
    */
   minimumYearsExperience?: number;
   /**
+   * When the route needs no prior license, a sourced description of what it needs instead (e.g. the apprentice
+   * route's supervised hours). Rendered as "Prior license required: {label}" in place of a bare
+   * "Minimum years licensed: None"; ignored when minimumYearsExperience is set.
+   */
+  priorLicenseLabel?: string;
+  /**
    * UNSOURCED generator output (scripts/generate-transfers.ts). Do not render
    * on any public surface; scripts/check-built-output.ts fails the build if it
    * appears.

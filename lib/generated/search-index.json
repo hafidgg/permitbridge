@@ -27,11 +27,11 @@
   },
   {
     "type": "profession",
-    "title": "HVAC Technician License",
-    "description": "How to transfer an HVAC contractor license between US states.",
+    "title": "HVAC Contractor License",
+    "description": "How to transfer an HVAC (air-conditioning) contractor license between US states.",
     "url": "/profession/hvac-technician",
     "keywords": [
-      "HVAC Technician License",
+      "HVAC Contractor License",
       "HVAC Technician",
       "Skilled Trades",
       "license",
@@ -163,7 +163,7 @@
     "description": "Full New Application Required — No Reciprocity or Exam Waiver Available for C-20. Exam required. Processing time not published by the board.",
     "url": "/transfer/hvac-technician/florida/california",
     "keywords": [
-      "HVAC Technician License",
+      "HVAC Contractor License",
       "HVAC Technician",
       "Florida",
       "California",
@@ -177,7 +177,7 @@
     "description": "Full Standard Application Required — No Reciprocity, No Abbreviated Out-of-State Path for This Classification. Exam required. Processing time not published by the board.",
     "url": "/transfer/hvac-technician/florida/texas",
     "keywords": [
-      "HVAC Technician License",
+      "HVAC Contractor License",
       "HVAC Technician",
       "Florida",
       "Texas",
@@ -709,6 +709,26 @@
       "endorsement",
       "temporary permit",
       "Nursys"
+    ]
+  },
+  {
+    "type": "guide",
+    "title": "California RN License by Endorsement: What the BRN's Application Requires",
+    "description": "California BRN endorsement for RNs licensed in another state: $350 fee, $100 six-month temporary license, Live Scan or FD-258 fingerprints and Nursys.",
+    "url": "/guides/california-rn-license-by-endorsement",
+    "keywords": [
+      "California RN License by Endorsement: What the BRN's Application Requires",
+      "State Guide",
+      "guide",
+      "nurse",
+      "registered nurse",
+      "RN",
+      "California",
+      "BRN",
+      "endorsement",
+      "temporary license",
+      "Nursys",
+      "1410.5"
     ]
   },
   {

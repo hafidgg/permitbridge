@@ -43,9 +43,9 @@ export const RN_PAIR_META: Record<string, RnPairMeta> = {
   },
   "texas-to-california": {
     description:
-      "California does not participate in the NLC, so a Texas RN applies by endorsement: $350 application fee, per the California Board of Registered Nursing.",
+      "A Texas RN moving to California applies to the California Board of Registered Nursing for licensure by endorsement, with a $350 application fee.",
     feeUsd: 350,
-    nlc: { california: false },
+    nlc: {},
   },
   "texas-to-florida": {
     description:

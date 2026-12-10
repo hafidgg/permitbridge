@@ -1,0 +1,19 @@
+{
+  "id": "texas-tsbpe-cbt-faq",
+  "agencyName": "Texas State Board of Plumbing Examiners (TSBPE)",
+  "website": "https://tsbpe.texas.gov/cbtfaq/",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "plumber"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TSBPE's own 'Computer-Based Testing - Frequently Asked Questions' page (posted June 3, 2022, last updated September 12, 2023). Read raw 2026-12-10: 'The fee for a CBT is $68.50 which is paid directly to Pearson VUE', in addition to the standard TSBPE exam fee for Journeyman from Apprentice. Dated: cite with its last-updated date.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.8,
+  "reliabilityRationale": "Official page of the licensing agency, read raw 2026-12-10, but last updated September 2023, so fee figures may be dated.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-10",
+  "fieldsUsingThisSource": 0
+}
