@@ -27,6 +27,13 @@ export default function AboutPage() {
             licensing board, or a government agency, and it is not affiliated with any licensing authority mentioned on
             the site. No licensing board has reviewed or endorsed these pages.
           </p>
+          <p>
+            I started {SITE_NAME} because the rules for transferring a professional license between U.S. states are
+            spread across multiple licensing boards, presented in different formats, and often difficult to interpret. I
+            review each board&apos;s official forms, rules, and guidance, quote the relevant sources, and identify what
+            remains unanswered. My goal is to help professionals considering a move understand their options and know
+            which questions to ask the licensing board before applying.
+          </p>
           <h2>How I Work</h2>
           <ul>
             <li>
