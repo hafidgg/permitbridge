@@ -1,0 +1,19 @@
+{
+  "id": "texas-tsbpe-reciprocal-license-verification",
+  "agencyName": "Texas State Board of Plumbing Examiners (TSBPE)",
+  "website": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_ReciprocalLicenseVerificationRequest.pdf",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "plumber"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TSBPE's own Reciprocal License Verification Form (revised July 2025), listed on its Printable Forms page as 'Reciprocal License Verification Request (Louisiana and Arkansas ONLY)'. Read raw 2026-12-10: 'Texas currently reciprocates plumbing licenses with Louisiana and Arkansas.' Arkansas applicants must have held a Journeyman plumbing license there for at least 4 years.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing agency itself, verified by direct raw read on 2026-12-10.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-10",
+  "fieldsUsingThisSource": 0
+}

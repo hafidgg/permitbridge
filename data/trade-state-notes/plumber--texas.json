@@ -1,6 +1,7 @@
 {
-  "_comment": "Destination-level facts for /plumber/texas, from registered TSBPE sources only. Every quote is verbatim from the raw source text (fetched 2026-10-22); scripts/knowledge-base/tests.ts checks each sourceUrl is a registered authoritative source.",
+  "_comment": "Destination-level facts for /plumber/texas, from registered TSBPE sources only. Every quote is verbatim from the raw source text (re-read raw 2026-12-10); scripts/knowledge-base/tests.ts checks each sourceUrl is a registered authoritative source.",
   "heading": "How Texas licenses plumbers",
+  "sourcesReadOn": "2026-12-10",
   "items": [
     {
       "label": "Licence classes",
@@ -8,10 +9,22 @@
       "sourceUrl": "https://tsbpe.texas.gov/wp-content/uploads/documents/TSBPE_AdministrativeRules_March2026.pdf"
     },
     {
-      "label": "Louisiana",
-      "text": "TSBPE announced a reciprocal licence agreement with Louisiana (January 11, 2022):",
+      "label": "Louisiana and Arkansas",
+      "text": "TSBPE announced a reciprocal license agreement with Louisiana (January 11, 2022):",
       "quote": "Louisiana Journeymen with Gasfitter Licensees in Good Standing are Now Eligible to Obtain the Equivalent License in Texas, No Exam Required",
       "sourceUrl": "https://tsbpe.texas.gov/louisianareciprocity/"
+    },
+    {
+      "label": "Louisiana and Arkansas",
+      "text": "TSBPE's Reciprocal License Verification Form (revised July 2025) names both states:",
+      "quote": "Texas currently reciprocates plumbing licenses with Louisiana and Arkansas.",
+      "sourceUrl": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_ReciprocalLicenseVerificationRequest.pdf"
+    },
+    {
+      "label": "Louisiana and Arkansas",
+      "text": "For Arkansas, the same form asks the applicant to confirm that they have",
+      "quote": "held a Journeyman plumbing license in the State of Arkansas for at least 4 years",
+      "sourceUrl": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_ReciprocalLicenseVerificationRequest.pdf"
     },
     {
       "label": "Responsible Master Plumber",
@@ -59,6 +72,12 @@
       "label": "Out-of-State Examination",
       "text": "TSBPE's Out-of-State Examination Application (revised March 2026) is for a Journeyman or Master licence. The licence must have been held for two years; the non-refundable processing fee is $40 for Journeyman and $25 for Master, with a separate computer-based exam fee paid to Pearson VUE that the form does not state. Fingerprints are required, submitted once through IdentoGO. The Journeyman exam also includes a practical portion.",
       "sourceUrl": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_OutOfStateExaminationRequest.pdf"
+    },
+    {
+      "label": "Out-of-State Examination",
+      "text": "TSBPE's exam applications state the fingerprint fee:",
+      "quote": "The fee is $39.05 and is collected by IdentoGO.",
+      "sourceUrl": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_JourneymanPlumberExaminationApplication.pdf"
     },
     {
       "label": "Out-of-State Examination",

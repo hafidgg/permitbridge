@@ -1,0 +1,19 @@
+{
+  "id": "texas-tsbpe-master-plumber-page",
+  "agencyName": "Texas State Board of Plumbing Examiners (TSBPE)",
+  "website": "https://tsbpe.texas.gov/license-types/master-plumber/",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "plumber"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TSBPE's own Master Plumber license-type page. Read raw 2026-12-10: 'Exam Processing Fee (payable to the TSBPE): $25 / Exam Fee (payable to Pearson VUE on the day of the exam): $128.50 / Initial License Fee: $75'. Differs from 22 TAC 361.6 ($175 Master exam).",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.85,
+  "reliabilityRationale": "Official page of the licensing agency itself, verified by direct raw read on 2026-12-10.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-10",
+  "fieldsUsingThisSource": 0
+}

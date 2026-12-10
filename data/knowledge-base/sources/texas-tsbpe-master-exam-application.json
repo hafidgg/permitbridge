@@ -1,0 +1,19 @@
+{
+  "id": "texas-tsbpe-master-exam-application",
+  "agencyName": "Texas State Board of Plumbing Examiners (TSBPE)",
+  "website": "https://tsbpe.texas.gov/wp-content/uploads/forms/TSBPE_MasterPlumberExaminationApplication.pdf",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "plumber"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TSBPE's own Master Plumber Examination Application (revised January 2026). Read raw 2026-12-10: $25 processing fee plus a separate Pearson VUE exam fee; 30/60/90-day retest waiting periods; IdentoGO fingerprint fee $39.05. Its out-of-state line reads 'at least four (2) years' (internally inconsistent; 22 TAC 363.4 says two).",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing agency itself, verified by direct raw read on 2026-12-10.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-10",
+  "fieldsUsingThisSource": 0
+}
