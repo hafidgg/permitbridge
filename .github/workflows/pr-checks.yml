@@ -1,0 +1,36 @@
+name: PR checks
+
+# Runs the same checks as a local pre-merge run on every pull request into main: install, typecheck, lint,
+# npm test, and `npm run build` (prebuild generators + next build + postbuild checks: check-sitemap --build and
+# check-built-output). No secrets, no tokens, no deploy. Separate from cloudflare-prod.yml / cloudflare-preview.yml,
+# and skipped for pull requests opened from the cloudflare-prod or cloudflare-preview branches.
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: github.head_ref != 'cloudflare-prod' && github.head_ref != 'cloudflare-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # prebuild + next build + postbuild checks; fails if any of them fails.
+      - run: npm run build
