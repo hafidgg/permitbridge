@@ -1,0 +1,19 @@
+{
+  "id": "utah-dopl-endorsement-map-master",
+  "agencyName": "Utah Division of Professional Licensing (DOPL)",
+  "website": "https://commerce.utah.gov/wp-content/uploads/2022/09/endorsement-to-utah-master-electrician.pdf",
+  "jurisdiction": "utah",
+  "professionsCovered": [
+    "electrician"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "Utah's own map of which other-state licenses it deems equivalent to its Master Electrician license. Printed date: \"Last updated: 7/27/2020\".",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official PDF on commerce.utah.gov, saved by hand in a browser and read in raw text and as an image on 2026-12-15. The document is from 2020 and the division says requirements may have changed.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-15",
+  "fieldsUsingThisSource": 1
+}

@@ -1,0 +1,19 @@
+{
+  "id": "colorado-electrical-board-master-application-preview",
+  "agencyName": "Colorado State Electrical Board",
+  "website": "https://docs.google.com/document/d/1eRmcYaXLa1-eSYUDIEX7REbPQStHR6W7HMtnIad1FN4/edit",
+  "jurisdiction": "colorado",
+  "professionsCovered": [
+    "electrician"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's Master Electrician initial application preview, linked from its Applications and Forms page. It states: \"The current NEC code in use in Colorado is the 2023 NEC.\" 3 CCR 710-1, Rule 1.5(A) adopts the 2026 Edition; the difference is shown as an open question.",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.85,
+  "reliabilityRationale": "Official board document hosted on Google Docs, read in raw text on 2026-12-15. It is a preview of the online application, not the rule.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-15",
+  "fieldsUsingThisSource": 0
+}

@@ -94,7 +94,18 @@ npm run monitor:rollback -- --id <changeId> --reviewer "<name>" --reason "<reaso
 
 `.github/workflows/source-monitor.yml` runs the real monitoring cycle on a schedule (Monday 10:00 UTC) and via manual `workflow_dispatch`. This is the actual production trigger — `vercel.json`'s `crons` array is deliberately empty; no Vercel Cron / `/api/cron` endpoint is in use for this pipeline.
 
-The workflow has `permissions: contents: write` (it needs to commit new `DetectedChange` records to `data/knowledge-base/monitoring/`), but a strict path-allowlist step refuses to commit — and fails the whole job (`exit 1`) — if the run touched anything outside `data/knowledge-base/monitoring/*`. This is a real, tested safety boundary, not just a convention: it's what currently stands between this pipeline and ever accidentally committing a change to `data/knowledge-base/facts/`.
+The workflow has `permissions: contents: write` (it needs to commit its state from `data/knowledge-base/monitoring/` to the `monitoring-data` branch), but a strict path-allowlist step refuses to commit — and fails the whole job (`exit 1`) — if the run touched anything outside `data/knowledge-base/monitoring/*`. This is a real, tested safety boundary, not just a convention: it's what currently stands between this pipeline and ever accidentally committing a change to `data/knowledge-base/facts/`.
+
+### The `monitoring-data` branch
+
+Source Monitor and GSC Monitor keep their state on the `monitoring-data` branch, because `main` only accepts commits that passed the required check. The paths are the same as on `main`: `data/knowledge-base/monitoring/` and `data/gsc-snapshots/latest.json`. The copies on `main` are not updated automatically. Refresh them before a manual review or report:
+
+```bash
+npx tsx scripts/monitoring/state-branch.ts restore source-monitor   # before monitor:health, monitor:changes, monitor:review
+npx tsx scripts/monitoring/state-branch.ts restore gsc              # before scripts/traffic/opportunity-report.ts
+```
+
+`main` still decides which sources exist and how they are read; only the check history comes from the branch. Commit reviewed change records to `main` through a PR: the next run uses `main`'s version. Never merge `monitoring-data` into `main`.
 
 ## Investigating a failed source
 

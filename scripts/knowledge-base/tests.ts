@@ -50,6 +50,7 @@ import {
   DuplicateMonitoredSourceIdError,
 } from "../../lib/monitoring/registry";
 import { fetchMonitoredSource } from "../../lib/monitoring/fetch";
+import { mergeRegistryState, STATE_BRANCH, STATE_JOBS } from "../../lib/monitoring/state-branch";
 import { normalizeForHashing, computeStableHash, compareHashes } from "../../lib/monitoring/normalize";
 import { hashContent, htmlToText, fetchSource, ResponseTooLargeError, DEFAULT_FETCH_TIMEOUT_MS, DEFAULT_MAX_RESPONSE_BYTES } from "../../lib/pipeline/fetcher";
 import { detectFieldChange } from "../../lib/monitoring/detect";
@@ -1494,7 +1495,9 @@ await test("Trust Dashboard metrics reconcile: total sources grew from 88 to 121
   // 2026-11-21 (Phase 3b): +3 = 141 -- california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans (each read directly 2026-11-21).
   // 2026-11-21 (Commit C): +1 = 142 -- california-brn-endorsement-application-instructions (BRN end-app.pdf, read directly 2026-11-21).
   // 2026-12-15: +2 = 152 -- TDLR reciprocity application forms ELC-LIC-006 (Journeyman) and ELC-LIC-008 (Master), for the application fees.
-  assertEqual(sources.length, 152, "expected 152 total sources (150 + 2 TDLR reciprocity forms, 2026-12-15; 144 + texas-tsbpe-reciprocal-license-verification, texas-tsbpe-cbt-faq, texas-tsbpe-master-plumber-page, texas-tsbpe-rmp-page, texas-tsbpe-master-exam-application, texas-tsbpe-journeyman-exam-application, 2026-12-10; 142 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 141 + california-brn-endorsement-application-instructions, 2026-11-21; 138 + california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans, 2026-11-21; 137 + florida-statute-489-105, 2026-11-21; 134 + 3 RN sources, 2026-10-22; 122 + 9 OCILB reciprocity applications + 3 CSLB documents, 2026-10-22; 121 below + texas-tsbpe-louisiana-reciprocity): 88 + 4 Texas (Phase 2F.2) + 2 Arkansas + 5 Minnesota + 4 Utah (utah-oregon-reciprocal-agreement, utah-admin-code-r156-1-302, utah-dopl-master-electrician-endorsement-page, utah-dopl-journeyman-electrician-endorsement-page) + 1 Wyoming (wyoming-wsfm-electrical-licensing) + 4 Iowa (iowa-dial-electrical-licensing, iowa-dial-reciprocal-agreements-pdf, iowa-admin-code-481-401, iowa-admin-code-481-403) + 6 trade-transfer sources (florida-dbpr-cilb-10-endorsement, ohio-ocilb-out-of-state-testing-application, texas-tdlr-acr-contractor-application, texas-tsbpe-out-of-state-examination, california-cslb-reciprocity-requirements, california-cslb-reciprocal-classifications) + 5 origin-side trade sources (florida-dbpr-cilb-32-reciprocity, florida-fac-61g4-15-001, texas-tsbpe-administrative-rules-march-2026, california-cslb-c36-classification, california-cslb-c20-classification) + 1 Texas state-page source (texas-tdlr-removing-barriers-summary) + virginia-dpor-ulr (2026-10-09, Virginia ULR field)");
+  // 2026-12-15: +6 = 158 -- Utah endorsement maps (Journeyman, Master, Residential Master), the endorsement verification form, and DOPL's Electrical and Master Electrician pages.
+  // 2026-12-15: +1 = 159 -- Colorado Master application preview (2023 NEC sentence, quoted on /electrician/colorado and in the electrician guide).
+  assertEqual(sources.length, 159, "expected 159 total sources (158 + colorado-electrical-board-master-application-preview, 2026-12-15; 152 + 4 Utah endorsement PDFs and 2 DOPL pages, 2026-12-15; 150 + 2 TDLR reciprocity forms, 2026-12-15; 144 + texas-tsbpe-reciprocal-license-verification, texas-tsbpe-cbt-faq, texas-tsbpe-master-plumber-page, texas-tsbpe-rmp-page, texas-tsbpe-master-exam-application, texas-tsbpe-journeyman-exam-application, 2026-12-10; 142 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 141 + california-brn-endorsement-application-instructions, 2026-11-21; 138 + california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans, 2026-11-21; 137 + florida-statute-489-105, 2026-11-21; 134 + 3 RN sources, 2026-10-22; 122 + 9 OCILB reciprocity applications + 3 CSLB documents, 2026-10-22; 121 below + texas-tsbpe-louisiana-reciprocity): 88 + 4 Texas (Phase 2F.2) + 2 Arkansas + 5 Minnesota + 4 Utah (utah-oregon-reciprocal-agreement, utah-admin-code-r156-1-302, utah-dopl-master-electrician-endorsement-page, utah-dopl-journeyman-electrician-endorsement-page) + 1 Wyoming (wyoming-wsfm-electrical-licensing) + 4 Iowa (iowa-dial-electrical-licensing, iowa-dial-reciprocal-agreements-pdf, iowa-admin-code-481-401, iowa-admin-code-481-403) + 6 trade-transfer sources (florida-dbpr-cilb-10-endorsement, ohio-ocilb-out-of-state-testing-application, texas-tdlr-acr-contractor-application, texas-tsbpe-out-of-state-examination, california-cslb-reciprocity-requirements, california-cslb-reciprocal-classifications) + 5 origin-side trade sources (florida-dbpr-cilb-32-reciprocity, florida-fac-61g4-15-001, texas-tsbpe-administrative-rules-march-2026, california-cslb-c36-classification, california-cslb-c20-classification) + 1 Texas state-page source (texas-tdlr-removing-barriers-summary) + virginia-dpor-ulr (2026-10-09, Virginia ULR field)");
   const secondarySources = sources.filter((s) => s.authorityLevel === "supplementary");
   assert(secondarySources.length >= 5, "expected at least the 5 secondary discovery-only sources registered in Phase 3.1");
 });
@@ -3892,20 +3895,62 @@ await test("[Workflow file] .github/workflows/source-monitor.yml exists, is vali
   assert(fs.existsSync(workflowPath), "expected the new dedicated workflow file to exist");
   const src = fs.readFileSync(workflowPath, "utf-8");
   assert(!/git add \.\s*$/m.test(src), "must never blindly `git add .` — only the explicit monitoring-state path");
-  assert(src.includes("git add data/knowledge-base/monitoring/"), "must explicitly scope the git add to the monitoring-state directory only");
+  assert(src.includes("data/knowledge-base/monitoring/*) ;;"), "must allow changes in the monitoring-state directory only");
+  assertEqual(STATE_JOBS["source-monitor"].dir, "data/knowledge-base/monitoring", "the commit must be scoped to the monitoring-state directory only");
   assert(src.includes("npm run monitor"), "must reuse the existing CLI, not duplicate the orchestrator");
   assert(src.includes("npm run validate-data"), "must run validation before committing (Step 2 / Step 9)");
   assert(src.includes("workflow_dispatch"), "must support manual triggering");
   assert(src.includes("permissions:") && src.includes("contents: write"), "must declare the exact permission it needs, nothing broader");
 });
 
-await test("[Workflow schedule] the new workflow's cron schedule does not exactly collide with the existing data-pipeline.yml schedule", () => {
-  const existing = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "data-pipeline.yml"), "utf-8");
-  const newWorkflow = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "source-monitor.yml"), "utf-8");
-  const existingCron = existing.match(/cron:\s*"([^"]+)"/)?.[1];
-  const newCron = newWorkflow.match(/cron:\s*"([^"]+)"/)?.[1];
-  assert(!!existingCron && !!newCron, "expected both workflows to declare a cron schedule");
-  assert(existingCron !== newCron, `expected different schedules to avoid an exact-time collision — got "${existingCron}" and "${newCron}"`);
+// 2026-12-15: the pipeline marks records as verified because a page loaded, then regenerates /transfer records from
+// templates. If this fails: don't restore the schedule or add --conditions=react-server until both are fixed.
+await test("[PERMANENT] data-pipeline.yml has no schedule, keeps manual dispatch and its warning", () => {
+  const src = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "data-pipeline.yml"), "utf-8");
+  assert(!/^\s*schedule:/m.test(src) && !/^\s*-?\s*cron:/m.test(src), "data-pipeline.yml must not run on a schedule");
+  assert(src.includes("workflow_dispatch"), "manual dispatch stays available");
+  assert(src.includes("WARNING: do not run this workflow as it is"), "the warning must stay at the top of the file");
+  const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf-8"));
+  assert(!pkg.scripts.pipeline.includes("react-server"), "the pipeline script must not get the flag while the workflow is unsafe");
+});
+
+// main only accepts commits that passed the required check, so scheduled jobs keep their state on monitoring-data.
+await test("[PERMANENT] GSC Monitor and Source Monitor read and save state on monitoring-data, and never push to main", () => {
+  for (const [file, job] of [["gsc-monitor.yml", "gsc"], ["source-monitor.yml", "source-monitor"]] as const) {
+    const src = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", file), "utf-8");
+    assert(!src.includes("git push"), `${file} must not push by itself`);
+    const restore = src.indexOf(`run: npx tsx scripts/monitoring/state-branch.ts restore ${job}`);
+    const run = src.indexOf(job === "gsc" ? "run: npx tsx scripts/monitoring/gsc-monitor.ts" : "run: npm run monitor --");
+    const allowlist = src.indexOf("Enforce commit path allowlist");
+    const save = src.indexOf(`run: npx tsx scripts/monitoring/state-branch.ts save ${job}`);
+    assert(restore > 0 && restore < run && run < allowlist && allowlist < save, `${file}: restore, run, allowlist, save must run in that order`);
+    assert(/concurrency:[\s\S]*group: monitoring-data/.test(src), `${file} must share the monitoring-data concurrency group`);
+  }
+  const lib = fs.readFileSync(path.join(process.cwd(), "lib", "monitoring", "state-branch.ts"), "utf-8");
+  assertEqual(STATE_BRANCH, "monitoring-data");
+  assert(lib.includes("`HEAD:refs/heads/${STATE_BRANCH}`") && !lib.includes("--force"), "state pushes are normal pushes to the state branch only");
+});
+
+await test("monitoring-data registry merge: main owns the configuration, the more recent check history wins", () => {
+  const registry = loadMonitoringRegistry();
+  const [first, second, third] = registry.sources as [MonitoredSource, MonitoredSource, MonitoredSource];
+  const later = "2099-01-01T00:00:00.000Z";
+  const saved = {
+    ...registry,
+    sources: [
+      { ...first, title: "old title", totalChecks: 99, lastCheckedAt: later, lastContentHash: "newhash" },
+      { ...second, totalChecks: 1, lastCheckedAt: "2000-01-01T00:00:00.000Z" },
+      { ...third, lastCheckedAt: later, status: "active" as const },
+      { ...first, id: "removed-from-main" },
+    ],
+  };
+  const main = { ...registry, sources: registry.sources.map((s) => (s.id === third.id ? { ...s, status: "paused" as const } : s)) };
+  const merged = mergeRegistryState(main, saved);
+  assertEqual(merged.sources.length, registry.sources.length, "a source removed from main must not come back");
+  assertEqual(merged.sources[0]!.title, first.title, "configuration comes from main");
+  assertEqual(merged.sources[0]!.lastContentHash, "newhash", "newer history comes from the state branch");
+  assertEqual(merged.sources[1]!.totalChecks, second.totalChecks, "newer history on main is kept");
+  assertEqual(merged.sources[2]!.status, "paused", "a source paused on main stays paused");
 });
 
 await test("[PERMANENT — real GitHub Actions run caught this] .gitignore excludes data/_pipeline/cache/ contents (except .gitkeep) — the exact real-world cache-file leak the first live workflow run correctly refused to commit", () => {
@@ -5145,7 +5190,7 @@ await test("[PERMANENT — Phase 2D.3.2.1] computeSourceReconciliation() called 
   const explicitRnRecon = computeSourceReconciliation("registered-nurse");
   assertEqual(defaultRecon.totalSourceRecords, explicitRnRecon.totalSourceRecords, "the default call must match an explicit registered-nurse call exactly");
   const electricianRecon = computeSourceReconciliation("electrician");
-  assertEqual(electricianRecon.totalSourceRecords, 28, "electrician's source reconciliation must count exactly the 28 real electrician sources (2 Colorado + 2 Virginia + 4 Texas + 2 Arkansas + 5 Minnesota + 4 Utah + 1 Wyoming + 4 Iowa + texas-tdlr-removing-barriers-summary, registered 2026-10-09 for the Texas state page, + virginia-dpor-ulr + 2 TDLR reciprocity application forms, 2026-12-15), filtered via professionsCovered — never RN's sources");
+  assertEqual(electricianRecon.totalSourceRecords, 35, "electrician's source reconciliation must count exactly the 35 real electrician sources (colorado-electrical-board-master-application-preview, 2026-12-15 + 4 Utah endorsement PDFs and 2 DOPL pages, 2026-12-15 + 2 Colorado + 2 Virginia + 4 Texas + 2 Arkansas + 5 Minnesota + 4 Utah + 1 Wyoming + 4 Iowa + texas-tdlr-removing-barriers-summary, registered 2026-10-09 for the Texas state page, + virginia-dpor-ulr + 2 TDLR reciprocity application forms, 2026-12-15), filtered via professionsCovered — never RN's sources");
   assert(defaultRecon.totalSourceRecords !== electricianRecon.totalSourceRecords, "RN and electrician source counts must never be conflated into the same number");
 });
 
@@ -6001,8 +6046,15 @@ await test("electrician reciprocity records match the boards' text as read on 20
   }
 
   for (const t of ["journeyman", "master"]) {
-    assert(text(tier("utah", t).reciprocityRules).includes("only agreement we could read from Utah's side"), `Utah ${t} must state the limit of what was read`);
+    const ut = tier("utah", t);
+    const printed = t === "journeyman" ? "7/1/2020" : "7/27/2020";
+    assert(!text(ut.reciprocityRules).includes("only agreement"), `Utah ${t}: the Oregon agreement is a separate arrangement, not "the only agreement"`);
+    assert((ut.endorsementRules.sourceUrl ?? "").endsWith(`endorsement-to-utah-${t}-electrician.pdf`), `Utah ${t} endorsement must cite its own map, never another class's`);
+    for (const s of [`Last updated: ${printed}`, "at least one year", "active and in good standing", "not a guarantee"]) {
+      assert(text(ut.endorsementRules).includes(s), `Utah ${t} endorsement must state "${s}"`);
+    }
   }
+  assert(text(tier("utah", "master").requiredExams).includes("Utah Master Electrician Law and Rule examination"), "Utah Master must state the Law and Rule exam");
   const page = fs.readFileSync(path.join(process.cwd(), "app", "(site)", "[profession]", "[transfer]", "page.tsx"), "utf-8");
   assert(!/exactly one (shared )?agreement/.test(page), "Utah metadata must not claim exactly one agreement");
   assert(page.includes("3 jurisdictions for Journeyman and 7 for Master"), "Virginia metadata must match DPOR's agreements list");
@@ -6293,6 +6345,7 @@ const OFFICIAL_SOURCE_GUIDES = [
   "plumbing-license-reciprocity-by-state",
   "hvac-license-reciprocity-by-state",
   "california-rn-license-by-endorsement",
+  "journeyman-electrician-license-reciprocity", // 2026-12-15: rewritten as the 8-state comparison
 ];
 
 await test("guides: week-1 guides link only to registered official sources and state a last-verified date", () => {
@@ -6302,7 +6355,7 @@ await test("guides: week-1 guides link only to registered official sources and s
     const urls = [...body.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]!);
     assert(urls.length > 0, `${slug} cites no external sources`);
     for (const u of urls) assert(official.has(u), `${slug} links to ${u}, which is not a registered official source`);
-    assert(/Last verified: [A-Z][a-z]+ \d{1,2}, \d{4}/.test(body), `${slug} has no "Last verified:" line`);
+    assert(/Last (verified|researched or updated): [A-Z][a-z]+ \d{1,2}, \d{4}/.test(body), `${slug} has no "Last verified:" or "Last researched or updated:" line`);
     assert(!/licence/i.test(body), `${slug} uses UK spelling "licence"`);
   }
 });

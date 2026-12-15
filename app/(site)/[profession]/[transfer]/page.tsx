@@ -11,6 +11,7 @@ import { TrustMethodologySection } from "@/components/transfer-knowledge-base/Tr
 import { ColoradoElectricianContent } from "@/components/electrician-state/ColoradoElectricianContent";
 import { ColoradoMasterEndorsementQuestion } from "@/components/electrician-state/ColoradoMasterEndorsementQuestion";
 import { OtherStatesSaySection } from "@/components/electrician-state/OtherStatesSaySection";
+import { UtahEndorsementMaps } from "@/components/electrician-state/UtahEndorsementMaps";
 import { TexasNotListedSection } from "@/components/electrician-state/TexasNotListedSection";
 import { RelatedGuides } from "@/components/content/RelatedGuides";
 import { ReportErrorLink } from "@/components/content/ReportErrorLink";
@@ -102,8 +103,8 @@ const BOARD_ONLY_FIELDS: ReadonlySet<string> = new Set(["processingTime", "appli
  * "verified" field, never a needs_review one. Colorado, Virginia, Arkansas, Utah, and Iowa use bespoke phrasing instead
  * of the generic "Journeyman from X, Master from Y" template because a
  * flat number would misrepresent them: Colorado's Master tier has zero
- * reciprocity states (not merely fewer), Oregon's is the only agreement
- * readable from Utah's side (its pages return 403), Virginia's agreements
+ * reciprocity states (not merely fewer), Utah decides by
+ * endorsement map, not by a list of agreements, Virginia's agreements
  * include the District of Columbia, Arkansas's Master column and note
  * disagree (reciprocityRules is needs_review), and Iowa's 13-state reciprocal
  * list maps asymmetrically to its Master tier (only 8 of 13 states'
@@ -131,7 +132,7 @@ const ELECTRICIAN_STATE_META_DESCRIPTIONS: Record<string, string> = {
     "Arkansas electrician license reciprocity: the board lists 18 states for Journeyman. For Master, its list and its note disagree; we quote both.",
   minnesota:
     "Minnesota electrician license reciprocity: Journeyman recognized from 9 states, Master from 4. Sourced directly from Minnesota's licensing board.",
-  utah: "Utah electrical license reciprocity: Oregon is the only agreement we could read from Utah's side. It covers Journeyman and Master licenses without an exam.",
+  utah: "Utah electrical license by endorsement: its 2020 maps show which Journeyman and Master licenses count as equivalent. Oregon has a separate agreement.",
   wyoming:
     "Wyoming electrician license reciprocity: Journeyman recognized from 17 states, Master from 3. Sourced directly from Wyoming's licensing board.",
   iowa: "Iowa recognizes electrician licenses by reciprocity from 13 states; Master-tier eligibility varies by state. Sourced from Iowa's DIAL board.",
@@ -218,6 +219,7 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
         <ColoradoElectricianContent state={resolvedParams.transfer} tiers={data.tiers} otherStates={otherElectricianStates}>
           {resolvedParams.transfer === "texas" && <TexasNotListedSection />}
           {resolvedParams.transfer === "colorado" && <ColoradoMasterEndorsementQuestion />}
+          {resolvedParams.transfer === "utah" && <UtahEndorsementMaps />}
           <OtherStatesSaySection state={resolvedParams.transfer} />
           <RelatedGuides pagePath={`/electrician/${resolvedParams.transfer}`} className="mt-10" />
         </ColoradoElectricianContent>

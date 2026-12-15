@@ -46,3 +46,6 @@ data/_pipeline/cache/*
 # OpenNext / Cloudflare build output
 /.open-next/
 /.wrangler/
+
+# Local copies of source documents saved by hand (board PDFs). Never committed.
+_sources/
