@@ -117,11 +117,11 @@
     "notes": "Arkansas's reciprocity operates via listed state-by-state reciprocal agreements (17 CAR 210-509 plus the Board's own Reciprocal Agreements roster) under which an applicant must still be issued a distinct Arkansas license — not a single multistate license practiced across member states without a new license (the defining feature of a true compact, e.g. the Nurse Licensure Compact). Recorded as false to avoid conflating this reciprocal-agreement mechanism with a compact, matching the same reasoning already applied to Colorado's NERA-based reciprocity in colorado-journeyman.json."
   },
   "reciprocityRules": {
-    "value": "Arkansas reciprocates ORIGINAL (non-reciprocated) journeyman electrician licenses from 17 states: Alaska, Colorado, Idaho, Iowa, Maine, Minnesota, Montana, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, South Dakota, Texas, Vermont, Wisconsin, and Wyoming. A license that was itself obtained by reciprocity in the issuing state cannot be re-reciprocated into Arkansas — only an original license qualifies. Wyoming licenses reciprocate only if the applicant completed a USDOL-approved apprenticeship program of at least 576 classroom hours; no such extra condition applies to the other 16 states. Per 17 CAR 210-404(e)(2), the applicant must also hold the sister-state journeyman license in good standing, have held it for at least one year, and have been tested (examined) in that state.",
+    "value": "The board's page lists journeyman reciprocal agreements with 18 states: Alaska, Colorado, Idaho, Iowa, Maine, Minnesota, Montana, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, Oregon, South Dakota, Texas, Vermont, Wisconsin and Wyoming. It states: \"The Board only reciprocates an original license from the issuing state on this list. You cannot reciprocate a reciprocated license.\" For Wyoming, it adds: \"Wyoming will only reciprocate a journeyman’s license with an individual that has completed a USDOL approved apprenticeship program of at least 576 hours of classroom time.\"",
     "sourceUrl": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
     "sourceTitle": "Electrical Inspection and Licensing — Reciprocal Agreements",
     "sourceName": "Arkansas Department of Labor and Licensing, Board of Electrical Examiners",
-    "verifiedAt": "2026-09-04",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -135,10 +135,17 @@
         "reason": "Initial population from the Board of Electrical Examiners' Reciprocal Agreements page (state lists, Wyoming condition) and 17 CAR 210-404(e)(2) (good-standing/1-year/tested conditions).",
         "sourceUrl": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
         "reviewer": null
+      },
+      {
+        "previousValue": "Arkansas reciprocates ORIGINAL (non-reciprocated) journeyman electrician licenses from 17 states: Alaska, Colorado, Idaho, Iowa, Maine, Minnesota, Montana, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, South Dakota, Texas, Vermont, Wisconsin, and Wyoming. A license that was itself obtained by reciprocity in the issuing state cannot be re-reciprocated into Arkansas — only an original license qualifies. Wyoming licenses reciprocate only if the applicant completed a USDOL-approved apprenticeship program of at least 576 classroom hours; no such extra condition applies to the other 16 states. Per 17 CAR 210-404(e)(2), the applicant must also hold the sister-state journeyman license in good standing, have held it for at least one year, and have been tested (examined) in that state.",
+        "newValue": "The board's page lists journeyman reciprocal agreements with 18 states: Alaska, Colorado, Idaho, Iowa, Maine, Minnesota, Montana, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, Oregon, South Dakota, Texas, Vermont, Wisconsin and Wyoming. It states: \"The Board only reciprocates an original license from the issuing state on this list. You cannot reciprocate a reciprocated license.\" For Wyoming, it adds: \"Wyoming will only reciprocate a journeyman’s license with an individual that has completed a USDOL approved apprenticeship program of at least 576 hours of classroom time.\"",
+        "changedAt": "2026-12-15",
+        "reason": "Re-read the raw page on 2026-12-15 (HTTP 200; the page's own dateModified is 2026-12-14): the Journeyman column now has 18 states, adding Oregon. displayHold lifted because the list was read and quoted directly.",
+        "sourceUrl": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
+        "reviewer": null
       }
     ],
-    "notes": "The 17-state Journeyman list and the Wyoming-specific apprenticeship-hours condition come from the Board's own 'Reciprocal Agreements' page content (retrieved 2026-09-04, page is Cloudflare-protected against automated fetch — content obtained via direct browser access); the 1-year-held/tested/good-standing conditions come from the codified rules text, 17 CAR 210-404(e)(2) (see arkansas-electrical-board-rules). A separate, smaller 4-state Master Reciprocal Agreement list (Iowa, North Dakota, Oregon, Texas) governs MASTER-tier reciprocity, with a materially different asymmetric rule — tracked separately in arkansas-master.json, not conflated with this Journeyman-tier record.",
-    "displayHold": "Arkansas Department of Labor and Licensing page returns HTTP 403 / a CAPTCHA to automated reads; the reciprocal-agreement state lists are not in the readable 17 CAR Part 210 rules (2026-10-22)."
+    "notes": "State list read from the Journeyman Reciprocal Agreement column of the page's table on 2026-12-15 (page dateModified 2026-12-14T18:04:42+00:00). The 1-year, tested and good-standing conditions are in 17 CAR 210-404(e)(2) and are recorded under requiredExperience. The displayHold set on 2026-10-22 (the page returned HTTP 403 to automated reads) was lifted the same day. The Master column is tracked separately in arkansas-master.json."
   },
   "endorsementRules": {
     "value": "Unknown",

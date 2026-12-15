@@ -9,11 +9,11 @@
   "sourceType": "official-board",
   "official": true,
   "authorityLevel": "authoritative",
-  "authorityRationale": "The Board of Electrical Examiners' own licensing page — the only source for the exact Journeyman and Master reciprocal-agreement state lists, the asymmetric Master-reciprocates-as-Journeyman rule (except Oregon and North Dakota), and the Wyoming apprenticeship-hours condition. This content is not present in the codified administrative rules text (17 CAR Part 210); it is the Board's own maintained reciprocal-agreements roster.",
+  "authorityRationale": "The Board of Electrical Examiners' own licensing page — the only source for the Journeyman and Master reciprocal-agreement lists and the Wyoming apprenticeship-hours condition. Read in raw text 2026-12-15 (dateModified 2026-12-14): its Master column (Iowa, Oregon, Texas) and its note (\"except for Oregon and North Dakota\") disagree. This content is not in the administrative rules (17 CAR Part 210).",
   "specificity": "field-specific",
   "reliabilityScore": 0.95,
   "reliabilityRationale": "Official, live Board of Electrical Examiners page — directly analogous to the Colorado DORA Applications page (colorado-electrical-board-applications) already used as the primary source for Colorado's exact reciprocal-state list.",
   "lastCrawl": null,
-  "lastManualVerification": "2026-09-04",
+  "lastManualVerification": "2026-12-15",
   "fieldsUsingThisSource": 8
 }

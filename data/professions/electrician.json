@@ -15,7 +15,7 @@
   "faqs": [
     {
       "question": "Does Texas have electrician reciprocity with other states?",
-      "answer": "Only with specific states. TDLR's out-of-state page lists Journeyman Electrician reciprocity with Alabama, Alaska, Arkansas, Idaho, Iowa, Nebraska, New Mexico, Oklahoma, South Dakota and Wyoming, and Master Electrician reciprocity with Alabama, Arkansas, Iowa, Louisiana, Nebraska, North Carolina, Ohio and Tennessee."
+      "answer": "Only with specific states. TDLR's out-of-state page lists Journeyman Electrician reciprocity with Alabama, Alaska, Arkansas, Idaho, Iowa, Nebraska, New Mexico, Oklahoma, South Dakota and Wyoming, and Master Electrician reciprocity with Alabama, Arkansas, Iowa, Louisiana, Mississippi, Nebraska, North Carolina, Ohio and Tennessee."
     }
   ],
   "relatedProfessions": [
@@ -23,5 +23,5 @@
     "plumber",
     "contractor"
   ],
-  "updatedAt": "2026-10-09"
+  "updatedAt": "2026-12-15"
 }

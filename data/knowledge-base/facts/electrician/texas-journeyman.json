@@ -2,6 +2,7 @@
   "profession": "electrician",
   "state": "texas",
   "licenseTier": "journeyman",
+  "endorsementFeeNote": "APPLICATION FEE: $30 (FEE IS NON-REFUNDABLE)",
   "licensingBoard": {
     "value": "Texas Department of Licensing and Regulation (TDLR)",
     "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
@@ -154,11 +155,11 @@
     "notes": "TDLR's official materials use the term 'reciprocity' specifically for these named agreements; a separately-named general 'endorsement' pathway distinct from reciprocity was not confirmed in Phase 2F/2F.1 research."
   },
   "requiredExams": {
-    "value": "Applicants must have taken and passed the reciprocal state's own statewide examination for electrical work — Texas does not require a separate Texas exam under reciprocity, but TDLR verifies the original exam was passed via a letter of good standing from the issuing state.",
+    "value": "TDLR's out-of-state page requires: \"Taken and passed the reciprocal state’s examination\". It says: \"The Department will contact the state licensing authority to certify the following: you have passed the statewide examination for electrical work in that state, you are licensed as a Journeyman Electrician, and that your license is in good standing.\"",
     "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
     "sourceTitle": "Transfer Your Out-of-State Electrician License to Texas",
     "sourceName": "Texas Department of Licensing and Regulation (TDLR)",
-    "verifiedAt": "2026-08-27",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -172,9 +173,17 @@
         "reason": "Phase 2F.2: initial population from official TDLR sources verified in Phase 2F/2F.1.",
         "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
         "reviewer": null
+      },
+      {
+        "previousValue": "Applicants must have taken and passed the reciprocal state's own statewide examination for electrical work — Texas does not require a separate Texas exam under reciprocity, but TDLR verifies the original exam was passed via a letter of good standing from the issuing state.",
+        "newValue": "TDLR's out-of-state page requires: \"Taken and passed the reciprocal state’s examination\". It says: \"The Department will contact the state licensing authority to certify the following: you have passed the statewide examination for electrical work in that state, you are licensed as a Journeyman Electrician, and that your license is in good standing.\"",
+        "changedAt": "2026-12-15",
+        "reason": "The record said TDLR verifies by a letter of good standing from the issuing state. TDLR's page (raw text, 2026-12-15) says TDLR contacts the state itself for journeyman applicants; it asks for the letter only under Master Electrician.",
+        "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
+        "reviewer": null
       }
     ],
-    "notes": null
+    "notes": "Form ELC-LIC-006 (rev Jun 2026) agrees: \"The Department will contact the state licensing authority that certifies you are licensed as a journeyman electrician and that your license is in good standing.\""
   },
   "requiredExperience": {
     "value": "Must have held the reciprocal license for at least 1 year, and have at least 8,000 hours of experience under the supervision of a master electrician.",
@@ -214,11 +223,11 @@
     "notes": "Not separately addressed from the experience/exam requirements in the official sources reviewed."
   },
   "requiredDocuments": {
-    "value": "A letter of good standing from the issuing state's licensing authority, confirming the applicant passed the statewide electrical exam, holds a current Journeyman Electrician license, and is in good standing.",
+    "value": "For each journeyman state, TDLR's out-of-state page lists the completed reciprocity application form, \"License fee of $30.00\" and \"Copy of your state-issued license\". It does not list a letter of good standing for journeyman applicants.",
     "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
     "sourceTitle": "Transfer Your Out-of-State Electrician License to Texas",
     "sourceName": "Texas Department of Licensing and Regulation (TDLR)",
-    "verifiedAt": "2026-08-27",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -230,6 +239,14 @@
         "newValue": "A letter of good standing from the issuing state's licensing authority, confirming the applicant passed the statewide electrical exam, holds a current Journeyman Electrician license, and is in good standing.",
         "changedAt": "2026-08-27",
         "reason": "Phase 2F.2: initial population from official TDLR sources verified in Phase 2F/2F.1.",
+        "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
+        "reviewer": null
+      },
+      {
+        "previousValue": "A letter of good standing from the issuing state's licensing authority, confirming the applicant passed the statewide electrical exam, holds a current Journeyman Electrician license, and is in good standing.",
+        "newValue": "For each journeyman state, TDLR's out-of-state page lists the completed reciprocity application form, \"License fee of $30.00\" and \"Copy of your state-issued license\". It does not list a letter of good standing for journeyman applicants.",
+        "changedAt": "2026-12-15",
+        "reason": "The record listed a letter of good standing; TDLR's page (raw text, 2026-12-15) lists that letter only for Master applicants.",
         "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
         "reviewer": null
       }
@@ -251,18 +268,27 @@
     "notes": "Not stated in any official TDLR source reviewed this session."
   },
   "endorsementFeeUsd": {
-    "value": "Unknown",
-    "sourceUrl": null,
-    "sourceTitle": null,
-    "sourceName": null,
-    "verifiedAt": null,
-    "verificationMethod": null,
+    "value": 30,
+    "sourceUrl": "https://www.tdlr.texas.gov/electricians/forms/elc-lic-006-journeyman-electrician-license-by-reciprocity-application.pdf",
+    "sourceTitle": "Journeyman Electrician License by Reciprocity Application (ELC-LIC-006, rev Jun 2026)",
+    "sourceName": "Texas Department of Licensing and Regulation (TDLR)",
+    "verifiedAt": "2026-12-15",
+    "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
-    "confidence": 0,
-    "confidenceLevel": "unknown",
-    "history": [],
-    "notes": "Not independently confirmed against an official TDLR fee schedule this session — a secondary source cited $30, not used per the no-fabrication policy."
+    "confidence": 0.95,
+    "confidenceLevel": "verified",
+    "history": [
+      {
+        "previousValue": "Unknown",
+        "newValue": 30,
+        "changedAt": "2026-12-15",
+        "reason": "TDLR's reciprocity application form ELC-LIC-006 (rev Jun 2026), raw text read 2026-12-15, states: \"APPLICATION FEE: $30 (FEE IS NON-REFUNDABLE)\".",
+        "sourceUrl": "https://www.tdlr.texas.gov/electricians/forms/elc-lic-006-journeyman-electrician-license-by-reciprocity-application.pdf",
+        "reviewer": null
+      }
+    ],
+    "notes": "Labeled an application fee because the form says so. TDLR's out-of-state page (https://www.tdlr.texas.gov/electricians/out-of-state.htm, read 2026-12-15) calls the same amount \"License fee of $30.00\"."
   },
   "renewalFeeUsd": {
     "value": "Unknown",

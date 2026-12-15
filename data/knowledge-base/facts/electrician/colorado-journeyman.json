@@ -87,10 +87,10 @@
   },
   "compactMembership": {
     "value": false,
-    "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=9814&fileName=3+CCR+710-1",
+    "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12714&fileName=3+CCR+710-1",
     "sourceTitle": "3 CCR 710-1 \u2014 State Electrical Board Rules and Regulations",
     "sourceName": "Colorado Secretary of State (official regulation text, State Electrical Board rules)",
-    "verifiedAt": "2026-08-25",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -103,6 +103,14 @@
         "changedAt": "2026-08-25",
         "reason": "Phase 2D.3.2: initial population from official sources verified in Phase 2D.1/2D.2.",
         "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=9814&fileName=3+CCR+710-1",
+        "reviewer": null
+      },
+      {
+        "previousValue": false,
+        "newValue": false,
+        "changedAt": "2026-12-15",
+        "reason": "Source link moved from the archived 11/30/2021 version to the current one; the Secretary of State lists it as \"09/22/2026 (PDF)\" under Current version. The License by Reciprocity rule still refers to NERA member states.",
+        "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12714&fileName=3+CCR+710-1",
         "reviewer": null
       }
     ],
