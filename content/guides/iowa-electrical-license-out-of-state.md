@@ -2,7 +2,7 @@
 
 This guide sets out what the Iowa Electrical Examining Board, part of the Department of Inspections, Appeals, and Licensing (DIAL), publishes for electricians who already hold a license in another state. It covers the reciprocal agreements, the conditions in Iowa's administrative rules, the route for out-of-state electricians from states without an agreement, the license fees, continuing education, and how to apply.
 
-It covers journeyman and master Class A licenses. It does not cover residential, special or Class B licenses in detail, electrical contractor requirements, or permits. Our [journeyman reciprocity guide](/guides/journeyman-electrician-license-reciprocity) compares Iowa's journeyman agreements with Texas and Minnesota; this guide covers Iowa's own rules more fully.
+It covers journeyman and master Class A licenses. It does not cover residential, special or Class B licenses in detail, electrical contractor requirements, or permits. Our guide to [electrician license reciprocity by state](/guides/journeyman-electrician-license-reciprocity) compares Iowa with seven other states; this guide covers Iowa's own rules more fully.
 
 ## What the Board's Own Text Says
 
@@ -83,7 +83,7 @@ Confirm these with the Iowa Electrical Examining Board before you apply:
 
 - [Iowa electrician license reciprocity](/electrician/iowa)
 - [Minnesota electrician license reciprocity](/electrician/minnesota)
-- [Journeyman electrician license reciprocity: Texas, Minnesota and Iowa](/guides/journeyman-electrician-license-reciprocity)
+- [Electrician License Reciprocity by State: 8 States Compared](/guides/journeyman-electrician-license-reciprocity)
 - [How to request license verification](/guides/how-to-request-license-verification)
 - [Electrician licensing by state](/profession/electrician)
 
