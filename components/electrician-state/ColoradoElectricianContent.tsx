@@ -70,6 +70,11 @@ function FieldRow({ label, field, boardOnly, usd, note }: Row) {
   );
 }
 
+/** Badge text for a tier whose reciprocityRules is needs_review, where the board's own list can be named. */
+const UNRESOLVED_BADGES: Record<string, string> = {
+  "arkansas-master": "Board lists Iowa, Oregon, Texas; its note is unresolved",
+};
+
 function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFacts }) {
   const tierLabel = tier === "journeyman" ? "Journeyman Electrician" : "Master Electrician";
   const reciprocityAllowed = facts.reciprocityRules.value !== "Unknown" && !String(facts.reciprocityRules.value).toLowerCase().includes("may not be granted by reciprocity");
@@ -104,7 +109,7 @@ function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFact
         {/* No badge when the reciprocity field isn't shown (unknown or held): "NOT Available" would be a claim we can't make. */}
         {facts.reciprocityRules.value !== "Unknown" && (
           facts.reciprocityRules.status === "needs_review" ? (
-            <Badge variant="outline">Board lists reciprocity; its note is unresolved</Badge>
+            <Badge variant="outline">{UNRESOLVED_BADGES[`${facts.state}-${tier}`] ?? "Board lists reciprocity; its note is unresolved"}</Badge>
           ) : (
             <Badge variant={badgeVariant}>{reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available"}</Badge>
           )
