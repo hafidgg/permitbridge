@@ -109,7 +109,7 @@
     "notes": "Both Utah's Oregon-reciprocity and general-endorsement mechanisms result in Utah issuing its own distinct Master Electrician certificate — not a single multistate license practiced across member states without a new license (the defining feature of a true compact, e.g. the Nurse Licensure Compact). Recorded as false, matching the same reasoning already applied to every other electrician state file."
   },
   "reciprocityRules": {
-    "value": "Under the Utah-Oregon agreement (BCD# 73-0-452), Utah issues master electrician certificates, and Oregon general supervising electrician licenses, without examination. The applicant's Oregon general supervising electrician license or Utah master electrician certificate must have been obtained by examination with a minimum score of 75%, and be current, active and in good standing. The applicant must have qualified by working as a licensed journeyman with a valid journeyman electrical license or certificate for four years (8,000 hours), or experience the licensing state found equivalent. Oregon's is the only agreement we could read from Utah's side.",
+    "value": "Under the Utah-Oregon agreement (BCD# 73-0-452), Utah issues master electrician certificates, and Oregon general supervising electrician licenses, without examination. The applicant's Oregon general supervising electrician license or Utah master electrician certificate must have been obtained by examination with a minimum score of 75%, and be current, active and in good standing. The applicant must have qualified by working as a licensed journeyman with a valid journeyman electrical license or certificate for four years (8,000 hours), or experience the licensing state found equivalent. This agreement is separate from Utah's endorsement maps.",
     "sourceUrl": "https://www.oregon.gov/bcd/licensing/Documents/reciprocal-licenses/s-utah.pdf",
     "sourceTitle": "Reciprocal Agreement — Utah Journeyman & Master and Oregon Journeyman & Supervisor Electrical Licenses (BCD# 73-0-452)",
     "sourceName": "Utah Division of Occupational and Professional Licensing (DOPL) & Oregon Building Codes Division",
@@ -143,16 +143,24 @@
         "reason": "Re-read the Oregon-hosted agreement on 2026-12-15 (text unchanged). Scope sentence added: other agreements could not be checked on Utah's side.",
         "sourceUrl": "https://www.oregon.gov/bcd/licensing/Documents/reciprocal-licenses/s-utah.pdf",
         "reviewer": null
+      },
+      {
+        "previousValue": "Under the Utah-Oregon agreement (BCD# 73-0-452), Utah issues master electrician certificates, and Oregon general supervising electrician licenses, without examination. The applicant's Oregon general supervising electrician license or Utah master electrician certificate must have been obtained by examination with a minimum score of 75%, and be current, active and in good standing. The applicant must have qualified by working as a licensed journeyman with a valid journeyman electrical license or certificate for four years (8,000 hours), or experience the licensing state found equivalent. Oregon's is the only agreement we could read from Utah's side.",
+        "newValue": "Under the Utah-Oregon agreement (BCD# 73-0-452), Utah issues master electrician certificates, and Oregon general supervising electrician licenses, without examination. The applicant's Oregon general supervising electrician license or Utah master electrician certificate must have been obtained by examination with a minimum score of 75%, and be current, active and in good standing. The applicant must have qualified by working as a licensed journeyman with a valid journeyman electrical license or certificate for four years (8,000 hours), or experience the licensing state found equivalent. This agreement is separate from Utah's endorsement maps.",
+        "changedAt": "2026-12-15",
+        "reason": "Utah's endorsement maps were read on 2026-12-15, so the sentence about what could be read from Utah's side was replaced.",
+        "sourceUrl": "https://www.oregon.gov/bcd/licensing/Documents/reciprocal-licenses/s-utah.pdf",
+        "reviewer": null
       }
     ],
-    "notes": "A commonly repeated secondary-source claim (multiple contractor-license aggregator blogs — servicetitan.com, contractorlicenserequirements.com, ultimateelectriciansguide.com, sparkshift.app, and others) states Utah has bilateral reciprocity with Arizona, Nevada, Idaho, Colorado, and Wyoming. This was actively investigated: the official DOPL 'equivalent states' endorsement-map PDFs referenced by the Journeyman and Master out-of-state-by-endorsement pages (endorsement-to-utah-journeyman-electrician.pdf, endorsement-to-utah-master-electrician.pdf) returned HTTP 403 on every automated fetch attempt (multiple tries, including a retry after the user manually accessed the surrounding HTML pages), and no official source confirming or denying this specific 5-state list was found anywhere. It is NOT included as fact here — absence of confirmation is treated as absence, not silently assumed true. This gap should be revisited if the endorsement-map PDFs become reachable. 2026-12-15: Utah's licensing-division pages (commerce.utah.gov and dopl.utah.gov) returned HTTP 403 again, so nothing on them was re-read."
+    "notes": "A commonly repeated secondary-source claim (multiple contractor-license aggregator blogs — servicetitan.com, contractorlicenserequirements.com, ultimateelectriciansguide.com, sparkshift.app, and others) states Utah has bilateral reciprocity with Arizona, Nevada, Idaho, Colorado, and Wyoming. This was actively investigated: the official DOPL 'equivalent states' endorsement-map PDFs referenced by the Journeyman and Master out-of-state-by-endorsement pages (endorsement-to-utah-journeyman-electrician.pdf, endorsement-to-utah-master-electrician.pdf) returned HTTP 403 on every automated fetch attempt (multiple tries, including a retry after the user manually accessed the surrounding HTML pages), and no official source confirming or denying this specific 5-state list was found anywhere. It is NOT included as fact here — absence of confirmation is treated as absence, not silently assumed true. 2026-12-15: Utah's licensing-division pages (commerce.utah.gov and dopl.utah.gov) returned HTTP 403 again, so nothing on them was re-read. 2026-12-15 (later): the map PDFs, saved by hand from https://commerce.utah.gov/wp-content/uploads/2022/09/, were read. They show licenses Utah deems equivalent for endorsement; they are not reciprocal agreements."
   },
   "endorsementRules": {
-    "value": "For any state OTHER than Oregon, an out-of-state master electrician license holder must apply through Utah's general licensure-BY-ENDORSEMENT pathway (Utah Code 58-1-302; Utah Admin. Code R156-1-302). Unlike Oregon reciprocity, this pathway does NOT waive Utah's own examination: DOPL's own Master Electrician Out-of-State Applicants Applying by Endorsement page states explicitly, 'All applicants will be required to pass the Utah Master Electrician Law and Rule examination,' regardless of the applicant's origin state or existing license.",
-    "sourceUrl": "https://dopl.utah.gov/electrical/apply-for-a-license/master-electrician/out-of-state-by-endorsement/",
-    "sourceTitle": "Master Electrician Out of State Applicants Applying by Endorsement",
-    "sourceName": "Utah Division of Occupational and Professional Licensing (DOPL)",
-    "verifiedAt": "2026-09-04",
+    "value": "Utah publishes a map of other states' master licenses, printed \"Last updated: 7/27/2020\". States in green hold a license marked \"Equivalent to Utah License\". To apply with one, \"you must have held the license type indicated on the map for at least one year. Additionally, the license must be active and in good standing.\" You must also submit \"an official verification of your license\" with the application and fees. The map warns that it \"is not a guarantee of meeting the requirements for licensure.\"",
+    "sourceUrl": "https://commerce.utah.gov/wp-content/uploads/2022/09/endorsement-to-utah-master-electrician.pdf",
+    "sourceTitle": "Endorsement to Utah: Master Electrician (PDF, last updated 7/27/2020)",
+    "sourceName": "Utah Division of Professional Licensing (DOPL)",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -166,16 +174,24 @@
         "reason": "Initial population from DOPL's Master Electrician Out-of-State Applicants Applying by Endorsement page, relayed by the user after automated fetch returned HTTP 403.",
         "sourceUrl": "https://dopl.utah.gov/electrical/apply-for-a-license/master-electrician/out-of-state-by-endorsement/",
         "reviewer": null
+      },
+      {
+        "previousValue": "For any state OTHER than Oregon, an out-of-state master electrician license holder must apply through Utah's general licensure-BY-ENDORSEMENT pathway (Utah Code 58-1-302; Utah Admin. Code R156-1-302). Unlike Oregon reciprocity, this pathway does NOT waive Utah's own examination: DOPL's own Master Electrician Out-of-State Applicants Applying by Endorsement page states explicitly, 'All applicants will be required to pass the Utah Master Electrician Law and Rule examination,' regardless of the applicant's origin state or existing license.",
+        "newValue": "Utah publishes a map of other states' master licenses, printed \"Last updated: 7/27/2020\". States in green hold a license marked \"Equivalent to Utah License\". To apply with one, \"you must have held the license type indicated on the map for at least one year. Additionally, the license must be active and in good standing.\" You must also submit \"an official verification of your license\" with the application and fees. The map warns that it \"is not a guarantee of meeting the requirements for licensure.\"",
+        "changedAt": "2026-12-15",
+        "reason": "Rewritten from the raw text of Utah's own master endorsement map (PDF saved by hand, read 2026-12-15).",
+        "sourceUrl": "https://commerce.utah.gov/wp-content/uploads/2022/09/endorsement-to-utah-master-electrician.pdf",
+        "reviewer": null
       }
     ],
-    "notes": "Utah is the first of PermitBridge's electrician states where 'reciprocity' and 'endorsement' are genuinely distinct, separately governed pathways rather than interchangeable terminology — every prior state (Colorado, Virginia, Texas, Arkansas, Minnesota) left this field Unknown because no such distinction existed in their materials."
+    "notes": "Open question: the 2020 map requires an active license. Utah's current endorsement statute and rules may differ, so applicants are told to ask DOPL. Add the exact text of Utah Code 58-1-302 (effective 7/1/2026) once the official copy is supplied."
   },
   "requiredExams": {
-    "value": "Under the Utah-Oregon agreement, the master electrician certificate is issued without examination, provided the applicant's license or certificate was obtained by examination with a minimum score of 75%.",
-    "sourceUrl": "https://www.oregon.gov/bcd/licensing/Documents/reciprocal-licenses/s-utah.pdf",
-    "sourceTitle": "Reciprocal Agreement: Utah Journeyman & Master and Oregon Journeyman & Supervisor Electrical Licenses (BCD# 73-0-452)",
-    "sourceName": "Utah Division of Occupational and Professional Licensing (DOPL)",
-    "verifiedAt": "2026-10-22",
+    "value": "Utah's Master page says: \"All applicants will be required to pass the Utah Master Electrician Law and Rule examination.\" The Utah-Oregon agreement says the certificate is issued without examination, provided the applicant's license was obtained by examination with a minimum score of 75%. Oregon license holders should ask Utah whether the Law and Rule exam still applies to them.",
+    "sourceUrl": "https://commerce.utah.gov/dopl/electrical/apply-for-a-license/master-electrician/",
+    "sourceTitle": "Master Electrician",
+    "sourceName": "Utah Division of Professional Licensing (DOPL)",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -197,9 +213,17 @@
         "reason": "Re-sourced from the DOPL endorsement page (HTTP 403 to automated reads) to the Utah-Oregon agreement (raw text); dropped the unverifiable DOPL quote.",
         "sourceUrl": "https://www.oregon.gov/bcd/licensing/Documents/reciprocal-licenses/s-utah.pdf",
         "reviewer": null
+      },
+      {
+        "previousValue": "Under the Utah-Oregon agreement, the master electrician certificate is issued without examination, provided the applicant's license or certificate was obtained by examination with a minimum score of 75%.",
+        "newValue": "Utah's Master page says: \"All applicants will be required to pass the Utah Master Electrician Law and Rule examination.\" The Utah-Oregon agreement says the certificate is issued without examination, provided the applicant's license was obtained by examination with a minimum score of 75%. Oregon license holders should ask Utah whether the Law and Rule exam still applies to them.",
+        "changedAt": "2026-12-15",
+        "reason": "Law and Rule exam sentence restored from Utah's current Master page (read 2026-12-15 as a browser copy supplied by the site operator). The Oregon agreement text is kept beside it.",
+        "sourceUrl": "https://commerce.utah.gov/dopl/electrical/apply-for-a-license/master-electrician/",
+        "reviewer": null
       }
     ],
-    "notes": "Contrast with utah-journeyman.json, where the equivalent field is marked needs_review because the Journeyman-tier endorsement page's content could not be retrieved — only the Master-tier page's content was successfully relayed."
+    "notes": "Page read 2026-12-15 as a browser copy supplied by the site operator. It says \"All applicants\"; the Oregon agreement (s-utah.pdf) says \"without examination\". Open question: which one governs Oregon license holders is not stated."
   },
   "requiredExperience": {
     "value": "For the Oregon RECIPROCITY pathway specifically: at least 4 years (8,000 hours) working as a licensed journeyman electrician, holding a current, active, good-standing license/certificate (Oregon General Supervising Electrician or Utah Master Electrician, as applicable) originally obtained by examination at a minimum 75% score — or equivalent experience as determined by the licensing state.",

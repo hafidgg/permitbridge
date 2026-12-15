@@ -75,12 +75,19 @@ const UNRESOLVED_BADGES: Record<string, string> = {
   "arkansas-master": "Board lists Iowa, Oregon, Texas; its note is unresolved",
 };
 
+/** Utah decides by endorsement map; the agreement with Oregon is a separate arrangement, so both are named. */
+const ENDORSEMENT_STATES: Record<string, { badge: string; agreementLabel: string }> = {
+  utah: { badge: "Endorsement by map; separate Oregon agreement", agreementLabel: "Agreement with Oregon" },
+};
+
 function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFacts }) {
   const tierLabel = tier === "journeyman" ? "Journeyman Electrician" : "Master Electrician";
   const reciprocityAllowed = facts.reciprocityRules.value !== "Unknown" && !String(facts.reciprocityRules.value).toLowerCase().includes("may not be granted by reciprocity");
   const badgeVariant: "success" | "destructive" = reciprocityAllowed ? "success" : "destructive";
+  const endorsement = ENDORSEMENT_STATES[facts.state];
   const rows: Row[] = [
-    { label: "Reciprocity Rules", field: facts.reciprocityRules },
+    ...(endorsement ? [{ label: "Endorsement", field: facts.endorsementRules }] : []),
+    { label: endorsement?.agreementLabel ?? "Reciprocity Rules", field: facts.reciprocityRules },
     { label: "Licensing Board", field: facts.licensingBoard },
     { label: "Exam Requirement", field: facts.requiredExams, boardOnly: true },
     { label: "Experience Requirement", field: facts.requiredExperience, boardOnly: true },
@@ -111,7 +118,7 @@ function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFact
           facts.reciprocityRules.status === "needs_review" ? (
             <Badge variant="outline">{UNRESOLVED_BADGES[`${facts.state}-${tier}`] ?? "Board lists reciprocity; its note is unresolved"}</Badge>
           ) : (
-            <Badge variant={badgeVariant}>{reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available"}</Badge>
+            <Badge variant={badgeVariant}>{endorsement?.badge ?? (reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available")}</Badge>
           )
         )}
       </div>

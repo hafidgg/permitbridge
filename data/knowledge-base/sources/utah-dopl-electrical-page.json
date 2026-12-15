@@ -1,0 +1,19 @@
+{
+  "id": "utah-dopl-electrical-page",
+  "agencyName": "Utah Division of Professional Licensing (DOPL)",
+  "website": "https://commerce.utah.gov/dopl/electrical/",
+  "jurisdiction": "utah",
+  "professionsCovered": [
+    "electrician"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "Utah's electrical licensing page. It warns that fees and application requirements may have changed and to use the most current version of the application.",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official page, read 2026-12-15 as a browser copy supplied by the site operator; the host returns 403 to automated reads.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-15",
+  "fieldsUsingThisSource": 0
+}

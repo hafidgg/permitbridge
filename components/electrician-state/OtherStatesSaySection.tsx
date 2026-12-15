@@ -27,8 +27,9 @@ const SECTIONS: Record<string, { heading: string; intro: string; statements: Sta
     closing: "We have not resolved this. If you hold an Iowa Master license, ask the Arkansas board which license you would receive.",
   },
   utah: {
-    heading: "What Colorado and Wyoming say about Utah",
-    intro: "Two other boards list Utah for journeyman electricians moving to their states:",
+    heading: "Colorado and Wyoming: what Utah's own maps show",
+    intro:
+      'Utah\'s Journeyman map ("Last updated: 7/1/2020") and Master map ("Last updated: 7/27/2020") show Colorado and Wyoming in green, "Equivalent to Utah License". The Residential Master map ("Last updated: 7/27/2020") shows both in gray, "No Equivalent State or Territory License to Utah". In the other direction, both boards list Utah for journeyman electricians moving to their states:',
     statements: [
       {
         state: "Colorado",
@@ -46,7 +47,7 @@ const SECTIONS: Record<string, { heading: string; intro: string; statements: Sta
       },
     ],
     closing:
-      "That is their side. It does not show that Utah accepts a Colorado or Wyoming license. We could not open Utah's licensing pages on December 15, 2026, so ask Utah's licensing division.",
+      "Utah's maps cover licenses coming into Utah. The two lists cover Utah journeyman licenses going to Colorado or Wyoming.",
   },
 };
 
