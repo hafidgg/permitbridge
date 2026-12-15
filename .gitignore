@@ -42,3 +42,6 @@ next-env.d.ts
 # outside the intended data/knowledge-base/monitoring/ path allowlist.
 data/_pipeline/cache/*
 !data/_pipeline/cache/.gitkeep
+
+# Local copies of source documents saved by hand (board PDFs). Never committed.
+_sources/
