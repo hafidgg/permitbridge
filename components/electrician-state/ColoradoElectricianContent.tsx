@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportErrorLink } from "@/components/content/ReportErrorLink";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { getSourceByUrl } from "@/lib/knowledge-base/transfer-rule-data";
@@ -69,6 +70,11 @@ function FieldRow({ label, field, boardOnly, usd, note }: Row) {
   );
 }
 
+/** Badge text for a tier whose reciprocityRules is needs_review, where the board's own list can be named. */
+const UNRESOLVED_BADGES: Record<string, string> = {
+  "arkansas-master": "Board lists Iowa, Oregon, Texas; its note is unresolved",
+};
+
 function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFacts }) {
   const tierLabel = tier === "journeyman" ? "Journeyman Electrician" : "Master Electrician";
   const reciprocityAllowed = facts.reciprocityRules.value !== "Unknown" && !String(facts.reciprocityRules.value).toLowerCase().includes("may not be granted by reciprocity");
@@ -102,7 +108,11 @@ function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFact
         <h2 className="text-2xl font-bold tracking-tight">{tierLabel}</h2>
         {/* No badge when the reciprocity field isn't shown (unknown or held): "NOT Available" would be a claim we can't make. */}
         {facts.reciprocityRules.value !== "Unknown" && (
-          <Badge variant={badgeVariant}>{reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available"}</Badge>
+          facts.reciprocityRules.status === "needs_review" ? (
+            <Badge variant="outline">{UNRESOLVED_BADGES[`${facts.state}-${tier}`] ?? "Board lists reciprocity; its note is unresolved"}</Badge>
+          ) : (
+            <Badge variant={badgeVariant}>{reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available"}</Badge>
+          )
         )}
       </div>
       <div className="mt-4 rounded-xl border border-border px-6">
@@ -155,6 +165,7 @@ export function ColoradoElectricianContent({
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{stateName} Electrician License Reciprocity</h1>
         <p className="mt-1 text-lg text-muted-foreground">By License Tier — Journeyman and Master are genuinely different</p>
         {latestVerifiedAt && <p className="mt-4 text-xs text-muted-foreground">Last researched {formatDate(latestVerifiedAt)}</p>}
+        <ReportErrorLink title={`${stateName} Electrician License Reciprocity`} path={`/electrician/${state}`} />
       </div>
 
       <div className="mt-6 rounded-lg border border-border bg-muted/30 p-4 text-sm">

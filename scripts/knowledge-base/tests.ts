@@ -1493,7 +1493,8 @@ await test("Trust Dashboard metrics reconcile: total sources grew from 88 to 121
   // 2026-11-21: +1 = 138 -- florida-statute-489-105 (F.S. 489.105, 2026 edition, read on flsenate.gov 2026-11-21).
   // 2026-11-21 (Phase 3b): +3 = 141 -- california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans (each read directly 2026-11-21).
   // 2026-11-21 (Commit C): +1 = 142 -- california-brn-endorsement-application-instructions (BRN end-app.pdf, read directly 2026-11-21).
-  assertEqual(sources.length, 150, "expected 150 total sources (144 + texas-tsbpe-reciprocal-license-verification, texas-tsbpe-cbt-faq, texas-tsbpe-master-plumber-page, texas-tsbpe-rmp-page, texas-tsbpe-master-exam-application, texas-tsbpe-journeyman-exam-application, 2026-12-10; 142 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 141 + california-brn-endorsement-application-instructions, 2026-11-21; 138 + california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans, 2026-11-21; 137 + florida-statute-489-105, 2026-11-21; 134 + 3 RN sources, 2026-10-22; 122 + 9 OCILB reciprocity applications + 3 CSLB documents, 2026-10-22; 121 below + texas-tsbpe-louisiana-reciprocity): 88 + 4 Texas (Phase 2F.2) + 2 Arkansas + 5 Minnesota + 4 Utah (utah-oregon-reciprocal-agreement, utah-admin-code-r156-1-302, utah-dopl-master-electrician-endorsement-page, utah-dopl-journeyman-electrician-endorsement-page) + 1 Wyoming (wyoming-wsfm-electrical-licensing) + 4 Iowa (iowa-dial-electrical-licensing, iowa-dial-reciprocal-agreements-pdf, iowa-admin-code-481-401, iowa-admin-code-481-403) + 6 trade-transfer sources (florida-dbpr-cilb-10-endorsement, ohio-ocilb-out-of-state-testing-application, texas-tdlr-acr-contractor-application, texas-tsbpe-out-of-state-examination, california-cslb-reciprocity-requirements, california-cslb-reciprocal-classifications) + 5 origin-side trade sources (florida-dbpr-cilb-32-reciprocity, florida-fac-61g4-15-001, texas-tsbpe-administrative-rules-march-2026, california-cslb-c36-classification, california-cslb-c20-classification) + 1 Texas state-page source (texas-tdlr-removing-barriers-summary) + virginia-dpor-ulr (2026-10-09, Virginia ULR field)");
+  // 2026-12-15: +2 = 152 -- TDLR reciprocity application forms ELC-LIC-006 (Journeyman) and ELC-LIC-008 (Master), for the application fees.
+  assertEqual(sources.length, 152, "expected 152 total sources (150 + 2 TDLR reciprocity forms, 2026-12-15; 144 + texas-tsbpe-reciprocal-license-verification, texas-tsbpe-cbt-faq, texas-tsbpe-master-plumber-page, texas-tsbpe-rmp-page, texas-tsbpe-master-exam-application, texas-tsbpe-journeyman-exam-application, 2026-12-10; 142 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 141 + california-brn-endorsement-application-instructions, 2026-11-21; 138 + california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans, 2026-11-21; 137 + florida-statute-489-105, 2026-11-21; 134 + 3 RN sources, 2026-10-22; 122 + 9 OCILB reciprocity applications + 3 CSLB documents, 2026-10-22; 121 below + texas-tsbpe-louisiana-reciprocity): 88 + 4 Texas (Phase 2F.2) + 2 Arkansas + 5 Minnesota + 4 Utah (utah-oregon-reciprocal-agreement, utah-admin-code-r156-1-302, utah-dopl-master-electrician-endorsement-page, utah-dopl-journeyman-electrician-endorsement-page) + 1 Wyoming (wyoming-wsfm-electrical-licensing) + 4 Iowa (iowa-dial-electrical-licensing, iowa-dial-reciprocal-agreements-pdf, iowa-admin-code-481-401, iowa-admin-code-481-403) + 6 trade-transfer sources (florida-dbpr-cilb-10-endorsement, ohio-ocilb-out-of-state-testing-application, texas-tdlr-acr-contractor-application, texas-tsbpe-out-of-state-examination, california-cslb-reciprocity-requirements, california-cslb-reciprocal-classifications) + 5 origin-side trade sources (florida-dbpr-cilb-32-reciprocity, florida-fac-61g4-15-001, texas-tsbpe-administrative-rules-march-2026, california-cslb-c36-classification, california-cslb-c20-classification) + 1 Texas state-page source (texas-tdlr-removing-barriers-summary) + virginia-dpor-ulr (2026-10-09, Virginia ULR field)");
   const secondarySources = sources.filter((s) => s.authorityLevel === "supplementary");
   assert(secondarySources.length >= 5, "expected at least the 5 secondary discovery-only sources registered in Phase 3.1");
 });
@@ -5144,7 +5145,7 @@ await test("[PERMANENT — Phase 2D.3.2.1] computeSourceReconciliation() called 
   const explicitRnRecon = computeSourceReconciliation("registered-nurse");
   assertEqual(defaultRecon.totalSourceRecords, explicitRnRecon.totalSourceRecords, "the default call must match an explicit registered-nurse call exactly");
   const electricianRecon = computeSourceReconciliation("electrician");
-  assertEqual(electricianRecon.totalSourceRecords, 26, "electrician's source reconciliation must count exactly the 26 real electrician sources (2 Colorado + 2 Virginia + 4 Texas + 2 Arkansas + 5 Minnesota + 4 Utah + 1 Wyoming + 4 Iowa + texas-tdlr-removing-barriers-summary, registered 2026-10-09 for the Texas state page, + virginia-dpor-ulr), filtered via professionsCovered — never RN's sources");
+  assertEqual(electricianRecon.totalSourceRecords, 28, "electrician's source reconciliation must count exactly the 28 real electrician sources (2 Colorado + 2 Virginia + 4 Texas + 2 Arkansas + 5 Minnesota + 4 Utah + 1 Wyoming + 4 Iowa + texas-tdlr-removing-barriers-summary, registered 2026-10-09 for the Texas state page, + virginia-dpor-ulr + 2 TDLR reciprocity application forms, 2026-12-15), filtered via professionsCovered — never RN's sources");
   assert(defaultRecon.totalSourceRecords !== electricianRecon.totalSourceRecords, "RN and electrician source counts must never be conflated into the same number");
 });
 
@@ -5586,12 +5587,11 @@ await test("[PERMANENT] no RN content leakage in Arkansas's electrician page dat
     const allText = JSON.stringify(facts).toLowerCase();
     assert(!allText.includes("registered nurse") && !allText.includes("nursys") && !allText.includes("nclex"), "arkansas: electrician page data must contain zero RN-specific terminology");
   }
-  // Raw files: since 2026-10-22 both tiers' reciprocityRules carry a displayHold (the Arkansas page blocks automated
-  // reads), so the loader shows "Unknown" for both; the stored lists still differ.
+  // Raw files. The displayHold of 2026-10-22 was lifted on 2026-12-15, after the board's page was re-read.
   const readAr = (tier: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "knowledge-base", "facts", "electrician", `arkansas-${tier}.json`), "utf-8"));
   const journeyman = readAr("journeyman");
   const master = readAr("master");
-  assert(journeyman.reciprocityRules.value !== master.reciprocityRules.value, "Arkansas journeyman and master reciprocityRules must genuinely differ — the Journeyman (17-state) and Master (4-state, asymmetric) reciprocal lists are materially different, not the same text duplicated across tiers");
+  assert(journeyman.reciprocityRules.value !== master.reciprocityRules.value, "Arkansas journeyman and master reciprocityRules must genuinely differ — the Journeyman list (18 states) and the Master text (column and note quoted, unresolved) are materially different, not the same text duplicated across tiers");
 });
 
 await test("[PERMANENT] no RN content leakage in Minnesota's electrician page data, and no cross-tier leakage between Minnesota journeyman and master", () => {
@@ -5959,11 +5959,53 @@ await test("[PERMANENT] displayHold fields are never shown and are reported as h
   }
   const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "knowledge-base", "transfer-rules", "registered-nurse", "illinois-to-georgia.json"), "utf-8"));
   assertEqual(raw.applicationFeeUsd.value, 75, "the stored value stays as the research record");
-  const ar = getElectricianStatePageData("arkansas")!;
-  for (const { tier, facts } of ar.tiers) {
-    assertEqual(facts.reciprocityRules.value, "Unknown", `Arkansas ${tier} reciprocityRules must load as Unknown while held`);
-    assert((facts.heldFields ?? []).includes("reciprocityRules"), `Arkansas ${tier} reciprocityRules must be listed as held`);
+});
+
+// 2026-12-15 data refresh: each value below was read in the board's raw HTML/PDF text that day.
+// If this fails: re-read the cited board source before changing a value or this test.
+await test("electrician reciprocity records match the boards' text as read on 2026-12-15", () => {
+  const tier = (state: string, t: string) => getElectricianStatePageData(state)!.tiers.find((x) => x.tier === t)!.facts;
+  const text = (f: { value: unknown }) => String(f.value);
+
+  const txMaster = tier("texas", "master");
+  assert(text(txMaster.reciprocityRules).includes("Mississippi (state contractor's license)"), "Texas Master list must include Mississippi");
+  assert(text(txMaster.requiredExperience).includes("*1 year for Alabama, Iowa, Mississippi, Nebraska, Ohio,and Tennessee."), "Texas Master must quote TDLR's 1-year footnote verbatim");
+
+  const txJourneyman = tier("texas", "journeyman");
+  assert(text(txJourneyman.requiredExams).includes("The Department will contact the state licensing authority to certify"), "Texas Journeyman: TDLR contacts the state itself");
+  assert(!text(txJourneyman.requiredExams).includes("letter of good standing"), "Texas Journeyman applicants are not asked for a letter of good standing");
+  for (const [f, fee] of [[txJourneyman, 30], [txMaster, 45]] as const) {
+    assertEqual(f.endorsementFeeUsd.value, fee, "Texas application fee");
+    assertEqual(f.endorsementFeeNote, `APPLICATION FEE: $${fee} (FEE IS NON-REFUNDABLE)`, "Texas fee quote from TDLR's form");
   }
+
+  const arJourneyman = tier("arkansas", "journeyman");
+  assert(text(arJourneyman.reciprocityRules).includes("18 states") && text(arJourneyman.reciprocityRules).includes("Oregon"), "Arkansas Journeyman list must have 18 states, including Oregon");
+  const arMaster = tier("arkansas", "master");
+  for (const f of [arJourneyman, arMaster]) assert(!(f.heldFields ?? []).includes("reciprocityRules"), "Arkansas reciprocityRules is no longer held");
+  assert(text(arMaster.reciprocityRules).includes("lists Iowa, Oregon and Texas") && text(arMaster.reciprocityRules).includes("except for Oregon and North Dakota"), "Arkansas Master must quote both the column and the note");
+  assertEqual(arMaster.reciprocityRules.status, "needs_review", "Arkansas Master stays unresolved: the column and the note disagree about North Dakota");
+  assertEqual(arMaster.conflicts.filter((c) => c.resolution === "unresolved").length, 1, "the Arkansas/Iowa disagreement stays recorded with both quotes");
+
+  const coMaster = tier("colorado", "master");
+  assertEqual(text(coMaster.reciprocityRules), "A Colorado master electrician's license may not be granted by reciprocity.", "Colorado Master sentence");
+  assert((coMaster.reciprocityRules.sourceUrl ?? "").includes("ruleVersionId=12714"), "Colorado must cite the rule version effective 09/22/2026, not the archived 2021 one");
+  assertEqual(coMaster.endorsementRules.value, "Unknown", "Colorado Master endorsement stays an open question while the rule (2026 NEC) and the application preview (2023 NEC) differ");
+
+  for (const [t, fee] of [["journeyman", 100], ["master", 200]] as const) {
+    const wy = tier("wyoming", t);
+    assertEqual(wy.endorsementFeeUsd.value, fee, `Wyoming ${t} reciprocal fee`);
+    assertEqual(wy.endorsementFeeUsd.confidenceLevel, "verified", `Wyoming ${t} fee is stated under "Reciprocal Licensing:"`);
+    assertEqual(wy.endorsementFeeNote, "Reciprocal Licensing: Journeyman: 100.00 Master Electrician: 200.00", `Wyoming ${t} fee quote`);
+    assertEqual(wy.requiredExams.status, "needs_review", `Wyoming ${t} exam-exemption text stays flagged`);
+  }
+
+  for (const t of ["journeyman", "master"]) {
+    assert(text(tier("utah", t).reciprocityRules).includes("only agreement we could read from Utah's side"), `Utah ${t} must state the limit of what was read`);
+  }
+  const page = fs.readFileSync(path.join(process.cwd(), "app", "(site)", "[profession]", "[transfer]", "page.tsx"), "utf-8");
+  assert(!/exactly one (shared )?agreement/.test(page), "Utah metadata must not claim exactly one agreement");
+  assert(page.includes("3 jurisdictions for Journeyman and 7 for Master"), "Virginia metadata must match DPOR's agreements list");
 });
 
 // 2026-10-09: difficultyScore, portabilityScore, averageTransferDays and compactStates are unsourced generator values
@@ -6293,6 +6335,18 @@ await test("plumber florida->texas: apprentice-route prior-license label, source
   for (const s of rule.supportingSources ?? []) assert(urls.has(s.sourceUrl), `supportingSource not registered: ${s.sourceUrl}`);
   const page = fs.readFileSync(path.join(process.cwd(), "app", "(site)", "transfer", "[profession]", "[from]", "[to]", "page.tsx"), "utf-8");
   assert(/rule\.priorLicenseLabel \?/.test(page) && page.includes("Prior license required"), "transfer page must render priorLicenseLabel as \"Prior license required\"");
+});
+
+await test("report-error link: mailto to the contact address, page title in subject, URL and question in body", async () => {
+  const { reportErrorHref, REPORT_ERROR_QUESTION } = await import("../../lib/report-error");
+  const href = reportErrorHref("Plumber License Transfer & Reciprocity in Texas", "/plumber/texas");
+  assert(href.startsWith("mailto:contact@getpermitbridge.com?"), `href must start with mailto:contact@getpermitbridge.com: ${href}`);
+  const q = new URLSearchParams(href.slice(href.indexOf("?") + 1));
+  assertEqual(q.get("subject"), "Error report: Plumber License Transfer & Reciprocity in Texas", "subject");
+  const body = q.get("body") ?? "";
+  assert(/^Page: https:\/\/[^\s]+\/plumber\/texas\r\n/.test(body), `body must start with the page URL: ${JSON.stringify(body)}`);
+  assert(body.includes(REPORT_ERROR_QUESTION), "body must contain the question");
+  assertEqual(REPORT_ERROR_QUESTION, "What is wrong, and which official source says otherwise?", "question text");
 });
 
 console.log(`Results: ${passed} passed, ${failed} failed (${passed + failed} total)`);

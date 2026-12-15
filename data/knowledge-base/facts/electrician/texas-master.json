@@ -2,6 +2,7 @@
   "profession": "electrician",
   "state": "texas",
   "licenseTier": "master",
+  "endorsementFeeNote": "APPLICATION FEE: $45 (FEE IS NON-REFUNDABLE)",
   "licensingBoard": {
     "value": "Texas Department of Licensing and Regulation (TDLR)",
     "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
@@ -109,11 +110,11 @@
     "notes": "Texas's electrician reciprocity operates via named bilateral agreements with individual states, not a single multistate compact license practiced across member states without a new license (the defining feature of a true compact). Recorded as false to avoid conflating these bilateral agreements with a compact under this field's actual schema meaning."
   },
   "reciprocityRules": {
-    "value": "Texas has confirmed Master Electrician reciprocity agreements with: Arkansas, Nebraska, North Carolina, Louisiana (subject to a special residency condition \u2014 see below), Iowa, Alabama, Ohio, and Tennessee (Electrical Contractor). TDLR's out-of-state page lists all eight under Master Electrician.",
+    "value": "TDLR's out-of-state page lists Master Electrician reciprocity with nine states: \"Alabama, Arkansas (master electrician), Iowa (Class A master electrician), Louisiana (state contractor\u2019s license), Mississippi (state contractor's license), Nebraska, North Carolina (master electrician or unlimited electrical contractor), Ohio, and Tennessee (Electrical Contractor).\" For Iowa, the page says: \"This is for Iowa Class A master licenses only Class B will not reciprocate\". For Louisiana: \"You must be a resident of Louisiana to qualify for a Texas Master Electrician license.\"",
     "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
     "sourceTitle": "Transfer Your Out-of-State Electrician License to Texas",
     "sourceName": "Texas Department of Licensing and Regulation (TDLR)",
-    "verifiedAt": "2026-10-22",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -135,9 +136,17 @@
         "reason": "TDLR out-of-state.htm raw text (fetched 2026-10-22) lists \"Tennessee (Electrical Contractor)\" under Master Electrician, and now lists Iowa, Alabama and Ohio directly.",
         "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
         "reviewer": null
+      },
+      {
+        "previousValue": "Texas has confirmed Master Electrician reciprocity agreements with: Arkansas, Nebraska, North Carolina, Louisiana (subject to a special residency condition \u2014 see below), Iowa, Alabama, Ohio, and Tennessee (Electrical Contractor). TDLR's out-of-state page lists all eight under Master Electrician.",
+        "newValue": "TDLR's out-of-state page lists Master Electrician reciprocity with nine states: \"Alabama, Arkansas (master electrician), Iowa (Class A master electrician), Louisiana (state contractor\u2019s license), Mississippi (state contractor's license), Nebraska, North Carolina (master electrician or unlimited electrical contractor), Ohio, and Tennessee (Electrical Contractor).\" For Iowa, the page says: \"This is for Iowa Class A master licenses only Class B will not reciprocate\". For Louisiana: \"You must be a resident of Louisiana to qualify for a Texas Master Electrician license.\"",
+        "changedAt": "2026-12-15",
+        "reason": "TDLR out-of-state.htm raw text (read 2026-12-15) now also lists \"Mississippi (state contractor's license)\" under Master Electrician. Value rewritten as TDLR's own list.",
+        "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
+        "reviewer": null
       }
     ],
-    "notes": "All eight states confirmed from the raw text of TDLR's out-of-state.htm on 2026-10-22: \"Master Electrician - Alabama, Arkansas (master electrician), Iowa (Class A master electrician), Louisiana (state contractor\u2019s license), Nebraska, North Carolina (master electrician or unlimited electrical contractor), Ohio, and Tennessee (Electrical Contractor).\" Iowa/Alabama/Ohio were first confirmed in Phase 2F.1 via separate TDLR announcements before the page listed them."
+    "notes": "List quoted from the raw text of TDLR's out-of-state.htm on 2026-12-15 (nine states; Mississippi was not on the page on 2026-10-22)."
   },
   "endorsementRules": {
     "value": "Unknown",
@@ -177,11 +186,11 @@
     "notes": null
   },
   "requiredExperience": {
-    "value": "Must have held the reciprocal license for at least 1 year, have at least 12,000 hours of experience under the supervision of a master electrician, and have held a Journeyman Electrician license for at least 2 years.",
+    "value": "TDLR's out-of-state page requires: \"Held the reciprocal license for at least one year\", \"Have at least 12,000 hours under the supervision of a master electrician\" and \"Held a journeyman electrician license for at least 2 years*.\" The footnote reads: \"*1 year for Alabama, Iowa, Mississippi, Nebraska, Ohio,and Tennessee.\"",
     "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
     "sourceTitle": "Transfer Your Out-of-State Electrician License to Texas",
     "sourceName": "Texas Department of Licensing and Regulation (TDLR)",
-    "verifiedAt": "2026-08-27",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -195,9 +204,17 @@
         "reason": "Phase 2F.2: initial population from official TDLR sources verified in Phase 2F/2F.1.",
         "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
         "reviewer": null
+      },
+      {
+        "previousValue": "Must have held the reciprocal license for at least 1 year, have at least 12,000 hours of experience under the supervision of a master electrician, and have held a Journeyman Electrician license for at least 2 years.",
+        "newValue": "TDLR's out-of-state page requires: \"Held the reciprocal license for at least one year\", \"Have at least 12,000 hours under the supervision of a master electrician\" and \"Held a journeyman electrician license for at least 2 years*.\" The footnote reads: \"*1 year for Alabama, Iowa, Mississippi, Nebraska, Ohio,and Tennessee.\"",
+        "changedAt": "2026-12-15",
+        "reason": "TDLR's page (raw text, 2026-12-15) reduces the journeyman-license period to 1 year for six of the nine states; the record said 2 years for all.",
+        "sourceUrl": "https://www.tdlr.texas.gov/electricians/out-of-state.htm",
+        "reviewer": null
       }
     ],
-    "notes": null
+    "notes": "Quoted verbatim, including TDLR's missing space in \"Ohio,and\". The page's per-state application lists match: 1 year for Alabama, Iowa, Mississippi, Nebraska, Ohio and Tennessee; 2 years for Arkansas, Louisiana and North Carolina."
   },
   "requiredEducation": {
     "value": "Unknown",
@@ -251,18 +268,27 @@
     "notes": "Not stated in any official TDLR source reviewed this session."
   },
   "endorsementFeeUsd": {
-    "value": "Unknown",
-    "sourceUrl": null,
-    "sourceTitle": null,
-    "sourceName": null,
-    "verifiedAt": null,
-    "verificationMethod": null,
+    "value": 45,
+    "sourceUrl": "https://www.tdlr.texas.gov/electricians/forms/elc-lic-008-master-electrician-license-by-reciprocity-application.pdf",
+    "sourceTitle": "Master Electrician License by Reciprocity Application (ELC-LIC-008, rev Sep 2026)",
+    "sourceName": "Texas Department of Licensing and Regulation (TDLR)",
+    "verifiedAt": "2026-12-15",
+    "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
-    "confidence": 0,
-    "confidenceLevel": "unknown",
-    "history": [],
-    "notes": "Not independently confirmed against an official TDLR fee schedule this session \u2014 a secondary source cited $45, not used per the no-fabrication policy."
+    "confidence": 0.95,
+    "confidenceLevel": "verified",
+    "history": [
+      {
+        "previousValue": "Unknown",
+        "newValue": 45,
+        "changedAt": "2026-12-15",
+        "reason": "TDLR's reciprocity application form ELC-LIC-008 (rev Sep 2026), raw text read 2026-12-15, states: \"APPLICATION FEE: $45 (FEE IS NON-REFUNDABLE)\".",
+        "sourceUrl": "https://www.tdlr.texas.gov/electricians/forms/elc-lic-008-master-electrician-license-by-reciprocity-application.pdf",
+        "reviewer": null
+      }
+    ],
+    "notes": "Labeled an application fee because the form says so. TDLR's out-of-state page (https://www.tdlr.texas.gov/electricians/out-of-state.htm, read 2026-12-15) calls the same amount \"License fee of $45.00\"."
   },
   "renewalFeeUsd": {
     "value": "Unknown",

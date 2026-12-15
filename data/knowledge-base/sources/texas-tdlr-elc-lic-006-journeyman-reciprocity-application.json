@@ -1,0 +1,19 @@
+{
+  "id": "texas-tdlr-elc-lic-006-journeyman-reciprocity-application",
+  "agencyName": "Texas Department of Licensing and Regulation (TDLR)",
+  "website": "https://www.tdlr.texas.gov/electricians/forms/elc-lic-006-journeyman-electrician-license-by-reciprocity-application.pdf",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "electrician"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TDLR's own Journeyman Electrician License by Reciprocity Application (ELC-LIC-006, rev Jun 2026), on tdlr.texas.gov. States \"APPLICATION FEE: $30 (FEE IS NON-REFUNDABLE)\".",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official form from the licensing agency itself, raw PDF text read on 2026-12-15.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-15",
+  "fieldsUsingThisSource": 1
+}

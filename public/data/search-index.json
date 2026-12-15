@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-23T06:16:14.557Z",
-  "documentCount": 41,
+  "generatedAt": "2026-12-10T20:05:58.210Z",
+  "documentCount": 53,
   "documents": [
     {
       "type": "profession",
@@ -30,11 +30,11 @@
     },
     {
       "type": "profession",
-      "title": "HVAC Technician License",
-      "description": "How to transfer an HVAC contractor license between US states.",
+      "title": "HVAC Contractor License",
+      "description": "How to transfer an HVAC (air-conditioning) contractor license between US states.",
       "url": "/profession/hvac-technician",
       "keywords": [
-        "HVAC Technician License",
+        "HVAC Contractor License",
         "HVAC Technician",
         "Skilled Trades",
         "license",
@@ -166,7 +166,7 @@
       "description": "Full New Application Required — No Reciprocity or Exam Waiver Available for C-20. Exam required. Processing time not published by the board.",
       "url": "/transfer/hvac-technician/florida/california",
       "keywords": [
-        "HVAC Technician License",
+        "HVAC Contractor License",
         "HVAC Technician",
         "Florida",
         "California",
@@ -180,7 +180,7 @@
       "description": "Full Standard Application Required — No Reciprocity, No Abbreviated Out-of-State Path for This Classification. Exam required. Processing time not published by the board.",
       "url": "/transfer/hvac-technician/florida/texas",
       "keywords": [
-        "HVAC Technician License",
+        "HVAC Contractor License",
         "HVAC Technician",
         "Florida",
         "Texas",
@@ -546,6 +546,234 @@
         "NLC",
         "Nursys",
         "endorsement"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "California Plumbing License (C-36): Experience, Exams, Fees and Reciprocity",
+      "description": "CSLB C-36 plumbing contractor license: four years within the last ten, trade and business and law exams, $450 application fee and $200 sole owner initial fee.",
+      "url": "/guides/california-plumbing-license-c36",
+      "keywords": [
+        "California Plumbing License (C-36): Experience, Exams, Fees and Reciprocity",
+        "State Guide",
+        "guide",
+        "plumber",
+        "plumbing",
+        "California",
+        "CSLB",
+        "C-36",
+        "contractor license",
+        "reciprocity"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Texas Plumbing Licenses (TSBPE): License Types and Applying From Another State",
+      "description": "TSBPE out-of-state exam: license held two years, $40 for Journeyman or $25 for Master, fingerprints, Pearson VUE, license types and the Louisiana agreement.",
+      "url": "/guides/texas-plumbing-license-tsbpe",
+      "keywords": [
+        "Texas Plumbing Licenses (TSBPE): License Types and Applying From Another State",
+        "State Guide",
+        "guide",
+        "plumber",
+        "plumbing",
+        "Texas",
+        "TSBPE",
+        "journeyman",
+        "master plumber",
+        "out-of-state"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Journeyman Electrician License Reciprocity: What Texas, Minnesota and Iowa Require",
+      "description": "What the Texas, Minnesota and Iowa reciprocity pages each say for journeyman electricians: the states listed, holding periods, exam conditions and fees.",
+      "url": "/guides/journeyman-electrician-license-reciprocity",
+      "keywords": [
+        "Journeyman Electrician License Reciprocity: What Texas, Minnesota and Iowa Require",
+        "Fundamentals",
+        "guide",
+        "electrician",
+        "journeyman",
+        "journeyworker",
+        "reciprocity",
+        "TDLR",
+        "Minnesota",
+        "Iowa"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "HVAC License Reciprocity by State: TX, CA, FL, OH Compared",
+      "description": "Texas ACR reciprocity names Georgia and South Carolina, CSLB maps Arizona and Nevada classes to C-20, Florida has CILB 10 endorsement, and seven Ohio forms.",
+      "url": "/guides/hvac-license-reciprocity-by-state",
+      "keywords": [
+        "HVAC License Reciprocity by State: TX, CA, FL, OH Compared",
+        "Fundamentals",
+        "guide",
+        "HVAC",
+        "air conditioning",
+        "ACR",
+        "C-20",
+        "reciprocity",
+        "CILB",
+        "endorsement"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Ohio OCILB Reciprocity Agreements: What Each State's Form Says",
+      "description": "What OCILB's reciprocity applications for nine states say: who can apply, which trades each form lists, the $500,000 insurance rule and the $25 per-trade fee.",
+      "url": "/guides/ohio-ocilb-reciprocity-agreements",
+      "keywords": [
+        "Ohio OCILB Reciprocity Agreements: What Each State's Form Says",
+        "State Guide",
+        "guide",
+        "Ohio",
+        "OCILB",
+        "reciprocity",
+        "electrical",
+        "HVAC",
+        "plumbing",
+        "hydronics",
+        "refrigeration"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Texas RN License by Endorsement: What the Board of Nursing Requires",
+      "description": "Texas BON endorsement for U.S.-educated RNs: eligibility under Rule 217.5, the Nursys verification rule, the jurisprudence exam, fees and the 120-day temporary license.",
+      "url": "/guides/texas-rn-license-by-endorsement",
+      "keywords": [
+        "Texas RN License by Endorsement: What the Board of Nursing Requires",
+        "State Guide",
+        "guide",
+        "nurse",
+        "registered nurse",
+        "RN",
+        "Texas",
+        "BON",
+        "endorsement",
+        "NJE",
+        "Nursys"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Florida RN License: MOBILE Endorsement vs. Multi-state Upgrade",
+      "description": "Florida Board of Nursing's two applications compared: MOBILE Endorsement for nurses licensed elsewhere and the Multi-state Upgrade for current Florida licensees.",
+      "url": "/guides/florida-rn-endorsement-vs-multistate-upgrade",
+      "keywords": [
+        "Florida RN License: MOBILE Endorsement vs. Multi-state Upgrade",
+        "State Guide",
+        "guide",
+        "nurse",
+        "registered nurse",
+        "RN",
+        "Florida",
+        "endorsement",
+        "MOBILE",
+        "multistate",
+        "compact"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Iowa Electrical License for Out-of-State Electricians: Agreements, Rules and Fees",
+      "description": "Iowa Electrical Examining Board: 13 reciprocal agreements, rule 481—401 conditions including 16,000 hours or apprenticeship, the testing route and fees.",
+      "url": "/guides/iowa-electrical-license-out-of-state",
+      "keywords": [
+        "Iowa Electrical License for Out-of-State Electricians: Agreements, Rules and Fees",
+        "State Guide",
+        "guide",
+        "electrician",
+        "Iowa",
+        "DIAL",
+        "journeyman",
+        "master",
+        "reciprocity",
+        "Electrical Examining Board"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Illinois RN License by Endorsement: What IDFPR's Application Requires",
+      "description": "IDFPR endorsement for RNs licensed elsewhere: $50 fee, six-month temporary permit, Nursys verification, 60-day fingerprint window, three-year application limit.",
+      "url": "/guides/illinois-rn-license-by-endorsement",
+      "keywords": [
+        "Illinois RN License by Endorsement: What IDFPR's Application Requires",
+        "State Guide",
+        "guide",
+        "nurse",
+        "registered nurse",
+        "RN",
+        "Illinois",
+        "IDFPR",
+        "endorsement",
+        "temporary permit",
+        "Nursys"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "California RN License by Endorsement: What the BRN's Application Requires",
+      "description": "California BRN endorsement for RNs licensed in another state: $350 fee, $100 six-month temporary license, Live Scan or FD-258 fingerprints and Nursys.",
+      "url": "/guides/california-rn-license-by-endorsement",
+      "keywords": [
+        "California RN License by Endorsement: What the BRN's Application Requires",
+        "State Guide",
+        "guide",
+        "nurse",
+        "registered nurse",
+        "RN",
+        "California",
+        "BRN",
+        "endorsement",
+        "temporary license",
+        "Nursys",
+        "1410.5"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Plumbing License Reciprocity by State: CA, TX, FL, OH",
+      "description": "What CSLB, TSBPE, Florida's CILB and Ohio's OCILB publish for out-of-state plumbers: Arizona classes mapped to C-36, Louisiana, Option C, five Ohio forms.",
+      "url": "/guides/plumbing-license-reciprocity-by-state",
+      "keywords": [
+        "Plumbing License Reciprocity by State: CA, TX, FL, OH",
+        "Fundamentals",
+        "guide",
+        "plumber",
+        "plumbing",
+        "reciprocity",
+        "transfer",
+        "CSLB",
+        "C-36",
+        "TSBPE",
+        "Louisiana",
+        "CILB",
+        "OCILB",
+        "out-of-state"
+      ]
+    },
+    {
+      "type": "guide",
+      "title": "Florida Plumbing & HVAC Reciprocity: CILB Option C",
+      "description": "Florida's CILB 32 reciprocity form has no plumbing or air-conditioning category. CILB 10 Option C: a license held 10 years, active within 2, and a $350 fee.",
+      "url": "/guides/florida-cilb-option-c-10-year-endorsement",
+      "keywords": [
+        "Florida Plumbing & HVAC Reciprocity: CILB Option C",
+        "State Guide",
+        "guide",
+        "Florida",
+        "CILB",
+        "endorsement",
+        "Option C",
+        "10 years",
+        "HVAC",
+        "air conditioning",
+        "plumbing",
+        "reciprocity"
       ]
     }
   ]

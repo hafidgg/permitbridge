@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isKnownGuide } from "@/lib/route-params";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { ReportErrorLink } from "@/components/content/ReportErrorLink";
 import { MarkdownBlock } from "@/components/content/MarkdownBlock";
 import { formatDate } from "@/lib/utils";
 import { OPERATOR_NAME } from "@/lib/constants";
@@ -54,6 +55,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
           · Published {formatDate(guide.publishedAt)} · Updated {formatDate(guide.updatedAt)} · {guide.readingMinutes} min read
         </p>
         <p className="mt-3 text-sm text-muted-foreground">Independent reference, not legal advice. Confirm with the official licensing authority before applying.</p>
+        <ReportErrorLink title={guide.title} path={`/guides/${guide.slug}`} />
 
         <div className="mt-8">
           <MarkdownBlock source={body} />

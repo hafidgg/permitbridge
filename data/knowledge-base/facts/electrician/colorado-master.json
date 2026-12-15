@@ -87,10 +87,10 @@
   },
   "compactMembership": {
     "value": false,
-    "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=9814&fileName=3+CCR+710-1",
+    "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12714&fileName=3+CCR+710-1",
     "sourceTitle": "3 CCR 710-1 \u2014 State Electrical Board Rules and Regulations",
     "sourceName": "Colorado Secretary of State (official regulation text, State Electrical Board rules)",
-    "verifiedAt": "2026-08-25",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -104,16 +104,24 @@
         "reason": "Phase 2D.3.2: initial population from official sources verified in Phase 2D.1/2D.2.",
         "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=9814&fileName=3+CCR+710-1",
         "reviewer": null
+      },
+      {
+        "previousValue": false,
+        "newValue": false,
+        "changedAt": "2026-12-15",
+        "reason": "Source link moved from the archived 11/30/2021 version to the current one; the Secretary of State lists it as \"09/22/2026 (PDF)\" under Current version. The License by Reciprocity rule still refers to NERA member states.",
+        "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12714&fileName=3+CCR+710-1",
+        "reviewer": null
       }
     ],
     "notes": "Colorado's electrician reciprocity operates via NERA (National Electrical Reciprocal Alliance) bylaws \u2014 a voluntary multi-state reciprocity ARRANGEMENT that still requires applying for and being issued a separate Colorado license, NOT a single multistate license practiced across member states without a new license (the defining feature of a true compact, e.g. the Nurse Licensure Compact). Recorded as false to avoid conflating NERA with a compact under this field's actual schema meaning."
   },
   "reciprocityRules": {
     "value": "A Colorado master electrician's license may not be granted by reciprocity.",
-    "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=9814&fileName=3+CCR+710-1",
+    "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12714&fileName=3+CCR+710-1",
     "sourceTitle": "3 CCR 710-1 \u2014 State Electrical Board Rules and Regulations",
     "sourceName": "Colorado Secretary of State (official regulation text, State Electrical Board rules)",
-    "verifiedAt": "2026-08-25",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -127,9 +135,17 @@
         "reason": "Phase 2D.3.2: initial population from official sources verified in Phase 2D.1/2D.2.",
         "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=9814&fileName=3+CCR+710-1",
         "reviewer": null
+      },
+      {
+        "previousValue": "A Colorado master electrician's license may not be granted by reciprocity.",
+        "newValue": "A Colorado master electrician's license may not be granted by reciprocity.",
+        "changedAt": "2026-12-15",
+        "reason": "Source link moved from the archived 11/30/2021 version to the current one; the Secretary of State lists it as \"09/22/2026 (PDF)\" under Current version. Rule 1.7(F)(3) is unchanged: \"A Colorado master electrician's license may not be granted by reciprocity.\"",
+        "sourceUrl": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12714&fileName=3+CCR+710-1",
+        "reviewer": null
       }
     ],
-    "notes": "Verbatim quotation from the official Colorado State Electrical Board regulation text (3 CCR 710-1) \u2014 the single highest-confidence finding across the entire Phase 2D research pass. Confirmed as a full, unconditional exclusion: the official DORA Applications page's 'Electrician Licensure By Reciprocity' section addresses Journeyman only, with no Master pathway of any kind mentioned."
+    "notes": "Verbatim quotation from the official Colorado State Electrical Board regulation text (3 CCR 710-1) \u2014 the single highest-confidence finding across the entire Phase 2D research pass. Confirmed as a full, unconditional exclusion: the official DORA Applications page's 'Electrician Licensure By Reciprocity' section addresses Journeyman only, with no Master pathway of any kind mentioned. Endorsement is a separate route; see endorsementRules."
   },
   "endorsementRules": {
     "value": "Unknown",
@@ -143,7 +159,7 @@
     "confidence": 0,
     "confidenceLevel": "unknown",
     "history": [],
-    "notes": "No Master-level endorsement pathway was identified as existing in Phase 2D.1/2D.2 research \u2014 reciprocity is confirmed excluded, and no alternative named pathway (endorsement, ULR, etc.) was found or confirmed absent."
+    "notes": "OPEN QUESTION (read 2026-12-15), so no value is recorded. An endorsement route exists in Rule 1.7(E), but the official texts differ on its conditions. The rule needs \"An active\" license and an exam on \"the current edition of the National Electrical Code in effect at the time the application is submitted to the Board\"; Rule 1.5(A) adopts the \"2026 Edition\" with \"The effective date shall be August 1, 2026.\" The board's Master application preview says \"Hold or have held an active, state-issued license\" and \"The current NEC code in use in Colorado is the 2023 NEC.\" Shown on the page as an open question. Separate from reciprocity, which Rule 1.7(F)(3) excludes for Master."
   },
   "requiredExams": {
     "value": "Unknown",

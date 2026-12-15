@@ -9,11 +9,11 @@
   "sourceType": "official-board",
   "official": true,
   "authorityLevel": "authoritative",
-  "authorityRationale": "TDLR's own primary reciprocity page — the direct, official listing of reciprocal states by license tier. Confirmed in Phase 2F.1 to be accurate but not yet updated for 3 agreements announced via separate press releases (Iowa-Master, Alabama, Ohio).",
+  "authorityRationale": "TDLR's own primary reciprocity page — the direct, official listing of reciprocal states by license tier. Read in raw text 2026-12-15: nine Master states (Mississippi added since 2026-10-22) and ten Journeyman states.",
   "specificity": "field-specific",
   "reliabilityScore": 0.93,
-  "reliabilityRationale": "Official primary source, but Phase 2F.1 confirmed it lags behind more recent official press releases for specific new agreements — still authoritative for the states it does list.",
+  "reliabilityRationale": "Official primary source. It lagged behind TDLR press releases in 2026 (Iowa, Alabama and Ohio Master agreements) but now lists all of them.",
   "lastCrawl": null,
-  "lastManualVerification": "2026-08-27",
+  "lastManualVerification": "2026-12-15",
   "fieldsUsingThisSource": 16
 }
