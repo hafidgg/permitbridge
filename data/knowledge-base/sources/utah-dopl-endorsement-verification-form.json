@@ -1,0 +1,19 @@
+{
+  "id": "utah-dopl-endorsement-verification-form",
+  "agencyName": "Utah Division of Occupational and Professional Licensing (DOPL)",
+  "website": "https://commerce.utah.gov/wp-content/uploads/2022/09/licensure-by-endorsement-verification-form.pdf",
+  "jurisdiction": "utah",
+  "professionsCovered": [
+    "electrician"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "Utah's form for verifying an out-of-state license, printed code \"LE-58-V-App 20200701\". It prints the division's older name, \"Division of Occupational and Professional Licensing\".",
+  "specificity": "field-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official PDF on commerce.utah.gov, saved by hand in a browser and read in raw text and as an image on 2026-12-15. The document is from 2020 and the division says requirements may have changed.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-15",
+  "fieldsUsingThisSource": 0
+}
