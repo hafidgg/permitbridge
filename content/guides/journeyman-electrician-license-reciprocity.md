@@ -4,7 +4,7 @@ This guide compares what eight state licensing boards publish for electricians w
 
 It covers only these eight destination states and only what official documents say. It is an independent summary, not legal advice, and each board decides its own applications.
 
-Last researched or updated: December 15, 2026. Every document listed under Sources was read on that date.
+Last researched or updated: December 15, 2026. Each document listed under Sources was last read between September 4, 2026 and December 15, 2026.
 
 ## The Eight States Side by Side
 
@@ -160,7 +160,7 @@ Ohio is not one of the eight states compared here. Its licensing board, OCILB, p
 
 ## Sources
 
-Every source was read on December 15, 2026. Utah's site blocks automated access, so its PDFs and pages were read from browser copies supplied by the site operator.
+Each document listed under Sources was last read between September 4, 2026 and December 15, 2026. Utah's site blocks automated access, so its PDFs and pages were read from browser copies supplied by the site operator.
 
 | State | Source | What it says |
 |---|---|---|
