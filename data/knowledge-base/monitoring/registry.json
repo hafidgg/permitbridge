@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "florida-fee-schedule-monitor",
+      "url": "https://floridasnursing.gov/category/post-template-toggle/fees/",
+      "title": "Fees Archives - Florida Board of Nursing",
+      "jurisdiction": "florida",
+      "profession": "registered-nurse",
+      "sourceType": "official-board",
+      "authority": "authoritative",
+      "specificity": "field-specific",
+      "checkFrequencyDays": 30,
+      "status": "active",
+      "consecutiveFailures": 0,
+      "totalChecks": 4,
+      "successfulChecks": 4,
+      "failedChecks": 0,
+      "lastCheckedAt": "2026-11-23T21:55:58.234Z",
+      "lastSuccessfulFetchAt": "2026-11-23T21:55:58.234Z",
+      "lastChangedAt": "2026-11-23T21:55:58.234Z",
+      "lastContentHash": "040d910f7e69be6c",
+      "lastHttpStatus": 200,
+      "lastError": null,
+      "relatedSourceRecordId": "florida-fee-schedule",
+      "fieldMapping": {
+        "field": "endorsementFeeUsd",
+        "extractRule": {
+          "field": "endorsementFeeUsd",
+          "pattern": "MOBILE Endorsement Fees[\\s\\S]{0,200}?\\$(\\d+(?:\\.\\d{2})?)",
+          "transform": "number"
+        }
+      },
+      "notes": "First real monitoring pilot (post-Phase 4.7). Watches the exact same page and field already backing Florida's real, verified endorsementFeeUsd=$110 (Phase 2.5). The extraction pattern anchors to the 'MOBILE Endorsement Fees' heading specifically to avoid the page's other, coincidentally-identical $110.00 figure under 'Licensing by Exam Fees' (a different, unrelated fee type) and the $100.00 under 'Multi-state Upgrade Fees' (which appears earlier on the page). Live-fetch confirmed against the real page on 2026-08-09 before this fixture/rule was written."
+    },
+    {
+      "id": "ny-endorsement-fee-monitor",
+      "url": "https://www.op.nysed.gov/professions/registered-professional-nursing/endorsement-nursing-licenses",
+      "title": "Endorsement of Nursing Licenses - RPN | Office of the Professions",
+      "jurisdiction": "new-york",
+      "profession": "registered-nurse",
+      "sourceType": "official-board",
+      "authority": "authoritative",
+      "specificity": "profession-specific",
+      "checkFrequencyDays": 30,
+      "status": "active",
+      "consecutiveFailures": 0,
+      "totalChecks": 5,
+      "successfulChecks": 4,
+      "failedChecks": 1,
+      "lastCheckedAt": "2026-11-30T16:37:26.951Z",
+      "lastSuccessfulFetchAt": "2026-11-30T16:37:26.951Z",
+      "lastChangedAt": "2026-11-30T16:37:26.951Z",
+      "lastContentHash": "9f749086bd13bd64",
+      "lastHttpStatus": 200,
+      "lastError": null,
+      "relatedSourceRecordId": "new-york-fee-schedule",
+      "fieldMapping": {
+        "field": "endorsementFeeUsd",
+        "extractRule": {
+          "field": "endorsementFeeUsd",
+          "pattern": "Form 1 - Application for Licensure\\s*\\*\\s*along with the \\$(\\d+(?:\\.\\d{2})?)",
+          "transform": "number"
+        }
+      },
+      "notes": "Phase 4.11. Watches the exact page/value already backing New York's real, verified endorsementFeeUsd=$143 (Phase 2.5/2.6). Anchored to the specific 'Form 1 - Application for Licensure* along with the $X fee' sentence, which is the only dollar figure on the page — confirmed via a real live fetch on 2026-08-10."
+    },
+    {
+      "id": "ny-transfer-fee-monitor",
+      "url": "https://www.op.nysed.gov/professions/registered-professional-nursing/endorsement-nursing-licenses",
+      "title": "Endorsement of Nursing Licenses - RPN | Office of the Professions",
+      "jurisdiction": "california",
+      "profession": "registered-nurse",
+      "sourceType": "official-board",
+      "authority": "authoritative",
+      "specificity": "field-specific",
+      "checkFrequencyDays": 30,
+      "status": "active",
+      "consecutiveFailures": 0,
+      "totalChecks": 5,
+      "successfulChecks": 4,
+      "failedChecks": 1,
+      "lastCheckedAt": "2026-11-30T16:37:31.657Z",
+      "lastSuccessfulFetchAt": "2026-11-30T16:37:31.657Z",
+      "lastChangedAt": "2026-11-30T16:37:31.657Z",
+      "lastContentHash": "9f749086bd13bd64",
+      "lastHttpStatus": 200,
+      "lastError": null,
+      "relatedSourceRecordId": null,
+      "fieldMapping": {
+        "field": "applicationFeeUsd",
+        "destinationJurisdiction": "new-york",
+        "extractRule": {
+          "field": "applicationFeeUsd",
+          "pattern": "Form 1 - Application for Licensure\\s*\\*\\s*along with the \\$(\\d+(?:\\.\\d{2})?)",
+          "transform": "number"
+        }
+      },
+      "notes": "Phase 4.11. Same official source/value as ny-endorsement-fee-monitor, but targets the TransferRule california-to-new-york.applicationFeeUsd field ($143) instead of the RN-facts field — the real-world fact (NY's endorsement fee) is identical regardless of which schema asks about it, since NY requires endorsement uniformly regardless of the applicant's origin state. Kept as a SEPARATE MonitoredSource (not merged into ny-endorsement-fee-monitor) to preserve the 1-source-to-1-field-mapping design and keep each schema's provenance independently auditable."
+    },
+    {
+      "id": "florida-multistate-fee-monitor",
+      "url": "https://floridasnursing.gov/category/post-template-toggle/fees/",
+      "title": "Fees Archives - Florida Board of Nursing",
+      "jurisdiction": "texas",
+      "profession": "registered-nurse",
+      "sourceType": "official-board",
+      "authority": "authoritative",
+      "specificity": "field-specific",
+      "checkFrequencyDays": 30,
+      "status": "active",
+      "consecutiveFailures": 0,
+      "totalChecks": 4,
+      "successfulChecks": 4,
+      "failedChecks": 0,
+      "lastCheckedAt": "2026-11-23T21:55:58.234Z",
+      "lastSuccessfulFetchAt": "2026-11-23T21:55:58.234Z",
+      "lastChangedAt": "2026-11-23T21:55:58.234Z",
+      "lastContentHash": "040d910f7e69be6c",
+      "lastHttpStatus": 200,
+      "lastError": null,
+      "relatedSourceRecordId": "florida-fee-schedule",
+      "fieldMapping": {
+        "field": "applicationFeeUsd",
+        "destinationJurisdiction": "florida",
+        "extractRule": {
+          "field": "applicationFeeUsd",
+          "pattern": "Multi-state Upgrade Fees[\\s\\S]{0,200}?\\$(\\d+(?:\\.\\d{2})?)",
+          "transform": "number"
+        }
+      },
+      "notes": "Phase 4.11. Same page as the existing florida-fee-schedule-monitor pilot, but a DELIBERATELY DISTINCT extraction rule anchored to the 'Multi-state Upgrade Fees' heading (not 'MOBILE Endorsement Fees') — targets TransferRule texas-to-florida.applicationFeeUsd ($100), a genuinely different real fee on the same page, not a blind reuse of the existing pilot's rule. Verified the two headings' figures don't cross-contaminate: the existing pilot's own fixture set (v2-changed, which changes ONLY the Endorsement figure) independently confirms this rule correctly reads $100 unchanged when the Endorsement figure changes elsewhere on the same page."
+    }
+  ]
+}
