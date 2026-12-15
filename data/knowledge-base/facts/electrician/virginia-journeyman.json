@@ -130,7 +130,7 @@
     "sourceUrl": "https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
     "sourceTitle": "Tradesmen Reciprocal Agreements",
     "sourceName": "Virginia Department of Professional and Occupational Regulation (DPOR), Board for Contractors",
-    "verifiedAt": "2026-10-09",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -150,6 +150,14 @@
         "newValue": "DPOR's list of Board for Contractors reciprocal licensing/examination agreements names three for Journeyman Electrical Tradesman: District of Columbia (Journeyman and Master Electrical Tradesman, license and examination reciprocity), Kentucky (Electrician and Master Electrician, examination reciprocity) and West Virginia (Journeyman and Master Electrical Tradesman, examination reciprocity). Maryland's agreement is Master-only and does not cover Journeyman. Virginia's Universal License Recognition is a separate pathway.",
         "changedAt": "2026-10-09",
         "reason": "Re-read DPOR's reciprocal-agreements PDF (raw text, 2026-10-09): it now names more electrical agreements than the earlier 'exactly two/three' list.",
+        "sourceUrl": "https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
+        "reviewer": null
+      },
+      {
+        "previousValue": "DPOR's list of Board for Contractors reciprocal licensing/examination agreements names three for Journeyman Electrical Tradesman: District of Columbia (Journeyman and Master Electrical Tradesman, license and examination reciprocity), Kentucky (Electrician and Master Electrician, examination reciprocity) and West Virginia (Journeyman and Master Electrical Tradesman, examination reciprocity). Maryland's agreement is Master-only and does not cover Journeyman. Virginia's Universal License Recognition is a separate pathway.",
+        "newValue": "DPOR's list of Board for Contractors reciprocal licensing/examination agreements names three for Journeyman Electrical Tradesman: District of Columbia (Journeyman and Master Electrical Tradesman, license and examination reciprocity), Kentucky (Electrician and Master Electrician, examination reciprocity) and West Virginia (Journeyman and Master Electrical Tradesman, examination reciprocity). Maryland's agreement is Master-only and does not cover Journeyman. Virginia's Universal License Recognition is a separate pathway.",
+        "changedAt": "2026-12-15",
+        "reason": "Reciprocal Licensing/Examination Agreements PDF re-read 2026-12-15 (raw text); journeyman agreements unchanged: District of Columbia, Kentucky, West Virginia (3).",
         "sourceUrl": "https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
         "reviewer": null
       }

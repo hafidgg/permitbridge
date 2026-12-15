@@ -103,7 +103,11 @@ function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFact
         <h2 className="text-2xl font-bold tracking-tight">{tierLabel}</h2>
         {/* No badge when the reciprocity field isn't shown (unknown or held): "NOT Available" would be a claim we can't make. */}
         {facts.reciprocityRules.value !== "Unknown" && (
-          <Badge variant={badgeVariant}>{reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available"}</Badge>
+          facts.reciprocityRules.status === "needs_review" ? (
+            <Badge variant="outline">Board lists reciprocity; its note is unresolved</Badge>
+          ) : (
+            <Badge variant={badgeVariant}>{reciprocityAllowed ? "Reciprocity Available" : "Reciprocity NOT Available"}</Badge>
+          )
         )}
       </div>
       <div className="mt-4 rounded-xl border border-border px-6">

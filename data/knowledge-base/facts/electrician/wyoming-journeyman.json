@@ -2,8 +2,8 @@
   "profession": "electrician",
   "state": "wyoming",
   "licenseTier": "journeyman",
-  "endorsementFeeLabel": "Initial License Fee",
-  "endorsementFeeNote": "Once the applicant has passed the examination, ... The initial license fee will be $100.00.",
+  "endorsementFeeLabel": "Reciprocal License Fee",
+  "endorsementFeeNote": "Reciprocal Licensing: Journeyman: 100.00 Master Electrician: 200.00",
   "licensingBoard": {
     "value": "Wyoming State Fire Marshal's Office, Department of Fire Prevention and Electrical Safety",
     "sourceUrl": "https://wsfm.wyo.gov/electrical-safety/licensing",
@@ -283,12 +283,12 @@
     "sourceUrl": "https://wsfm.wyo.gov/electrical-safety/licensing",
     "sourceTitle": "Licensing",
     "sourceName": "Wyoming State Fire Marshal's Office, Department of Fire Prevention and Electrical Safety",
-    "verifiedAt": "2026-11-20",
-    "verificationMethod": "ai_assisted_manual_research",
+    "verifiedAt": "2026-12-15",
+    "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
-    "confidence": 0.7,
-    "confidenceLevel": "likely",
+    "confidence": 0.93,
+    "confidenceLevel": "verified",
     "history": [
       {
         "previousValue": null,
@@ -305,9 +305,17 @@
         "reason": "Re-read the raw WSFM licensing page on 2026-11-20: it calls this amount \"The initial license fee\". Page label changed from \"Application Fee\"; value unchanged.",
         "sourceUrl": "https://wsfm.wyo.gov/electrical-safety/licensing",
         "reviewer": null
+      },
+      {
+        "previousValue": 100,
+        "newValue": 100,
+        "changedAt": "2026-12-15",
+        "reason": "The licensing page's reciprocal section (raw text, 2026-12-15) lists its own fee: \"Reciprocal Licensing:\" \"Journeyman: 100.00\". Value unchanged; no longer inferred from the examination route's initial license fee.",
+        "sourceUrl": "https://wsfm.wyo.gov/electrical-safety/licensing",
+        "reviewer": null
       }
     ],
-    "notes": "This is the standard initial Journeyman license fee published on the page; no distinct, separately labeled 'reciprocal application fee' was found, so this value is recorded with 'likely' rather than full confidence that it applies unmodified to reciprocal applications. A 2.5% (min $1.00) card-processing surcharge applies to all credit/debit transactions, effective 2025-04-01."
+    "notes": "Stated on the page under \"Reciprocal Licensing:\". The page also says a 2.5% card-processing fee (minimum $1.00) applies to each credit/debit transaction, effective April 1, 2025."
   },
   "renewalFeeUsd": {
     "value": 50,

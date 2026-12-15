@@ -130,7 +130,7 @@
     "sourceUrl": "https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
     "sourceTitle": "Tradesmen Reciprocal Agreements",
     "sourceName": "Virginia Department of Professional and Occupational Regulation (DPOR), Board for Contractors",
-    "verifiedAt": "2026-10-09",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
     "status": "pending_verification",
@@ -150,6 +150,14 @@
         "newValue": "DPOR's list of Board for Contractors reciprocal licensing/examination agreements names these for Master Electrical Tradesman: Alabama (Electrical Contractor license, examination reciprocity), District of Columbia (license and examination reciprocity), Kentucky, Maryland (Master only), North Carolina (Unlimited or Intermediate Electrical Contractor license, with license and examination reciprocity), Ohio (Master Electrical license, examination reciprocity) and West Virginia. Virginia's Universal License Recognition is a separate pathway.",
         "changedAt": "2026-10-09",
         "reason": "Re-read DPOR's reciprocal-agreements PDF (raw text, 2026-10-09): it now names more electrical agreements than the earlier 'exactly two/three' list.",
+        "sourceUrl": "https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
+        "reviewer": null
+      },
+      {
+        "previousValue": "DPOR's list of Board for Contractors reciprocal licensing/examination agreements names these for Master Electrical Tradesman: Alabama (Electrical Contractor license, examination reciprocity), District of Columbia (license and examination reciprocity), Kentucky, Maryland (Master only), North Carolina (Unlimited or Intermediate Electrical Contractor license, with license and examination reciprocity), Ohio (Master Electrical license, examination reciprocity) and West Virginia. Virginia's Universal License Recognition is a separate pathway.",
+        "newValue": "DPOR's list of Board for Contractors reciprocal licensing/examination agreements names these for Master Electrical Tradesman: Alabama (Electrical Contractor license, examination reciprocity), District of Columbia (license and examination reciprocity), Kentucky, Maryland (Master only), North Carolina (Unlimited or Intermediate Electrical Contractor license, with license and examination reciprocity), Ohio (Master Electrical license, examination reciprocity) and West Virginia. Virginia's Universal License Recognition is a separate pathway.",
+        "changedAt": "2026-12-15",
+        "reason": "Reciprocal Licensing/Examination Agreements PDF re-read 2026-12-15 (raw text); master agreements unchanged: Alabama, District of Columbia, Kentucky, Maryland, North Carolina, Ohio, West Virginia (7).",
         "sourceUrl": "https://www.dpor.virginia.gov/sites/default/files/boards/Tradesman/Tradesmen%20reciprocal%20agreements.pdf",
         "reviewer": null
       }

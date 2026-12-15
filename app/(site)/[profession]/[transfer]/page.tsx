@@ -9,6 +9,8 @@ import { QuickAnswer } from "@/components/transfer-knowledge-base/QuickAnswer";
 import { RequirementRow } from "@/components/transfer-knowledge-base/RequirementRow";
 import { TrustMethodologySection } from "@/components/transfer-knowledge-base/TrustMethodologySection";
 import { ColoradoElectricianContent } from "@/components/electrician-state/ColoradoElectricianContent";
+import { ColoradoMasterEndorsementQuestion } from "@/components/electrician-state/ColoradoMasterEndorsementQuestion";
+import { OtherStatesSaySection } from "@/components/electrician-state/OtherStatesSaySection";
 import { TexasNotListedSection } from "@/components/electrician-state/TexasNotListedSection";
 import { RelatedGuides } from "@/components/content/RelatedGuides";
 import { ReportErrorLink } from "@/components/content/ReportErrorLink";
@@ -97,11 +99,13 @@ const BOARD_ONLY_FIELDS: ReadonlySet<string> = new Set(["processingTime", "appli
  * Numbers are pulled directly from each state's sourced reciprocityRules
  * fact in the electrician knowledge-base facts directory (one JSON file
  * per state/tier) — every figure here traces to a confidenceLevel:
- * "verified" field, never a needs_review one. Colorado, Utah, and Iowa use bespoke phrasing instead
+ * "verified" field, never a needs_review one. Colorado, Virginia, Arkansas, Utah, and Iowa use bespoke phrasing instead
  * of the generic "Journeyman from X, Master from Y" template because a
  * flat number would misrepresent them: Colorado's Master tier has zero
- * reciprocity states (not merely fewer), Utah has exactly one shared
- * agreement (Oregon) covering both tiers, and Iowa's 13-state reciprocal
+ * reciprocity states (not merely fewer), Oregon's is the only agreement
+ * readable from Utah's side (its pages return 403), Virginia's agreements
+ * include the District of Columbia, Arkansas's Master column and note
+ * disagree (reciprocityRules is needs_review), and Iowa's 13-state reciprocal
  * list maps asymmetrically to its Master tier (only 8 of 13 states'
  * Master/Contractor licenses reciprocate to Iowa Master — the other 5 land
  * at Iowa Journeyman Class A only), so no single "N states" figure for
@@ -120,14 +124,14 @@ const ELECTRICIAN_STATE_META_DESCRIPTIONS: Record<string, string> = {
   colorado:
     "Colorado electrician license reciprocity: Journeyman recognized from 14 states; Master not available by reciprocity. Sourced from Colorado's board.",
   virginia:
-    "Virginia electrician license reciprocity: Journeyman recognized from 2 states, Master from 3. Sourced directly from Virginia's licensing board.",
+    "Virginia electrician license reciprocity: DPOR lists agreements with 3 jurisdictions for Journeyman and 7 for Master, plus Universal License Recognition.",
   texas:
-    "Texas electrician license reciprocity: Journeyman recognized from 10 states, Master from 8. Sourced directly from Texas's licensing board.",
+    "Texas electrician license reciprocity: Journeyman recognized from 10 states, Master from 9. Sourced directly from Texas's licensing board.",
   arkansas:
-    "Arkansas electrician license reciprocity: Journeyman recognized from 17 states, Master from 4. Sourced directly from Arkansas's licensing board.",
+    "Arkansas electrician license reciprocity: the board lists 18 states for Journeyman. For Master, its list and its note disagree; we quote both.",
   minnesota:
     "Minnesota electrician license reciprocity: Journeyman recognized from 9 states, Master from 4. Sourced directly from Minnesota's licensing board.",
-  utah: "Utah electrical license reciprocity: Utah has exactly one agreement — with Oregon — covering both Journeyman and Master tiers. Sourced from Utah DOPL.",
+  utah: "Utah electrical license reciprocity: Oregon is the only agreement we could read from Utah's side. It covers Journeyman and Master licenses without an exam.",
   wyoming:
     "Wyoming electrician license reciprocity: Journeyman recognized from 17 states, Master from 3. Sourced directly from Wyoming's licensing board.",
   iowa: "Iowa recognizes electrician licenses by reciprocity from 13 states; Master-tier eligibility varies by state. Sourced from Iowa's DIAL board.",
@@ -213,6 +217,8 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
         />
         <ColoradoElectricianContent state={resolvedParams.transfer} tiers={data.tiers} otherStates={otherElectricianStates}>
           {resolvedParams.transfer === "texas" && <TexasNotListedSection />}
+          {resolvedParams.transfer === "colorado" && <ColoradoMasterEndorsementQuestion />}
+          <OtherStatesSaySection state={resolvedParams.transfer} />
           <RelatedGuides pagePath={`/electrician/${resolvedParams.transfer}`} className="mt-10" />
         </ColoradoElectricianContent>
       </div>

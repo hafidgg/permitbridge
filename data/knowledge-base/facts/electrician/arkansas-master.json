@@ -117,16 +117,16 @@
     "notes": "Arkansas's reciprocity operates via listed state-by-state reciprocal agreements (17 CAR 210-509 plus the Board's own Reciprocal Agreements roster) under which an applicant must still be issued a distinct Arkansas license — not a single multistate license practiced across member states without a new license (the defining feature of a true compact, e.g. the Nurse Licensure Compact). Recorded as false to avoid conflating this reciprocal-agreement mechanism with a compact, matching the same reasoning already applied to Colorado's NERA-based reciprocity in colorado-master.json."
   },
   "reciprocityRules": {
-    "value": "Arkansas recognizes a separate, smaller Master Reciprocal Agreement list of only 4 states: Iowa, North Dakota, Oregon, and Texas — distinct from the 17-state Journeyman Reciprocal Agreement list. Critically, a master license from any of the OTHER 15 states on the Journeyman list (including Iowa and Texas, which appear on both lists) reciprocates into Arkansas as a JOURNEYMAN license only, not a master license. Only Oregon and North Dakota have a genuine master-to-master reciprocal agreement with Arkansas: a master license from those two states reciprocates directly into an Arkansas master license. As with the journeyman list, only an original (non-reciprocated) out-of-state license qualifies — a license itself obtained by reciprocity in the issuing state cannot be re-reciprocated into Arkansas.",
+    "value": "The board's page is not consistent about which Master licenses Arkansas accepts. Its Master Reciprocal Agreement column lists Iowa, Oregon and Texas. Its note says: \"A Master license from the list above can only be reciprocated with a Journeyman's license except for Oregon and North Dakota which Arkansas has a Master License reciprocal Agreement.\" North Dakota is not in the Master column. Ask the board which license your Master license would lead to before you apply. The page also states: \"You cannot reciprocate a reciprocated license.\"",
     "sourceUrl": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
     "sourceTitle": "Electrical Inspection and Licensing — Reciprocal Agreements",
     "sourceName": "Arkansas Department of Labor and Licensing, Board of Electrical Examiners",
-    "verifiedAt": "2026-09-04",
+    "verifiedAt": "2026-12-15",
     "verificationMethod": "official_document_review",
     "reviewer": null,
-    "status": "pending_verification",
-    "confidence": 0.9,
-    "confidenceLevel": "verified",
+    "status": "needs_review",
+    "confidence": 0.6,
+    "confidenceLevel": "uncertain",
     "history": [
       {
         "previousValue": null,
@@ -135,10 +135,17 @@
         "reason": "Initial population from the Board of Electrical Examiners' Reciprocal Agreements page.",
         "sourceUrl": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
         "reviewer": null
+      },
+      {
+        "previousValue": "Arkansas recognizes a separate, smaller Master Reciprocal Agreement list of only 4 states: Iowa, North Dakota, Oregon, and Texas — distinct from the 17-state Journeyman Reciprocal Agreement list. Critically, a master license from any of the OTHER 15 states on the Journeyman list (including Iowa and Texas, which appear on both lists) reciprocates into Arkansas as a JOURNEYMAN license only, not a master license. Only Oregon and North Dakota have a genuine master-to-master reciprocal agreement with Arkansas: a master license from those two states reciprocates directly into an Arkansas master license. As with the journeyman list, only an original (non-reciprocated) out-of-state license qualifies — a license itself obtained by reciprocity in the issuing state cannot be re-reciprocated into Arkansas.",
+        "newValue": "The board's page is not consistent about which Master licenses Arkansas accepts. Its Master Reciprocal Agreement column lists Iowa, Oregon and Texas. Its note says: \"A Master license from the list above can only be reciprocated with a Journeyman's license except for Oregon and North Dakota which Arkansas has a Master License reciprocal Agreement.\" North Dakota is not in the Master column. Ask the board which license your Master license would lead to before you apply. The page also states: \"You cannot reciprocate a reciprocated license.\"",
+        "changedAt": "2026-12-15",
+        "reason": "Re-read the raw page on 2026-12-15 (HTTP 200; dateModified 2026-12-14): North Dakota is no longer in the Master column, but the note still names it. Both are quoted and the point is left unresolved. displayHold lifted because both texts were read and quoted directly.",
+        "sourceUrl": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
+        "reviewer": null
       }
     ],
-    "notes": "17 CAR 210-404(e)(2) codifies explicit reciprocity conditions (held 1 year, tested, good standing) for JOURNEYMAN applicants specifically — see arkansas-journeyman.json; the administrative rules text does not restate an equivalent explicit condition for master-tier reciprocity. The master-tier mechanics recorded here (the 4-state list and the Oregon/North Dakota master-to-master exception) come only from the Board's own Reciprocal Agreements page (retrieved 2026-09-04 via direct browser access, the page being Cloudflare-protected against automated fetch), not the codified rules. Whether the journeyman-tier's 1-year/tested/good-standing conditions also apply to master reciprocity is NOT confirmed and is not assumed here.",
-    "displayHold": "Arkansas Department of Labor and Licensing page returns HTTP 403 / a CAPTCHA to automated reads; the reciprocal-agreement state lists are not in the readable 17 CAR Part 210 rules (2026-10-22)."
+    "notes": "UNRESOLVED (2026-12-15): the column and the note disagree about North Dakota, so a North Dakota Master route is not asserted. Iowa's agreements document also disagrees with the note (see conflicts). The rules (17 CAR 210-404(e)(2)) state reciprocity conditions for journeyman applicants only. The displayHold set on 2026-10-22 was lifted."
   },
   "endorsementRules": {
     "value": "Unknown",
@@ -318,6 +325,35 @@
     ],
     "notes": null
   },
-  "conflicts": [],
+  "conflicts": [
+    {
+      "field": "reciprocityRules",
+      "sourceA": {
+        "value": "A Master license from the list above can only be reciprocated with a Journeyman's license except for Oregon and North Dakota which Arkansas has a Master License reciprocal Agreement.",
+        "url": "https://labor.arkansas.gov/labor/code-enforcement/electrical-inspection-and-licensing/",
+        "agencyName": "Arkansas Department of Labor and Licensing, Board of Electrical Examiners",
+        "title": "Electrical Inspection and Licensing — Reciprocal Agreements",
+        "jurisdiction": "arkansas",
+        "authorityLevel": "authoritative",
+        "specificity": "field-specific",
+        "observedAt": "2026-12-15"
+      },
+      "sourceB": {
+        "value": "Arkansas Master license may reciprocate to an Iowa Master Class A license, or an Iowa Master Class A license may reciprocate to an Arkansas Master license.",
+        "url": "https://dial.iowa.gov/media/7486/download?inline=",
+        "agencyName": "Iowa Department of Inspections, Appeals & Licensing (DIAL), Electrical Examining Board",
+        "title": "Reciprocal Licensing Agreements with Other States",
+        "jurisdiction": "iowa",
+        "authorityLevel": "authoritative",
+        "specificity": "field-specific",
+        "observedAt": "2026-12-15"
+      },
+      "detectedAt": "2026-12-15",
+      "reasonForConflict": "Arkansas's note limits Master-to-Master reciprocity to Oregon and North Dakota; Iowa's agreements document (dated 1/29/2026) says an Iowa Master Class A license may reciprocate to an Arkansas Master license.",
+      "resolution": "unresolved",
+      "reviewer": null,
+      "reviewedAt": null
+    }
+  ],
   "lastFullReviewAt": null
 }
