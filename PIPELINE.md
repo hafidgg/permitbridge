@@ -194,7 +194,9 @@ the pipeline (validate/diff/gate/update) doesn't need to change.
 
 ## Scheduling (CI)
 
-`.github/workflows/data-pipeline.yml` runs weekly (and on manual dispatch),
+**Do not run this workflow as it is.** Its weekly schedule was removed on
+2026-12-15; see the warning at the top of the file. When dispatched manually,
+`.github/workflows/data-pipeline.yml`
 executes `npm run pipeline` in live mode, and — if anything changed — opens
 a Pull Request rather than committing directly to `main`. High-risk changes
 still land in `data/_pipeline/pending/` either way and need a local

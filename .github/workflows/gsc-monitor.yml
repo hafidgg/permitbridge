@@ -13,15 +13,21 @@ name: GSC Monitor
 #
 # Commits only data/gsc-snapshots/latest.json (a monitoring artifact, not
 # a production fact) — same path-allowlist safety pattern as
-# source-monitor.yml.
+# source-monitor.yml. The snapshot is read from and pushed to the
+# "monitoring-data" branch, because main only accepts commits that passed
+# the required check. To refresh the local copy before a manual report:
+#   npx tsx scripts/monitoring/state-branch.ts restore gsc
 
 on:
   schedule:
-    # Sunday 11:00 UTC — offset from both source-monitor.yml (Monday
-    # 10:00) and data-pipeline.yml (Monday 09:00) so none of the three
-    # scheduled workflows ever race on the same checkout.
+    # Sunday 11:00 UTC — offset from source-monitor.yml (Monday 10:00).
     - cron: "0 11 * * 0"
   workflow_dispatch: {}
+
+concurrency:
+  # Shared by GSC Monitor and Source Monitor: both push to monitoring-data, so they never run at the same time.
+  group: monitoring-data
+  cancel-in-progress: false
 
 jobs:
   run-gsc-monitor:
@@ -43,6 +49,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Restore the previous snapshot from monitoring-data
+        run: npx tsx scripts/monitoring/state-branch.ts restore gsc
+
       - name: Run GSC monitoring (no-op if not configured)
         run: npx tsx scripts/monitoring/gsc-monitor.ts
         env:
@@ -50,15 +59,12 @@ jobs:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
 
       - name: Enforce commit path allowlist
-        id: path-check
         run: |
           set -euo pipefail
           CHANGED="$(git status --porcelain)"
           if [ -z "$CHANGED" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "changed=true" >> "$GITHUB_OUTPUT"
           DISALLOWED=""
           while IFS= read -r line; do
             path="${line:3}"
@@ -74,11 +80,5 @@ jobs:
             exit 1
           fi
 
-      - name: Commit snapshot
-        if: steps.path-check.outputs.changed == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/gsc-snapshots/
-          git commit -m "chore(gsc): weekly Search Console snapshot"
-          git push
+      - name: Commit snapshot to monitoring-data
+        run: npx tsx scripts/monitoring/state-branch.ts save gsc

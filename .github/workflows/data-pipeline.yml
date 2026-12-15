@@ -1,6 +1,15 @@
 name: Data Pipeline
 
-# Scheduled + manually-triggerable job that checks every official source in
+# WARNING: do not run this workflow as it is. Its weekly schedule was removed on 2026-12-15; only manual dispatch is
+# left, and every scheduled run before that (from 2026-08-17) had failed. If it did run:
+#   - It would mark records as verified. A changed page is enough to write a new verifiedAt, updatedAt and sourceUrl on
+#     a state or profession record, although nobody has checked the facts (lib/pipeline/diff.ts rates them low risk).
+#   - It would then regenerate every /transfer record from templates (scripts/generate-transfers.ts). Only 4 pairs have
+#     an override file, while 25 records carry a source, so sourced text would be replaced by template text.
+# It currently crashes before it writes anything, because `npm run pipeline` lacks the --conditions=react-server flag
+# that lib/search.ts ("server-only") needs. Do not add the flag until both problems above are fixed.
+#
+# Manually-triggerable job that checks every official source in
 # data/_pipeline/sources/registry.json, auto-applies low/medium risk changes,
 # and opens a Pull Request for review whenever ANYTHING changed — including
 # high-risk changes, which additionally get queued in data/_pipeline/pending/
@@ -12,11 +21,6 @@ name: Data Pipeline
 # normal Vercel/Cloudflare Pages flow once that PR is merged.
 
 on:
-  schedule:
-    # Every Monday 09:00 UTC. Individual sources still control their own
-    # effective cadence via checkIntervalDays in the registry — this cron
-    # just sets the outer polling frequency.
-    - cron: "0 9 * * 1"
   workflow_dispatch: {}
 
 jobs:

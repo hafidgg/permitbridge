@@ -50,6 +50,7 @@ import {
   DuplicateMonitoredSourceIdError,
 } from "../../lib/monitoring/registry";
 import { fetchMonitoredSource } from "../../lib/monitoring/fetch";
+import { mergeRegistryState, STATE_BRANCH, STATE_JOBS } from "../../lib/monitoring/state-branch";
 import { normalizeForHashing, computeStableHash, compareHashes } from "../../lib/monitoring/normalize";
 import { hashContent, htmlToText, fetchSource, ResponseTooLargeError, DEFAULT_FETCH_TIMEOUT_MS, DEFAULT_MAX_RESPONSE_BYTES } from "../../lib/pipeline/fetcher";
 import { detectFieldChange } from "../../lib/monitoring/detect";
@@ -3892,20 +3893,62 @@ await test("[Workflow file] .github/workflows/source-monitor.yml exists, is vali
   assert(fs.existsSync(workflowPath), "expected the new dedicated workflow file to exist");
   const src = fs.readFileSync(workflowPath, "utf-8");
   assert(!/git add \.\s*$/m.test(src), "must never blindly `git add .` — only the explicit monitoring-state path");
-  assert(src.includes("git add data/knowledge-base/monitoring/"), "must explicitly scope the git add to the monitoring-state directory only");
+  assert(src.includes("data/knowledge-base/monitoring/*) ;;"), "must allow changes in the monitoring-state directory only");
+  assertEqual(STATE_JOBS["source-monitor"].dir, "data/knowledge-base/monitoring", "the commit must be scoped to the monitoring-state directory only");
   assert(src.includes("npm run monitor"), "must reuse the existing CLI, not duplicate the orchestrator");
   assert(src.includes("npm run validate-data"), "must run validation before committing (Step 2 / Step 9)");
   assert(src.includes("workflow_dispatch"), "must support manual triggering");
   assert(src.includes("permissions:") && src.includes("contents: write"), "must declare the exact permission it needs, nothing broader");
 });
 
-await test("[Workflow schedule] the new workflow's cron schedule does not exactly collide with the existing data-pipeline.yml schedule", () => {
-  const existing = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "data-pipeline.yml"), "utf-8");
-  const newWorkflow = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "source-monitor.yml"), "utf-8");
-  const existingCron = existing.match(/cron:\s*"([^"]+)"/)?.[1];
-  const newCron = newWorkflow.match(/cron:\s*"([^"]+)"/)?.[1];
-  assert(!!existingCron && !!newCron, "expected both workflows to declare a cron schedule");
-  assert(existingCron !== newCron, `expected different schedules to avoid an exact-time collision — got "${existingCron}" and "${newCron}"`);
+// 2026-12-15: the pipeline marks records as verified because a page loaded, then regenerates /transfer records from
+// templates. If this fails: don't restore the schedule or add --conditions=react-server until both are fixed.
+await test("[PERMANENT] data-pipeline.yml has no schedule, keeps manual dispatch and its warning", () => {
+  const src = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "data-pipeline.yml"), "utf-8");
+  assert(!/^\s*schedule:/m.test(src) && !/^\s*-?\s*cron:/m.test(src), "data-pipeline.yml must not run on a schedule");
+  assert(src.includes("workflow_dispatch"), "manual dispatch stays available");
+  assert(src.includes("WARNING: do not run this workflow as it is"), "the warning must stay at the top of the file");
+  const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package.json"), "utf-8"));
+  assert(!pkg.scripts.pipeline.includes("react-server"), "the pipeline script must not get the flag while the workflow is unsafe");
+});
+
+// main only accepts commits that passed the required check, so scheduled jobs keep their state on monitoring-data.
+await test("[PERMANENT] GSC Monitor and Source Monitor read and save state on monitoring-data, and never push to main", () => {
+  for (const [file, job] of [["gsc-monitor.yml", "gsc"], ["source-monitor.yml", "source-monitor"]] as const) {
+    const src = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", file), "utf-8");
+    assert(!src.includes("git push"), `${file} must not push by itself`);
+    const restore = src.indexOf(`run: npx tsx scripts/monitoring/state-branch.ts restore ${job}`);
+    const run = src.indexOf(job === "gsc" ? "run: npx tsx scripts/monitoring/gsc-monitor.ts" : "run: npm run monitor --");
+    const allowlist = src.indexOf("Enforce commit path allowlist");
+    const save = src.indexOf(`run: npx tsx scripts/monitoring/state-branch.ts save ${job}`);
+    assert(restore > 0 && restore < run && run < allowlist && allowlist < save, `${file}: restore, run, allowlist, save must run in that order`);
+    assert(/concurrency:[\s\S]*group: monitoring-data/.test(src), `${file} must share the monitoring-data concurrency group`);
+  }
+  const lib = fs.readFileSync(path.join(process.cwd(), "lib", "monitoring", "state-branch.ts"), "utf-8");
+  assertEqual(STATE_BRANCH, "monitoring-data");
+  assert(lib.includes("`HEAD:refs/heads/${STATE_BRANCH}`") && !lib.includes("--force"), "state pushes are normal pushes to the state branch only");
+});
+
+await test("monitoring-data registry merge: main owns the configuration, the more recent check history wins", () => {
+  const registry = loadMonitoringRegistry();
+  const [first, second, third] = registry.sources as [MonitoredSource, MonitoredSource, MonitoredSource];
+  const later = "2099-01-01T00:00:00.000Z";
+  const saved = {
+    ...registry,
+    sources: [
+      { ...first, title: "old title", totalChecks: 99, lastCheckedAt: later, lastContentHash: "newhash" },
+      { ...second, totalChecks: 1, lastCheckedAt: "2000-01-01T00:00:00.000Z" },
+      { ...third, lastCheckedAt: later, status: "active" as const },
+      { ...first, id: "removed-from-main" },
+    ],
+  };
+  const main = { ...registry, sources: registry.sources.map((s) => (s.id === third.id ? { ...s, status: "paused" as const } : s)) };
+  const merged = mergeRegistryState(main, saved);
+  assertEqual(merged.sources.length, registry.sources.length, "a source removed from main must not come back");
+  assertEqual(merged.sources[0]!.title, first.title, "configuration comes from main");
+  assertEqual(merged.sources[0]!.lastContentHash, "newhash", "newer history comes from the state branch");
+  assertEqual(merged.sources[1]!.totalChecks, second.totalChecks, "newer history on main is kept");
+  assertEqual(merged.sources[2]!.status, "paused", "a source paused on main stays paused");
 });
 
 await test("[PERMANENT — real GitHub Actions run caught this] .gitignore excludes data/_pipeline/cache/ contents (except .gitkeep) — the exact real-world cache-file leak the first live workflow run correctly refused to commit", () => {
