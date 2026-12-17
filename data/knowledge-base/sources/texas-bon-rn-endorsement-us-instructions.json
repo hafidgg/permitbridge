@@ -1,0 +1,19 @@
+{
+  "id": "texas-bon-rn-endorsement-us-instructions",
+  "agencyName": "Texas Board of Nursing (TXBON)",
+  "website": "https://www.bon.texas.gov/pdfs/education_pdfs/education_programs/RN%20END%20US%20INSTRUCTIONS.pdf",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TXBON's RN endorsement application requirements for graduates of U.S. programs, V5.2026. Read directly 2026-12-17 (HTTP 200, PDF): 'Board staff aims to process applications and supplemental items within fifteen (15) business days* of the date the items are received.' Covers qualifications, required items, Nursys, fingerprints, temporary licenses and primary state of residence.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing board itself, read directly on 2026-12-17.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-17",
+  "fieldsUsingThisSource": 0
+}

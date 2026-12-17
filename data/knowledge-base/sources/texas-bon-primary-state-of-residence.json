@@ -1,0 +1,19 @@
+{
+  "id": "texas-bon-primary-state-of-residence",
+  "agencyName": "Texas Board of Nursing (TXBON)",
+  "website": "https://www.bon.texas.gov/forms_primary_state_of_residence_sworn_declaration.asp.html",
+  "jurisdiction": "texas",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "TXBON's Primary State of Residence Declaration page. Read directly 2026-12-17 (HTTP 200, HTML): 'Applicants who declare a different compact state as their primary state of residence may not become licensed in Texas through this process'. The RN endorsement instructions say such applicants 'will be issued a single-state license'; the Texas RN guide quotes both.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing board itself, read directly on 2026-12-17.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-17",
+  "fieldsUsingThisSource": 0
+}
