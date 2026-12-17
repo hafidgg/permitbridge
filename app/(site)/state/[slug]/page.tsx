@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isKnownState } from "@/lib/route-params";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { RelatedGuides } from "@/components/content/RelatedGuides";
 import { FAQSection } from "@/components/home/FAQ";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -194,6 +195,8 @@ export default async function StatePage({ params }: { params: Promise<{ slug: st
             </ul>
           </section>
         )}
+
+        <RelatedGuides pagePath={`/state/${state.slug}`} />
       </div>
 
       <FAQSection faqs={state.faqs} title={`${state.name} Licensing FAQs`} />

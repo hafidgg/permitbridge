@@ -134,15 +134,15 @@ export function getAllGuides(): GuideSummary[] {
     },
     {
       slug: "texas-rn-license-by-endorsement",
-      title: "Texas RN License by Endorsement: What the Board of Nursing Requires",
+      title: "Texas RN License by Endorsement: Steps, Fees and Compact",
       description:
-        "Texas BON endorsement for U.S.-educated RNs: eligibility under Rule 217.5, the Nursys verification rule, the jurisprudence exam, fees and the 120-day temporary license.",
+        "How to get a Texas RN license from another state: endorsement, the 60-day compact rule, Nursys verification, fingerprints, the jurisprudence exam and fees.",
       category: "State Guide",
       publishedAt: "2026-11-20",
-      updatedAt: "2026-11-20",
-      readingMinutes: 4,
-      searchKeywords: ["nurse", "registered nurse", "RN", "Texas", "BON", "endorsement", "NJE", "Nursys"],
-      linkedFrom: ["/profession/nurse"],
+      updatedAt: "2026-12-17",
+      readingMinutes: 10,
+      searchKeywords: ["nurse", "registered nurse", "RN", "Texas", "BON", "endorsement", "NJE", "Nursys", "compact", "multistate", "fingerprints", "temporary license"],
+      linkedFrom: ["/profession/nurse", "/state/texas"],
     },
     {
       slug: "florida-rn-endorsement-vs-multistate-upgrade",
