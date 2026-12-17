@@ -583,19 +583,26 @@
   },
   {
     "type": "guide",
-    "title": "Journeyman Electrician License Reciprocity: What Texas, Minnesota and Iowa Require",
-    "description": "What the Texas, Minnesota and Iowa reciprocity pages each say for journeyman electricians: the states listed, holding periods, exam conditions and fees.",
+    "title": "Electrician License Reciprocity by State: 8 States Compared",
+    "description": "Which out-of-state journeyman and master electrician licenses CO, VA, TX, AR, MN, UT, WY and IA accept, with exam, experience, form and fee details by state.",
     "url": "/guides/journeyman-electrician-license-reciprocity",
     "keywords": [
-      "Journeyman Electrician License Reciprocity: What Texas, Minnesota and Iowa Require",
+      "Electrician License Reciprocity by State: 8 States Compared",
       "Fundamentals",
       "guide",
       "electrician",
       "journeyman",
       "journeyworker",
+      "master electrician",
       "reciprocity",
-      "TDLR",
+      "endorsement",
+      "Colorado",
+      "Virginia",
+      "Texas",
+      "Arkansas",
       "Minnesota",
+      "Utah",
+      "Wyoming",
       "Iowa"
     ]
   },
@@ -638,11 +645,11 @@
   },
   {
     "type": "guide",
-    "title": "Texas RN License by Endorsement: What the Board of Nursing Requires",
-    "description": "Texas BON endorsement for U.S.-educated RNs: eligibility under Rule 217.5, the Nursys verification rule, the jurisprudence exam, fees and the 120-day temporary license.",
+    "title": "Texas RN License by Endorsement: Steps, Fees and Compact",
+    "description": "How to get a Texas RN license from another state: endorsement, the 60-day compact rule, Nursys verification, fingerprints, the jurisprudence exam and fees.",
     "url": "/guides/texas-rn-license-by-endorsement",
     "keywords": [
-      "Texas RN License by Endorsement: What the Board of Nursing Requires",
+      "Texas RN License by Endorsement: Steps, Fees and Compact",
       "State Guide",
       "guide",
       "nurse",
@@ -652,7 +659,11 @@
       "BON",
       "endorsement",
       "NJE",
-      "Nursys"
+      "Nursys",
+      "compact",
+      "multistate",
+      "fingerprints",
+      "temporary license"
     ]
   },
   {

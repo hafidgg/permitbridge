@@ -68,6 +68,7 @@ Confirm these with IDFPR before you apply:
 ## Related Pages
 
 - [Registered nurse license transfer from Georgia to Illinois](/registered-nurse/georgia-to-illinois)
+- [Texas RN license by endorsement](/guides/texas-rn-license-by-endorsement)
 - [How to transfer a nursing license to another state](/guides/how-to-transfer-a-nursing-license-to-another-state)
 - [How to request license verification](/guides/how-to-request-license-verification)
 - [Registered nurse licensing by state](/profession/nurse)
