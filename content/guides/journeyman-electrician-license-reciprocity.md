@@ -134,7 +134,7 @@ These answers use only the boards' published lists and rules cited in this guide
 
 ### Does Texas Accept a North Dakota Electrician License?
 
-TDLR's Journeyman list reads: "Journeyman Electrician - Alabama, Alaska, Arkansas, Idaho, Iowa, Nebraska, New Mexico, Oklahoma, South Dakota and Wyoming." (out-of-state page, read October 1, 2026). Its Master list, read December 15, 2026, names nine states. Neither published list names North Dakota, so ask TDLR whether another route applies. Among the other states in this guide, North Dakota is named on the Journeyman lists of [Colorado](/electrician/colorado), [Arkansas](/electrician/arkansas), [Minnesota](/electrician/minnesota), [Wyoming](/electrician/wyoming) and [Iowa](/electrician/iowa), and on the Master lists of Minnesota and Iowa. Virginia's lists do not name it, and Arkansas's Master note mentions it while its Master column does not.
+TDLR's Journeyman list reads: "Journeyman Electrician - Alabama, Alaska, Arkansas, Idaho, Iowa, Nebraska, New Mexico, Oklahoma, South Dakota and Wyoming." (out-of-state page, read October 1, 2026). Its Master list, read December 15, 2026, names nine states. Neither published list names North Dakota, so ask TDLR whether another route applies. Among the other states in this guide, North Dakota is named on the Journeyman lists of [Colorado](/electrician/colorado), [Arkansas](/electrician/arkansas), [Minnesota](/electrician/minnesota), [Wyoming](/electrician/wyoming) and [Iowa](/electrician/iowa), and on the Master lists of Minnesota and Iowa. Virginia's lists do not name it, and Arkansas's Master note mentions it while its Master column does not. [See the Texas state page](/electrician/texas).
 
 ### Does Iowa Accept an Out-of-State Master Electrician License?
 
