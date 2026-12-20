@@ -72,7 +72,7 @@ export function getAllGuides(): GuideSummary[] {
         "Which out-of-state journeyman and master electrician licenses CO, VA, TX, AR, MN, UT, WY and IA accept, with exam, experience, form and fee details by state.",
       category: "Fundamentals",
       publishedAt: "2026-10-30",
-      updatedAt: "2026-12-15",
+      updatedAt: "2026-12-20",
       readingMinutes: 10,
       searchKeywords: [
         "electrician",
