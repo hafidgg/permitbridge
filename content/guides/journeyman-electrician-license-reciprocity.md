@@ -4,7 +4,7 @@ This guide compares what eight state licensing boards publish for electricians w
 
 It covers only these eight destination states and only what official documents say. It is an independent summary, not legal advice, and each board decides its own applications.
 
-Last researched or updated: December 15, 2026. Each document listed under Sources was last read between September 4, 2026 and December 15, 2026.
+Last researched or updated: December 20, 2026. Each document listed under Sources was last read between September 4, 2026 and December 15, 2026.
 
 ## The Eight States Side by Side
 
@@ -127,6 +127,26 @@ Our [Iowa guide](/guides/iowa-electrical-license-out-of-state) covers the rules,
 - **One year is the usual holding period.** The exceptions are Virginia's agreements, whose terms are not published on the list, and the Utah-Oregon agreement, which states none. Arkansas's rule states it for journeymen only.
 - **Reciprocity does not always run at the same level.** A Colorado Master license becomes a Journeyman license in Iowa, and Colorado itself grants no Master license by reciprocity.
 - **Check the destination's list, not your own state's.** Texas and Minnesota do not list each other, and neither do Texas and Colorado.
+
+## Common Questions
+
+These answers use only the boards' published lists and rules cited in this guide. If your state is not named, the board's published list does not name it. Ask the board whether another route applies to you.
+
+### Does Texas Accept a North Dakota Electrician License?
+
+TDLR's Journeyman list reads: "Journeyman Electrician - Alabama, Alaska, Arkansas, Idaho, Iowa, Nebraska, New Mexico, Oklahoma, South Dakota and Wyoming." (out-of-state page, read October 1, 2026). Its Master list, read December 15, 2026, names nine states. Neither published list names North Dakota, so ask TDLR whether another route applies. Among the other states in this guide, North Dakota is named on the Journeyman lists of [Colorado](/electrician/colorado), [Arkansas](/electrician/arkansas), [Minnesota](/electrician/minnesota), [Wyoming](/electrician/wyoming) and [Iowa](/electrician/iowa), and on the Master lists of Minnesota and Iowa. Virginia's lists do not name it, and Arkansas's Master note mentions it while its Master column does not. [See the Texas state page](/electrician/texas).
+
+### Does Iowa Accept an Out-of-State Master Electrician License?
+
+Iowa's agreements document (dated 1/29/2026, read October 22, 2026) names 13 states, and the Iowa license you receive depends on your state. Arkansas, Nebraska (Electrical Contractor) and Texas Master licenses may lead to an Iowa Master Class A license. Minnesota, North Dakota, South Dakota (Electrical Contractor), Wisconsin and Wyoming ones may lead to an Iowa Master or Journeyman Class A license. Alaska, Colorado, Montana, New Hampshire and Oklahoma (Electrical Contractor) ones lead to an Iowa Journeyman Class A license only. In every case you must have passed an approved exam "with a score of 70% or greater, held the qualifying license for 1 year." See the [Iowa state page](/electrician/iowa) and our [Iowa guide](/guides/iowa-electrical-license-out-of-state) for the full list and the route for other states.
+
+### Can I Get a Colorado Master Electrician License by Reciprocity?
+
+The State Electrical Board's rules (3 CCR 710-1, read December 15, 2026) state: "A Colorado master electrician's license may not be granted by reciprocity." Endorsement is a separate route, and the official texts differ on which code edition its exam must use. See the [Colorado state page](/electrician/colorado) and ask the board before you apply.
+
+### Which States in This Guide Name Minnesota or Wyoming?
+
+Wyoming's licensing page (read October 22, 2026) states: "The State of Wyoming has a reciprocal Journeyman Electrician license agreement with the following states: Alaska, Arkansas, Colorado, Idaho, Maine, Minnesota, Montana, Nebraska, New Hampshire, New Mexico, North Dakota, Oklahoma, Oregon, South Dakota, Texas, Iowa and Utah." Minnesota is also named on the Journeyman lists of [Colorado](/electrician/colorado) and [Arkansas](/electrician/arkansas), and on both of [Iowa](/electrician/iowa)'s lists. Wyoming is named on the Journeyman lists of Colorado, [Texas](/electrician/texas), Arkansas and [Minnesota](/electrician/minnesota), and on both of Iowa's lists. Virginia's lists name neither state, and Utah decides by map rather than a named list (see the [Utah state page](/electrician/utah)).
 
 ## Questions to Ask the Board
 
