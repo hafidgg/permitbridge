@@ -15,8 +15,8 @@
   "authorityRationale": "An official NYSED document listing fees across every profession the Office of the Professions licenses (nursing, dentistry, medicine, acupuncture, and dozens more). Genuinely official, but not specific to nursing.",
   "specificity": "jurisdiction-general",
   "reliabilityScore": 0.85,
-  "reliabilityRationale": "Official but low-specificity: a single 'Endorsement (Relocation): $50' line item with no visible profession label in the excerpted context, inside a chart covering dozens of unrelated professions. Real risk of misattributing a non-nursing profession's fee to nursing if read in isolation from the nursing-specific page.",
+  "reliabilityRationale": "Official but jurisdiction-general (\"Rev. 2/21\"). Re-read 2026-12-22 (HTTP 200, PDF): the \"Registered Professional Nursing\" row lists $70 application + $73 registration = $143 total, matching the nursing-specific pages. The \"Endorsement (Relocation)\" lines ($50 and $170) sit under the \"Pharmacy Establishments\" heading (Pharmacy Registration and Wholesaler/Manufacturer Registration); they are pharmacy establishment fees, not nursing fees, and must not be attributed to RN endorsement.",
   "lastCrawl": null,
-  "lastManualVerification": "2026-08-09",
+  "lastManualVerification": "2026-12-22",
   "fieldsUsingThisSource": 0
 }

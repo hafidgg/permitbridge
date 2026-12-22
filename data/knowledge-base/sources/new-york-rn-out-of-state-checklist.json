@@ -1,0 +1,19 @@
+{
+  "id": "new-york-rn-out-of-state-checklist",
+  "agencyName": "New York State Education Department, Office of the Professions",
+  "website": "https://www.op.nysed.gov/sites/op/files/2024-06/RNlicensedinanotherstate.pdf",
+  "jurisdiction": "new-york",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "NYSED's instructional checklist (PDF) for RNs licensed in another U.S. state or territory who graduated from nursing school in the U.S., linked from the RN license-requirements page. Read directly 2026-12-22 (HTTP 200, PDF): moral character uploads, coursework, Form 2 and Form 3 email addresses, Nursys, NCLEX verification.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary document from the licensing authority, read directly on 2026-12-22. The PDF carries no revision date; its path is dated 2024-06.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-22",
+  "fieldsUsingThisSource": 0
+}

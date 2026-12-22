@@ -1,0 +1,19 @@
+{
+  "id": "new-york-bsn-in-10",
+  "agencyName": "New York State Education Department, Office of the Professions",
+  "website": "https://www.op.nysed.gov/professions/registered-professional-nursing/new-york-state-bsn-in-10-law",
+  "jurisdiction": "new-york",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "NYSED's own page on New York State's BSN in 10 Law (Chapter 502 of the Laws of 2017, as amended by Chapter 380 of the Laws of 2018). Read directly 2026-12-22 (HTTP 200, HTML): the law's scope and the June 18, 2020 exemption.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-22.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-22",
+  "fieldsUsingThisSource": 0
+}

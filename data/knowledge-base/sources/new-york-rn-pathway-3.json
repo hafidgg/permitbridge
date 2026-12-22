@@ -1,0 +1,19 @@
+{
+  "id": "new-york-rn-pathway-3",
+  "agencyName": "New York State Education Department, Office of the Professions",
+  "website": "https://www.op.nysed.gov/professions/registered-professional-nursing/license-requirements/pathway-3",
+  "jurisdiction": "new-york",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "NYSED's own RN Pathway #3 instructions, for RNs licensed in another state or U.S. territory who graduated from nursing school in the U.S. Read directly 2026-12-22 (HTTP 200, HTML): coursework step, online Form 1 and $143 fee, Form 2 from the school, Nursys or Form 3 verification.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-22.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-22",
+  "fieldsUsingThisSource": 0
+}
