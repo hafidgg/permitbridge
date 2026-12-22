@@ -59,9 +59,7 @@ The form does not say that out-of-state experience is excluded.
 
 ### The C-20 classification
 
-CSLB describes a C-20 contractor as one who:
-
-> fabricates, installs, maintains, services and repairs warm-air heating systems and water heating heat pumps, complete with warm-air appliances; ventilating systems complete with blowers and plenum chambers; air-conditioning systems complete with air-conditioning unit; and the ducts, registers, flues, humidity and thermostatic controls and air filters in connection with any of these systems.
+CSLB describes a C-20 contractor as one who: "fabricates, installs, maintains, services and repairs warm-air heating systems and water heating heat pumps, complete with warm-air appliances; ventilating systems complete with blowers and plenum chambers; air-conditioning systems complete with air-conditioning unit; and the ducts, registers, flues, humidity and thermostatic controls and air filters in connection with any of these systems."
 
 ### The reciprocity states and which licenses map to C-20
 

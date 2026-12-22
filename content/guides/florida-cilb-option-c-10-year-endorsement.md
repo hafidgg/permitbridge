@@ -10,9 +10,7 @@ Last verified: December 5, 2026. CILB 10 read December 4 and re-checked December
 
 - **Reciprocity (CILB 32) does not cover these trades.** Its license categories are General, Building and Residential, for applicants from Louisiana, Mississippi and North Carolina. Plumbing and air-conditioning are not listed.
 - **Endorsement (CILB 10) does.** Its category list includes Class A Air-Conditioning, Class B Air-Conditioning and Plumbing.
-- **CILB 10 has three options.** Option C is the one based on time licensed. The statute text quoted on the form says the applicant:
-
-> Has held a valid, current license to practice contracting issued by another state or territory of the United States for at least 10 years before the date of the application provided that the license is currently active or was active within the last 2 years. The license type must be the same or similar as the license type being applied for.
+- **CILB 10 has three options.** Option C is the one based on time licensed. The statute text quoted on the form says the applicant: "Has held a valid, current license to practice contracting issued by another state or territory of the United States for at least 10 years before the date of the application provided that the license is currently active or was active within the last 2 years. The license type must be the same or similar as the license type being applied for."
 
 ## CILB 10's Three Options Compared
 
@@ -25,9 +23,7 @@ Last verified: December 5, 2026. CILB 10 read December 4 and re-checked December
 | Section IV (experience) | Completed | Not required | Not required |
 | NASCLA exam | Required route for NASCLA applicants; limited to Certified General, Building or Residential | — | — |
 
-The form adds a caution about the exam-comparison routes:
-
-> Please note that endorsement application requirements relying on a comparison of a state specific test are very stringent and rarely approved by the Construction Industry Licensing Board.
+The form adds a caution about the exam-comparison routes: "Please note that endorsement application requirements relying on a comparison of a state specific test are very stringent and rarely approved by the Construction Industry Licensing Board."
 
 ## What Option C Asks For
 
@@ -60,25 +56,15 @@ You may select only one license category per application.
 
 Section 489.105 of the Florida Statutes defines each category.
 
-**Class A air-conditioning contractor.** Services are:
+**Class A air-conditioning contractor.** Services are: "unlimited in the execution of contracts requiring the experience, knowledge, and skill to install, maintain, repair, fabricate, alter, extend, or design, if not prohibited by law, central air-conditioning, refrigeration, heating, and ventilating systems".
 
-> unlimited in the execution of contracts requiring the experience, knowledge, and skill to install, maintain, repair, fabricate, alter, extend, or design, if not prohibited by law, central air-conditioning, refrigeration, heating, and ventilating systems
+**Class B air-conditioning contractor.** Services are: "limited to 25 tons of cooling and 500,000 Btu of heating in any one system".
 
-**Class B air-conditioning contractor.** Services are:
+**Class C.** Closed to new applicants: "Only a person who was registered or certified as a Class C air-conditioning contractor as of October 1, 1988, shall be so registered or certified after October 1, 1988."
 
-> limited to 25 tons of cooling and 500,000 Btu of heating in any one system
+**Plumbing contractor.** Services are: "unlimited in the plumbing trade".
 
-**Class C.** Closed to new applicants:
-
-> Only a person who was registered or certified as a Class C air-conditioning contractor as of October 1, 1988, shall be so registered or certified after October 1, 1988.
-
-**Plumbing contractor.** Services are:
-
-> unlimited in the plumbing trade
-
-The plumbing scope runs from sanitary and storm drainage to water supply systems, septic tanks, swimming pool piping, irrigation, solar water heating and medical gas systems. The statute also says a plumbing contractor:
-
-> shall subcontract, with a qualified contractor in the field concerned, all other work incidental to the work but which is specified as being the work of a trade other than that of a plumbing contractor.
+The plumbing scope runs from sanitary and storm drainage to water supply systems, septic tanks, swimming pool piping, irrigation, solar water heating and medical gas systems. The statute also says a plumbing contractor: "shall subcontract, with a qualified contractor in the field concerned, all other work incidental to the work but which is specified as being the work of a trade other than that of a plumbing contractor."
 
 ## Which Route Fits You
 
