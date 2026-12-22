@@ -195,6 +195,18 @@ export function getAllGuides(): GuideSummary[] {
       linkedFrom: ["/profession/nurse", "/registered-nurse/texas-to-california", "/registered-nurse/new-york-to-california"],
     },
     {
+      slug: "new-york-rn-license-by-endorsement",
+      title: "New York RN License by Endorsement: Forms, Fees and Steps",
+      description:
+        "How to get a New York RN license from another state: NYSED Forms 1 to 3, the $143 fee, Nursys verification, and infection control and child abuse coursework.",
+      category: "State Guide",
+      publishedAt: "2026-12-22",
+      updatedAt: "2026-12-22",
+      readingMinutes: 8,
+      searchKeywords: ["nurse", "registered nurse", "RN", "New York", "NYSED", "Office of the Professions", "endorsement", "Nursys", "infection control", "child abuse reporting", "BSN in 10"],
+      linkedFrom: ["/profession/nurse", "/state/new-york"],
+    },
+    {
       slug: "plumbing-license-reciprocity-by-state",
       title: "Plumbing License Reciprocity by State: CA, TX, FL, OH",
       description:

@@ -76,6 +76,7 @@ Confirm these with the Florida Board of Nursing before you apply:
 
 - [How to transfer a nursing license to another state](/guides/how-to-transfer-a-nursing-license-to-another-state)
 - [Registered nurse license transfer from California to Florida](/registered-nurse/california-to-florida)
+- [New York RN license by endorsement](/guides/new-york-rn-license-by-endorsement)
 - [How to request license verification](/guides/how-to-request-license-verification)
 - [Florida licensing overview](/state/florida)
 - [Registered nurse licensing by state](/profession/nurse)

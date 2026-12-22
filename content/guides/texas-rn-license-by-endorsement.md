@@ -163,6 +163,7 @@ The instructions list the board's phone number as (512) 305-7400.
 - [California RN license by endorsement](/guides/california-rn-license-by-endorsement)
 - [Florida RN license: MOBILE endorsement vs. multi-state upgrade](/guides/florida-rn-endorsement-vs-multistate-upgrade)
 - [Illinois RN license by endorsement](/guides/illinois-rn-license-by-endorsement)
+- [New York RN license by endorsement](/guides/new-york-rn-license-by-endorsement)
 - [Registered nurse license transfer from Texas to California](/registered-nurse/texas-to-california)
 - [Registered nurse license transfer from Texas to Florida](/registered-nurse/texas-to-florida)
 - [Registered nurse licensing by state](/profession/nurse)

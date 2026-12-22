@@ -553,7 +553,7 @@ await test("source reconciliation sum check passes: officialReferenced + seconda
   // 2026-12-09: +2 BRN sources for the California RN endorsement guide (california-brn-processing-times,
   // california-brn-coursework-exemption-form) = 93.
   // 2026-12-17: +7 Texas BON sources for the Texas RN endorsement guide = 100.
-  assertEqual(recon.totalSourceRecords, 100, "expected 100 total source records (93 + 7 Texas BON sources for the Texas RN guide, 2026-12-17; 91 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 90 + california-brn-endorsement-application-instructions, 2026-11-21; 87 + 3 RN sources registered 2026-11-21; 84 + 3 RN sources registered 2026-10-22; 81 after Phase 2B.3 + 3 new: florida-nurse-rn-lpn-page, florida-mobile-endorsement-form, florida-endorsement-transaction-form, Phase 2B.4)");
+  assertEqual(recon.totalSourceRecords, 103, "expected 103 total source records (100 + 3 NYSED sources for the New York RN guide, 2026-12-22; 93 + 7 Texas BON sources for the Texas RN guide, 2026-12-17; 91 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 90 + california-brn-endorsement-application-instructions, 2026-11-21; 87 + 3 RN sources registered 2026-11-21; 84 + 3 RN sources registered 2026-10-22; 81 after Phase 2B.3 + 3 new: florida-nurse-rn-lpn-page, florida-mobile-endorsement-form, florida-endorsement-transaction-form, Phase 2B.4)");
 });
 
 await test("trust dashboard's fieldsUsingAuthoritativeSources/fieldsUsingSecondarySources exactly match the independently-computed field reconciliation", () => {
@@ -1147,7 +1147,7 @@ await test("10. Reconciliation remains consistent after the rename", () => {
   assert(sourceRecon.sumCheckPasses, "source reconciliation sum check must still pass");
   // 2026-11-21 (Phase 3b): 90 after three more RN sources (california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans).
   // 2026-11-21 (Commit C): 91 after california-brn-endorsement-application-instructions.
-  assertEqual(sourceRecon.totalSourceRecords, 100, "source record count (100 after 2026-12-17's 7 Texas BON sources for the Texas RN guide; 93 after 2026-12-09's 2 BRN sources for the California RN guide; 91 after 2026-11-21's end-app.pdf source; 90 after 2026-11-21's 3 RN sources; 87 after 2026-10-22's 3 RN sources) as of this test's original writing (Phase 2.7) — grew further in Phase 3.1, Phase 2B.2, Phase 2B.3, and Phase 2B.4, which is expected and not a rename-related regression; this assertion documents Phase 2.7's own baseline moment, now updated to avoid false-failing on later legitimate growth");
+  assertEqual(sourceRecon.totalSourceRecords, 103, "source record count (103 after 2026-12-22's 3 NYSED sources for the New York RN guide; 100 after 2026-12-17's 7 Texas BON sources for the Texas RN guide; 93 after 2026-12-09's 2 BRN sources for the California RN guide; 91 after 2026-11-21's end-app.pdf source; 90 after 2026-11-21's 3 RN sources; 87 after 2026-10-22's 3 RN sources) as of this test's original writing (Phase 2.7) — grew further in Phase 3.1, Phase 2B.2, Phase 2B.3, and Phase 2B.4, which is expected and not a rename-related regression; this assertion documents Phase 2.7's own baseline moment, now updated to avoid false-failing on later legitimate growth");
 });
 
 // ---------------------------------------------------------------------
@@ -1499,7 +1499,7 @@ await test("Trust Dashboard metrics reconcile: total sources grew from 88 to 121
   // 2026-12-15: +6 = 158 -- Utah endorsement maps (Journeyman, Master, Residential Master), the endorsement verification form, and DOPL's Electrical and Master Electrician pages.
   // 2026-12-15: +1 = 159 -- Colorado Master application preview (2023 NEC sentence, quoted on /electrician/colorado and in the electrician guide).
   // 2026-12-17: +7 = 166 -- Texas BON sources for the Texas RN endorsement guide (instructions, fees, jurisprudence exam, licensure FAQ, residence declaration, two fingerprint PDFs).
-  assertEqual(sources.length, 166, "expected 166 total sources (159 + 7 Texas BON sources for the Texas RN guide, 2026-12-17; 158 + colorado-electrical-board-master-application-preview, 2026-12-15; 152 + 4 Utah endorsement PDFs and 2 DOPL pages, 2026-12-15; 150 + 2 TDLR reciprocity forms, 2026-12-15; 144 + texas-tsbpe-reciprocal-license-verification, texas-tsbpe-cbt-faq, texas-tsbpe-master-plumber-page, texas-tsbpe-rmp-page, texas-tsbpe-master-exam-application, texas-tsbpe-journeyman-exam-application, 2026-12-10; 142 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 141 + california-brn-endorsement-application-instructions, 2026-11-21; 138 + california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans, 2026-11-21; 137 + florida-statute-489-105, 2026-11-21; 134 + 3 RN sources, 2026-10-22; 122 + 9 OCILB reciprocity applications + 3 CSLB documents, 2026-10-22; 121 below + texas-tsbpe-louisiana-reciprocity): 88 + 4 Texas (Phase 2F.2) + 2 Arkansas + 5 Minnesota + 4 Utah (utah-oregon-reciprocal-agreement, utah-admin-code-r156-1-302, utah-dopl-master-electrician-endorsement-page, utah-dopl-journeyman-electrician-endorsement-page) + 1 Wyoming (wyoming-wsfm-electrical-licensing) + 4 Iowa (iowa-dial-electrical-licensing, iowa-dial-reciprocal-agreements-pdf, iowa-admin-code-481-401, iowa-admin-code-481-403) + 6 trade-transfer sources (florida-dbpr-cilb-10-endorsement, ohio-ocilb-out-of-state-testing-application, texas-tdlr-acr-contractor-application, texas-tsbpe-out-of-state-examination, california-cslb-reciprocity-requirements, california-cslb-reciprocal-classifications) + 5 origin-side trade sources (florida-dbpr-cilb-32-reciprocity, florida-fac-61g4-15-001, texas-tsbpe-administrative-rules-march-2026, california-cslb-c36-classification, california-cslb-c20-classification) + 1 Texas state-page source (texas-tdlr-removing-barriers-summary) + virginia-dpor-ulr (2026-10-09, Virginia ULR field)");
+  assertEqual(sources.length, 169, "expected 169 total sources (166 + new-york-rn-pathway-3, new-york-rn-out-of-state-checklist, new-york-bsn-in-10, 2026-12-22; 159 + 7 Texas BON sources for the Texas RN guide, 2026-12-17; 158 + colorado-electrical-board-master-application-preview, 2026-12-15; 152 + 4 Utah endorsement PDFs and 2 DOPL pages, 2026-12-15; 150 + 2 TDLR reciprocity forms, 2026-12-15; 144 + texas-tsbpe-reciprocal-license-verification, texas-tsbpe-cbt-faq, texas-tsbpe-master-plumber-page, texas-tsbpe-rmp-page, texas-tsbpe-master-exam-application, texas-tsbpe-journeyman-exam-application, 2026-12-10; 142 + california-brn-processing-times and california-brn-coursework-exemption-form, 2026-12-09; 141 + california-brn-endorsement-application-instructions, 2026-11-21; 138 + california-brn-verifications, texas-bon-enlc, texas-bon-compact-with-texans, 2026-11-21; 137 + florida-statute-489-105, 2026-11-21; 134 + 3 RN sources, 2026-10-22; 122 + 9 OCILB reciprocity applications + 3 CSLB documents, 2026-10-22; 121 below + texas-tsbpe-louisiana-reciprocity): 88 + 4 Texas (Phase 2F.2) + 2 Arkansas + 5 Minnesota + 4 Utah (utah-oregon-reciprocal-agreement, utah-admin-code-r156-1-302, utah-dopl-master-electrician-endorsement-page, utah-dopl-journeyman-electrician-endorsement-page) + 1 Wyoming (wyoming-wsfm-electrical-licensing) + 4 Iowa (iowa-dial-electrical-licensing, iowa-dial-reciprocal-agreements-pdf, iowa-admin-code-481-401, iowa-admin-code-481-403) + 6 trade-transfer sources (florida-dbpr-cilb-10-endorsement, ohio-ocilb-out-of-state-testing-application, texas-tdlr-acr-contractor-application, texas-tsbpe-out-of-state-examination, california-cslb-reciprocity-requirements, california-cslb-reciprocal-classifications) + 5 origin-side trade sources (florida-dbpr-cilb-32-reciprocity, florida-fac-61g4-15-001, texas-tsbpe-administrative-rules-march-2026, california-cslb-c36-classification, california-cslb-c20-classification) + 1 Texas state-page source (texas-tdlr-removing-barriers-summary) + virginia-dpor-ulr (2026-10-09, Virginia ULR field)");
   const secondarySources = sources.filter((s) => s.authorityLevel === "supplementary");
   assert(secondarySources.length >= 5, "expected at least the 5 secondary discovery-only sources registered in Phase 3.1");
 });
@@ -5904,22 +5904,22 @@ await test("[PERMANENT] sitemap floor: the post-consolidation sitemap passes, an
     ...Array.from({ length: 5 }, (_, i) => `${S}/profession/p${i}`),
     ...Array.from({ length: 5 }, (_, i) => `${S}/state/s${i}`),
     ...Array.from({ length: 6 }, (_, i) => `${S}/transfer/x/a${i}/b`),
-    ...Array.from({ length: 15 }, (_, i) => `${S}/guides/g${i}`), // 15 since 2026-12-09 (California RN endorsement guide added)
+    ...Array.from({ length: 16 }, (_, i) => `${S}/guides/g${i}`), // 16 since 2026-12-22 (New York RN endorsement guide added)
     ...Array.from({ length: 6 }, (_, i) => `${S}/registered-nurse/a${i}-to-b`), // 6 since 2026-10-22 (IL->GA withdrawn)
     ...states.map((s) => `${S}/hvac-technician/${s}`),
     ...states.map((s) => `${S}/plumber/${s}`),
     ...Array.from({ length: 8 }, (_, i) => `${S}/electrician/e${i}`),
   ];
-  assertEqual(base.length, 63, "fixture mirrors the real sitemap (63 since the California RN endorsement guide was added, 2026-12-09)");
+  assertEqual(base.length, 64, "fixture mirrors the real sitemap (64 since the New York RN endorsement guide was added, 2026-12-22)");
   assertEqual(checkSitemapFloor(base).join("; "), "", "the real post-consolidation shape passes");
   const without = (re: RegExp) => { const i = base.findIndex((u) => re.test(u)); return base.filter((_, j) => j !== i); };
-  assert(checkSitemapFloor(without(/\/guides\//)).some((p: string) => p.includes("guide URLs")), "14 guide pages must fail");
+  assert(checkSitemapFloor(without(/\/guides\//)).some((p: string) => p.includes("guide URLs")), "15 guide pages must fail");
   assert(checkSitemapFloor(without(/\/transfer\//)).some((p: string) => p.includes("/transfer URLs")), "5 /transfer pages must fail");
   assert(checkSitemapFloor(without(/registered-nurse/)).some((p: string) => p.includes("knowledgeBaseTransfer")), "5 RN pages must fail");
   assert(checkSitemapFloor(without(/\/hvac-technician\//)).some((p: string) => p.includes("/hvac-technician/")), "3 HVAC summary pages must fail");
   assert(checkSitemapFloor(without(/\/plumber\//)).some((p: string) => p.includes("/plumber/")), "3 plumber summary pages must fail");
   assert(checkSitemapFloor(base.filter((u) => !/\/electrician\//.test(u))).some((p: string) => p.includes('"singleStateProfession" is empty')), "no electrician pages must fail");
-  assert(checkSitemapFloor(base.slice(0, 60)).some((p: string) => p.includes("floor 61")), "60 URLs must fail the total");
+  assert(checkSitemapFloor(base.slice(0, 61)).some((p: string) => p.includes("floor 62")), "61 URLs must fail the total");
 });
 
 // 2026-10-22: trade summary pages can carry destination-level facts (data/trade-state-notes/), e.g. how TSBPE
@@ -6349,6 +6349,7 @@ const OFFICIAL_SOURCE_GUIDES = [
   "california-rn-license-by-endorsement",
   "journeyman-electrician-license-reciprocity", // 2026-12-15: rewritten as the 8-state comparison
   "texas-rn-license-by-endorsement", // 2026-12-17: upgraded with compact and residence rules
+  "new-york-rn-license-by-endorsement", // 2026-12-22: new NYSED endorsement guide
 ];
 
 await test("guides: week-1 guides link only to registered official sources and state a last-verified date", () => {
