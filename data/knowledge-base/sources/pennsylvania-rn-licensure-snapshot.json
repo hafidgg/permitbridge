@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-rn-licensure-snapshot",
+  "agencyName": "Pennsylvania State Board of Nursing",
+  "website": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/registered-nurses-licensure-snapshot",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's Registered Nurse Licensure Requirements Snapshot. Read directly 2026-12-24 (HTTP 200, HTML): single-state endorsement fees ($120, or $145 if the exam is still needed), work experience, endorsement and Act 41 conditions.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-rn-multistate-snapshot",
+  "agencyName": "Pennsylvania State Board of Nursing",
+  "website": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/registered-nurse-multistate-licensure-snapshot",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's Registered Nurse Multistate Licensure Requirements Snapshot. Read directly 2026-12-24 (HTTP 200, HTML): multistate requirements and fees ($180 by endorsement, $250 with examination, $105.00 to convert a Pennsylvania license).",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}
