@@ -394,6 +394,11 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
           <TrustMethodologySection />
         </div>
 
+        {/* State guides whose linkedFrom names this pair (lib/guides.ts); the general nursing guide is linked below. */}
+        {resolvedParams.profession === "registered-nurse" && (
+          <RelatedGuides pagePath={`/registered-nurse/${resolvedParams.transfer}`} className="mt-10" />
+        )}
+
         {/* Internal navigation */}
         <section className="mt-10">
           <h2 className="mb-4 text-lg font-bold">Explore Further</h2>
