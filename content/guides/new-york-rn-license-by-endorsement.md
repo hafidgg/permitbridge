@@ -164,6 +164,7 @@ The license requirements page gives the Nurse Unit's contact details as opunit4@
 - [California RN license by endorsement](/guides/california-rn-license-by-endorsement)
 - [Florida RN license: MOBILE endorsement vs. multi-state upgrade](/guides/florida-rn-endorsement-vs-multistate-upgrade)
 - [Illinois RN license by endorsement](/guides/illinois-rn-license-by-endorsement)
+- [Pennsylvania RN license by endorsement](/guides/pennsylvania-rn-license-by-endorsement)
 - [Texas RN license by endorsement](/guides/texas-rn-license-by-endorsement)
 - [Registered nurse license transfer from California to New York](/registered-nurse/california-to-new-york)
 - [Registered nurse license transfer from New York to California](/registered-nurse/new-york-to-california)

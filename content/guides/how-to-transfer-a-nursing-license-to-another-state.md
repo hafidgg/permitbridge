@@ -54,6 +54,8 @@ For the exact requirements between two states, including fees, forms and the off
 
 For the full New York process, including NYSED's coursework, Nursys and moral character rules, see our [New York RN license by endorsement guide](/guides/new-york-rn-license-by-endorsement).
 
+For Pennsylvania, including its multistate, 60-day and temporary permit rules, see our [Pennsylvania RN license by endorsement guide](/guides/pennsylvania-rn-license-by-endorsement).
+
 If your state pair isn't listed yet, go directly to your **destination** state's board of nursing. Its official rules always override any general guide, including this one.
 
 ## Sources

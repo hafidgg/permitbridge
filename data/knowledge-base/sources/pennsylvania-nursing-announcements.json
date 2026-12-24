@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-nursing-announcements",
+  "agencyName": "Pennsylvania State Board of Nursing",
+  "website": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/announcements",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's announcements page. Read directly 2026-12-24 (HTTP 200, HTML): fingerprint-based FBI background check through IdentoGO and the state record check for multistate applicants.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}

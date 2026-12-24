@@ -213,6 +213,18 @@ export function getAllGuides(): GuideSummary[] {
       linkedFrom: ["/profession/nurse", "/state/new-york", "/registered-nurse/california-to-new-york", "/registered-nurse/new-york-to-california"],
     },
     {
+      slug: "pennsylvania-rn-license-by-endorsement",
+      title: "Pennsylvania RN License by Endorsement: Steps and Fees",
+      description:
+        "How to get a Pennsylvania RN license by endorsement: who can apply, what to send, fees, FBI fingerprints, child abuse training and the 60-day rule for movers.",
+      category: "State Guide",
+      publishedAt: "2026-12-24",
+      updatedAt: "2026-12-24",
+      readingMinutes: 12,
+      searchKeywords: ["nurse", "registered nurse", "RN", "Pennsylvania", "State Board of Nursing", "PALS", "endorsement", "Nurse Licensure Compact", "NLC", "Nursys", "IdentoGO", "temporary practice permit", "Act 31", "Act 41"],
+      linkedFrom: ["/profession/nurse"],
+    },
+    {
       slug: "plumbing-license-reciprocity-by-state",
       title: "Plumbing License Reciprocity by State: CA, TX, FL, OH",
       description:
