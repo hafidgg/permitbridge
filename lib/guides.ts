@@ -142,7 +142,7 @@ export function getAllGuides(): GuideSummary[] {
       updatedAt: "2026-12-17",
       readingMinutes: 10,
       searchKeywords: ["nurse", "registered nurse", "RN", "Texas", "BON", "endorsement", "NJE", "Nursys", "compact", "multistate", "fingerprints", "temporary license"],
-      linkedFrom: ["/profession/nurse", "/state/texas"],
+      linkedFrom: ["/profession/nurse", "/state/texas", "/registered-nurse/texas-to-california", "/registered-nurse/texas-to-florida"],
     },
     {
       slug: "florida-rn-endorsement-vs-multistate-upgrade",
@@ -154,7 +154,7 @@ export function getAllGuides(): GuideSummary[] {
       updatedAt: "2026-11-20",
       readingMinutes: 4,
       searchKeywords: ["nurse", "registered nurse", "RN", "Florida", "endorsement", "MOBILE", "multistate", "compact"],
-      linkedFrom: ["/profession/nurse", "/registered-nurse/california-to-florida"],
+      linkedFrom: ["/profession/nurse", "/registered-nurse/california-to-florida", "/registered-nurse/texas-to-florida"],
     },
     {
       slug: "iowa-electrical-license-out-of-state",
@@ -192,7 +192,13 @@ export function getAllGuides(): GuideSummary[] {
       updatedAt: "2026-12-09",
       readingMinutes: 5,
       searchKeywords: ["nurse", "registered nurse", "RN", "California", "BRN", "endorsement", "temporary license", "Nursys", "1410.5"],
-      linkedFrom: ["/profession/nurse", "/registered-nurse/texas-to-california", "/registered-nurse/new-york-to-california"],
+      linkedFrom: [
+        "/profession/nurse",
+        "/registered-nurse/texas-to-california",
+        "/registered-nurse/new-york-to-california",
+        "/registered-nurse/california-to-new-york",
+        "/registered-nurse/california-to-florida",
+      ],
     },
     {
       slug: "new-york-rn-license-by-endorsement",
@@ -204,7 +210,7 @@ export function getAllGuides(): GuideSummary[] {
       updatedAt: "2026-12-22",
       readingMinutes: 8,
       searchKeywords: ["nurse", "registered nurse", "RN", "New York", "NYSED", "Office of the Professions", "endorsement", "Nursys", "infection control", "child abuse reporting", "BSN in 10"],
-      linkedFrom: ["/profession/nurse", "/state/new-york"],
+      linkedFrom: ["/profession/nurse", "/state/new-york", "/registered-nurse/california-to-new-york", "/registered-nurse/new-york-to-california"],
     },
     {
       slug: "plumbing-license-reciprocity-by-state",

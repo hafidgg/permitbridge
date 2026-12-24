@@ -196,7 +196,7 @@ This is intentionally still JSON files, not a database, per the v1 scope — but
 - 100% static generation: every profession, state, and transfer page is pre-rendered at build time via `generateStaticParams()` — zero server compute per request.
 - No client JavaScript on any page except the interactive search box (`components/home/SearchBox.tsx`), which is a small, dependency-free client island.
 - `next/font` (Inter, self-hosted, `display: swap`) — no external font requests.
-- No layout-shifting ads or embeds in the v1 scope.
+- No layout-shifting ads or embeds in the v1 scope. The AdSense ownership meta tag (`google-adsense-account`, set in `app/(site)/layout.tsx`) is allowed; AdSense scripts are not. `scripts/check-built-output.ts` enforces both after every build.
 - Tailwind's JIT compiler ships only the CSS actually used.
 
 To validate Lighthouse scores locally after `npm run build && npm run start`, run Chrome DevTools → Lighthouse, or `npx lighthouse http://localhost:3000 --view`.

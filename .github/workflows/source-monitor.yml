@@ -68,6 +68,13 @@ jobs:
         run: npm run monitor -- --mode=live
         env:
           NODE_ENV: production
+          # nysed.gov does not send its intermediate certificate. This adds the
+          # public GlobalSign one to Node's trusted list, for this step only.
+          # Certificate verification stays fully on.
+          # Source: http://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt
+          # SHA-256: D1:60:E2:DE:4E:56:CB:10:B6:6C:1C:B0:AD:CB:79:CF:93:C7:8D:CD:9D:B3:0C:20:18:22:02:62:C0:40:63:F9
+          # Checked 2026-12-24, expires 2029-06-23. See docs/monitoring.md.
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/certs/globalsign-gcc-r46-ov-tls-ca-2025.pem
 
       - name: Validate data integrity
         run: npm run validate-data

@@ -22,9 +22,13 @@
  * lowercase a proper name mid-sentence (a state name, a CSLB code like
  * "c-36") or start a sentence in lowercase: both come from a title-case label
  * being lowercased into a template sentence.
+ *
+ * AdSense (see scripts/adsense-check.ts): the ownership meta tag is allowed and
+ * must be on every page exactly once; AdSense scripts are not allowed anywhere.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { adScriptProblem, ownershipTagProblem } from "./adsense-check";
 import { MIN_TRADE_SUMMARY_URLS } from "./sitemap-floor";
 
 const APP = path.join(process.cwd(), ".next", "server", "app");
@@ -172,6 +176,24 @@ for (const [group, files] of Object.entries(reportLinkGroups)) {
   }
 }
 
+// AdSense: no scripts in any built file, and the ownership meta tag exactly once on every HTML page.
+// Next's own bare error pages don't use app/(site)/layout.tsx, so they have no tag; they are still scanned for scripts.
+const SERVER = path.dirname(APP);
+const NEXT_ERROR_PAGES = new Set(["app/_not-found.html", "pages/404.html", "pages/500.html"]);
+let taggedPages = 0;
+for (const file of [APP, path.join(SERVER, "pages")].filter((d) => fs.existsSync(d)).flatMap(walk)) {
+  const rel = path.relative(SERVER, file).replace(/\\/g, "/");
+  const text = fs.readFileSync(file, "utf-8");
+  const script = adScriptProblem(text);
+  if (script) failures.push(`${rel}: ${script}`);
+  if (!file.endsWith(".html") || NEXT_ERROR_PAGES.has(rel)) continue;
+  const tag = ownershipTagProblem(text);
+  if (tag) failures.push(`${rel}: ${tag}`);
+  else taggedPages++;
+}
+if (taggedPages === 0) failures.push("AdSense ownership tag: no built HTML page found to check");
+console.log(`  AdSense: ${taggedPages} page(s) with exactly one ownership meta tag`);
+
 // Records with a priorLicenseLabel must render it, never a bare "Minimum years licensed: None".
 for (const prof of fs.readdirSync(path.join(process.cwd(), "data", "transfers"))) {
   for (const f of fs.readdirSync(path.join(process.cwd(), "data", "transfers", prof))) {
@@ -189,7 +211,7 @@ for (const prof of fs.readdirSync(path.join(process.cwd(), "data", "transfers"))
   }
 }
 
-console.log("Built-output check — unsourced generator data, leaked internal tokens, trade-page dates");
+console.log("Built-output check — unsourced generator data, leaked internal tokens, trade-page dates, AdSense");
 if (failures.length) {
   for (const f of failures.slice(0, 50)) console.error(`  ✖ ${f}`);
   console.error(`✖ ${failures.length} hit(s). Remove the render, don't edit the data to dodge the match.`);

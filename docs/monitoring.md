@@ -107,6 +107,26 @@ npx tsx scripts/monitoring/state-branch.ts restore gsc              # before scr
 
 `main` still decides which sources exist and how they are read; only the check history comes from the branch. Commit reviewed change records to `main` through a PR: the next run uses `main`'s version. Never merge `monitoring-data` into `main`.
 
+### Extra CA certificate for nysed.gov
+
+Since its 2026-11-03 renewal, `*.nysed.gov` sends its own certificate without the intermediate that signed it. Browsers and `curl` on Windows can recover from that; Node cannot, and the two New York sources fail with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`. The "Run monitoring cycle" step of `source-monitor.yml` therefore sets `NODE_EXTRA_CA_CERTS` to `certs/globalsign-gcc-r46-ov-tls-ca-2025.pem`. This adds one certificate to Node's trusted list for that step. Verification stays on, and no other step, workflow or build uses the file.
+
+| | |
+|---|---|
+| Certificate | GlobalSign GCC R46 OV TLS CA 2025, issued by GlobalSign Root R46 (already trusted by Node) |
+| Serial | `84435890836f67394182cb9c9a5dc99f` |
+| Source | <http://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt>, the AIA URL in the nysed.gov certificate |
+| SHA-256 (computed) | `D1:60:E2:DE:4E:56:CB:10:B6:6C:1C:B0:AD:CB:79:CF:93:C7:8D:CD:9D:B3:0C:20:18:22:02:62:C0:40:63:F9` |
+| Thumbprint published by GlobalSign (SHA-1) | `82f8d711875fa3b9cf9201abf6224fbac6712770` |
+| Checked | 2026-12-24, against [GlobalSign's OrganizationSSL intermediates page](https://support.globalsign.com/ca-certificates/intermediate-certificates/organizationssl-intermediate-certificates) |
+| Expires | 2029-06-23 00:00 UTC |
+
+GlobalSign publishes no SHA-256 fingerprint for this certificate. The SHA-256 above was computed from the download, whose bytes are identical to the certificate printed on GlobalSign's page.
+
+The current nysed.gov certificate expires on 2027-06-11. Its replacement may be signed by a different intermediate, and the New York sources would then fail again. In that case, repeat the check above with the new AIA URL and replace the file. To run the monitor locally with the same setup, set `NODE_EXTRA_CA_CERTS` to the file's path for that command only. Never turn verification off.
+
+If nysed.gov starts sending the full chain, remove the file, the workflow setting, the `.gitignore` exception and the related tests.
+
 ## Investigating a failed source
 
 ```bash
