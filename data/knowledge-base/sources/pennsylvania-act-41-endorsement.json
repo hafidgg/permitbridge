@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-act-41-endorsement",
+  "agencyName": "Pennsylvania Department of State",
+  "website": "https://www.pa.gov/agencies/dos/resources/professional-licensing-resources/act-41-2019",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The Department of State's Act 41 of 2019 page. Read directly 2026-12-24 (HTTP 200, HTML): case-by-case consideration when existing endorsement options do not provide a means of licensure.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}

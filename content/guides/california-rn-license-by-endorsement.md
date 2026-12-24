@@ -87,6 +87,7 @@ Confirm these with the BRN before you apply:
 - [Registered nurse license transfer from Texas to California](/registered-nurse/texas-to-california)
 - [Registered nurse license transfer from New York to California](/registered-nurse/new-york-to-california)
 - [New York RN license by endorsement](/guides/new-york-rn-license-by-endorsement)
+- [Pennsylvania RN license by endorsement](/guides/pennsylvania-rn-license-by-endorsement)
 - [How to transfer a nursing license to another state](/guides/how-to-transfer-a-nursing-license-to-another-state)
 - [How to request license verification](/guides/how-to-request-license-verification)
 - [Registered nurse licensing by state](/profession/nurse)

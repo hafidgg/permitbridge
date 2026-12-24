@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-nursing-tpp-extension-form",
+  "agencyName": "Pennsylvania State Board of Nursing",
+  "website": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/department-and-offices/bpoa/nursing/appl_for_tpp_extension_2019.pdf",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's Application for Extension of Temporary Practice Permit, Revised 06/2025. Read directly 2026-12-24 (HTTP 200, PDF): $85.00 extension fee and deadlines, and board contact details; it does not state the first permit's fee or length.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}

@@ -28,9 +28,10 @@
  * Corrected the same day: total floor 62 -> 60, the real count less the usual margin of 2 (still a raise from 58).
  * 2026-12-09: California RN endorsement guide added (63 URLs). Total floor 60 -> 61; guide floor 14 -> 15.
  * 2026-12-22: New York RN endorsement guide added (64 URLs). Total floor 61 -> 62; guide floor 15 -> 16.
+ * 2026-12-24: Pennsylvania RN endorsement guide added (65 URLs). Total floor 62 -> 63; guide floor 16 -> 17.
  */
 
-export const MIN_TOTAL_URLS = 62;
+export const MIN_TOTAL_URLS = 63;
 export const MIN_TRANSFER_URLS = 6;
 
 /** Per-group floors, at the real count. A group not listed here only has to be non-empty. */
@@ -43,7 +44,8 @@ export const MIN_GROUP_URLS: Readonly<Partial<Record<SitemapGroup, number>>> = {
   // 12 -> 14 on 2026-12-05: plumbing license reciprocity by state and Florida CILB Option C guides.
   // 14 -> 15 on 2026-12-09: California RN license by endorsement guide.
   // 15 -> 16 on 2026-12-22: New York RN license by endorsement guide.
-  guide: 16,
+  // 16 -> 17 on 2026-12-24: Pennsylvania RN license by endorsement guide.
+  guide: 17,
 };
 
 /** Trade summary pages per profession (/hvac-technician/{state}, /plumber/{state}), at the real count. */

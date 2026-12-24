@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-nursing-application-information",
+  "agencyName": "Pennsylvania State Board of Nursing",
+  "website": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/nursing/application-information",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's Nursing Application Forms and Information page. Read directly 2026-12-24 (HTTP 200, HTML): who the endorsement application is for, and the $30 Nursys verification cost.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.95,
+  "reliabilityRationale": "Official primary page from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}

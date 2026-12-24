@@ -1,0 +1,19 @@
+{
+  "id": "pennsylvania-nursing-fee-increase-notification",
+  "agencyName": "Pennsylvania State Board of Nursing",
+  "website": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/department-and-offices/bpoa/nursing/FEE-INCREASE-NOTIFICATION.pdf",
+  "jurisdiction": "pennsylvania",
+  "professionsCovered": [
+    "registered-nurse"
+  ],
+  "sourceType": "official-board",
+  "official": true,
+  "authorityLevel": "authoritative",
+  "authorityRationale": "The board's Fee Increase Notification. Read directly 2026-12-24 (HTTP 200, PDF): fees increased on July 27, 2019; the notification does not list the amounts.",
+  "specificity": "profession-specific",
+  "reliabilityScore": 0.9,
+  "reliabilityRationale": "Official primary document from the licensing authority, read directly on 2026-12-24.",
+  "lastCrawl": null,
+  "lastManualVerification": "2026-12-24",
+  "fieldsUsingThisSource": 0
+}
