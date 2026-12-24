@@ -10,6 +10,13 @@
  * Usage: npm test
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
+import https from "node:https";
+import os from "node:os";
+import tls from "node:tls";
+import { execFile, execFileSync } from "node:child_process";
+import type { AddressInfo } from "node:net";
+import { promisify } from "node:util";
 import { isTradeTransferPublishable } from "../../lib/knowledge-base/trade-transfer-gate";
 import { getAllGuides } from "../../lib/guides";
 import { tradeHubDescription } from "../../lib/trade-state-meta";
@@ -92,6 +99,38 @@ import { isProfessionStateFactsPublishable, CRITICAL_PROFESSION_STATE_FIELDS } f
 import { computeTrustReport } from "../../lib/knowledge-base/trust";
 import { verifiedField, unknownField } from "../../lib/knowledge-base/fields";
 import { computeFieldReconciliation, computeSourceReconciliation } from "../../lib/knowledge-base/reconciliation";
+
+/** A throwaway self-signed certificate for localhost, built in memory so that no private key is stored in the repo. */
+function selfSignedLocalhostCert(): { cert: string; key: string } {
+  const der = (tag: number, ...parts: Buffer[]) => {
+    const body = Buffer.concat(parts);
+    const len = body.length < 128 ? [body.length] : body.length < 256 ? [0x81, body.length] : [0x82, body.length >> 8, body.length & 255];
+    return Buffer.concat([Buffer.from([tag, ...len]), body]);
+  };
+  const hex = (s: string) => Buffer.from(s, "hex");
+  const utcTime = (ms: number) => der(0x17, Buffer.from(new Date(ms).toISOString().replace(/^..|[-:T]|\.\d+/g, "")));
+  const { publicKey, privateKey } = crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+  const ecdsaSha256 = der(0x30, hex("06082a8648ce3d040302"));
+  const name = der(0x30, der(0x31, der(0x30, hex("0603550403"), der(0x0c, Buffer.from("localhost")))));
+  const subjectAltName = der(0x30, hex("0603551d11"), der(0x04, der(0x30, der(0x82, Buffer.from("localhost")))));
+  const day = 86_400_000;
+  const tbs = der(
+    0x30,
+    hex("a003020102"), // version 3
+    hex("020101"), // serial 1
+    ecdsaSha256,
+    name,
+    der(0x30, utcTime(Date.now() - day), utcTime(Date.now() + day)),
+    name,
+    publicKey.export({ type: "spki", format: "der" }),
+    der(0xa3, der(0x30, subjectAltName)),
+  );
+  const cert = der(0x30, tbs, ecdsaSha256, der(0x03, Buffer.from([0]), crypto.sign("sha256", tbs, privateKey)));
+  return {
+    cert: `-----BEGIN CERTIFICATE-----\n${cert.toString("base64").replace(/.{64}/g, "$&\n")}\n-----END CERTIFICATE-----\n`,
+    key: privateKey.export({ type: "pkcs8", format: "pem" }) as string,
+  };
+}
 
 (async () => {
 
@@ -6404,6 +6443,60 @@ await test("report-error link: mailto to the contact address, page title in subj
   assert(/^Page: https:\/\/[^\s]+\/plumber\/texas\r\n/.test(body), `body must start with the page URL: ${JSON.stringify(body)}`);
   assert(body.includes(REPORT_ERROR_QUESTION), "body must contain the question");
   assertEqual(REPORT_ERROR_QUESTION, "What is wrong, and which official source says otherwise?", "question text");
+});
+
+// nysed.gov sends no intermediate certificate, so Source Monitor adds GlobalSign's public one (docs/monitoring.md).
+const NYSED_CA = "certs/globalsign-gcc-r46-ov-tls-ca-2025.pem";
+
+await test("[PERMANENT] nysed.gov CA file is exactly the pinned GlobalSign intermediate, signed by a root Node trusts", () => {
+  const pem = fs.readFileSync(path.join(process.cwd(), NYSED_CA), "utf-8");
+  assertEqual(pem.match(/-----BEGIN [^-]+-----/g), ["-----BEGIN CERTIFICATE-----"], "the file must hold one certificate and nothing else");
+  const cert = new crypto.X509Certificate(pem);
+  assertEqual(cert.fingerprint256, "D1:60:E2:DE:4E:56:CB:10:B6:6C:1C:B0:AD:CB:79:CF:93:C7:8D:CD:9D:B3:0C:20:18:22:02:62:C0:40:63:F9", "SHA-256 fingerprint");
+  const root = tls.rootCertificates.map((p) => new crypto.X509Certificate(p)).find((r) => r.subject === cert.issuer);
+  assert(cert.ca && !!root && cert.verify(root.publicKey), "must be a CA certificate signed by a root in Node's own list");
+});
+
+await test("[PERMANENT] the extra CA applies only to Source Monitor's fetch step, and nothing turns TLS verification off", () => {
+  const self = "scripts/knowledge-base/tests.ts";
+  const files = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { encoding: "utf-8", maxBuffer: 64 * 1024 * 1024 })
+    .split("\0")
+    .filter((f) => /\.(ts|tsx|js|mjs|cjs|json|jsonc|ya?ml|sh|toml)$|(^|\/)\.(npmrc|env[^/]*)$/.test(f) && f !== self && fs.existsSync(f));
+  assert(files.includes(".github/workflows/source-monitor.yml") && files.includes("lib/pipeline/fetcher.ts"), "the scan must cover the workflows and the fetcher");
+  const insecure = /NODE_TLS_REJECT_UNAUTHORIZED|rejectUnauthorized|checkServerIdentity|strict-?ssl|sslVerify|--insecure\b|\bcurl\b[^\n|]*\s-[a-zA-Z]*k\b/i;
+  const text = new Map(files.map((f) => [f, fs.readFileSync(f, "utf-8")]));
+  assertEqual(files.filter((f) => insecure.test(text.get(f)!)), [], "files that touch TLS verification");
+  assertEqual(files.filter((f) => /NODE_EXTRA_CA_CERTS|--use-(system|openssl)-ca/.test(text.get(f)!)), [".github/workflows/source-monitor.yml"], "files that change the trusted CAs");
+  const withCa = text.get(".github/workflows/source-monitor.yml")!.split(/^ {6}- name: /m).filter((s) => s.includes("NODE_EXTRA_CA_CERTS"));
+  assert(withCa.length === 1 && withCa[0]!.startsWith("Run monitoring cycle (live mode)"), "only the fetch step may set NODE_EXTRA_CA_CERTS");
+  assert(withCa[0]!.includes(`NODE_EXTRA_CA_CERTS: \${{ github.workspace }}/${NYSED_CA}`), "must point at the pinned file");
+});
+
+await test("[PERMANENT] with the extra CA loaded, a certificate from an unknown issuer is still rejected", async () => {
+  const { cert, key } = selfSignedLocalhostCert();
+  const server = https.createServer({ cert, key }, (_req, res) => res.end("ok"));
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "permitbridge-tls-"));
+  try {
+    const url = `https://localhost:${(server.address() as AddressInfo).port}/`;
+    const ownCa = path.join(dir, "own-ca.pem");
+    fs.writeFileSync(ownCa, cert);
+    const script = "fetch(process.argv[1]).then((r) => console.log(r.status), (e) => console.log(e.cause?.code ?? String(e)))";
+    const fetchWithCa = async (ca: string) =>
+      (await promisify(execFile)(process.execPath, ["-e", script, url], { env: { ...process.env, NODE_EXTRA_CA_CERTS: ca }, timeout: 30_000 })).stdout.trim();
+    const [pinned, control, fetcher] = await Promise.all([
+      fetchWithCa(path.join(process.cwd(), NYSED_CA)),
+      fetchWithCa(ownCa),
+      fetchSource({ id: "synthetic-untrusted-tls", url }, "live"),
+    ]);
+    assertEqual(control, "200", "control: the server must answer when its own certificate is trusted");
+    assertEqual(pinned, "DEPTH_ZERO_SELF_SIGNED_CERT", "the pinned CA must not make an unknown issuer acceptable");
+    assertEqual(fetcher.status, "error", "the monitor's own fetcher must reject the certificate");
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 console.log(`Results: ${passed} passed, ${failed} failed (${passed + failed} total)`);
