@@ -16,6 +16,8 @@
 # misc
 .DS_Store
 *.pem
+# Public CA certificate for Source Monitor, see docs/monitoring.md
+!/certs/globalsign-gcc-r46-ov-tls-ca-2025.pem
 
 # debug
 npm-debug.log*
