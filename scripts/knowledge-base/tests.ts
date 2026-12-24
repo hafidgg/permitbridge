@@ -23,6 +23,7 @@ import { tradeHubDescription } from "../../lib/trade-state-meta";
 import { transferMetaDescription } from "../../lib/transfer-meta";
 import { RN_PAIR_META } from "../../lib/rn-pair-meta";
 import path from "node:path";
+import { adScriptProblem, ownershipTagProblem } from "../adsense-check";
 import type { ProfessionStateFacts, SourceRecord, VerifiedField } from "../../types/knowledge-base";
 import { loadAllSources, recomputeSourceUsage } from "../../lib/knowledge-base/sources";
 import { checkCanMarkVerified, detectConflict, isDisallowedReviewerName } from "../../lib/knowledge-base/policy";
@@ -6443,6 +6444,20 @@ await test("report-error link: mailto to the contact address, page title in subj
   assert(/^Page: https:\/\/[^\s]+\/plumber\/texas\r\n/.test(body), `body must start with the page URL: ${JSON.stringify(body)}`);
   assert(body.includes(REPORT_ERROR_QUESTION), "body must contain the question");
   assertEqual(REPORT_ERROR_QUESTION, "What is wrong, and which official source says otherwise?", "question text");
+});
+
+await test("[PERMANENT] AdSense: the ownership meta tag is required exactly once, scripts are rejected", () => {
+  const tag = `<meta name="google-adsense-account" content="ca-pub-8931032812638210"/>`;
+  const page = (head: string) => `<html><head><title>x</title>${head}</head><body>x</body></html>`;
+  assertEqual(ownershipTagProblem(page(tag)), null, "one correct tag passes");
+  assertEqual(adScriptProblem(page(tag)), null, "the tag is not a script");
+  assert(ownershipTagProblem(page(""))?.includes("found 0") === true, "a missing tag must fail");
+  assert(ownershipTagProblem(page(tag + tag))?.includes("found 2") === true, "a duplicate tag must fail");
+  assert(ownershipTagProblem(page(tag.replace("8931032812638210", "0000000000000000")))?.includes("wrong AdSense publisher ID") === true, "another publisher ID must fail");
+  assert(adScriptProblem(page(`<script async src="https://pagead2.googlesyndication.com/pagead/js/x.js"></script>`)) !== null, "the AdSense host must fail");
+  assert(adScriptProblem(page(`<ins class="adsbygoogle"></ins>`)) !== null, "an ad slot must fail");
+  const check = fs.readFileSync(path.join(process.cwd(), "scripts", "check-built-output.ts"), "utf-8");
+  assert(check.includes("adScriptProblem(text)") && check.includes("ownershipTagProblem(text)"), "the post-build check must apply both rules");
 });
 
 // nysed.gov sends no intermediate certificate, so Source Monitor adds GlobalSign's public one (docs/monitoring.md).
