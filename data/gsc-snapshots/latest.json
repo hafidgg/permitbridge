@@ -1,90 +1,84 @@
 {
-  "generatedAt": "2026-12-20T15:54:13.234Z",
+  "generatedAt": "2026-12-27T17:09:23.351Z",
   "siteUrl": "sc-domain:www.getpermitbridge.com",
   "totals": {
-    "clicks": 74,
-    "impressions": 7753,
-    "ctr": 0.009544692377144332,
-    "averagePosition": 26.356765123178125
+    "clicks": 63,
+    "impressions": 6812,
+    "ctr": 0.009248385202583675,
+    "averagePosition": 28.955666470933647
   },
   "topPages": [
     {
       "page": "https://www.getpermitbridge.com/guides/illinois-rn-license-by-endorsement",
-      "clicks": 13,
-      "impressions": 973,
-      "position": 14.279547790339157
+      "clicks": 11,
+      "impressions": 808,
+      "position": 16.07549504950495
     },
     {
       "page": "https://www.getpermitbridge.com/guides/florida-rn-endorsement-vs-multistate-upgrade",
-      "clicks": 12,
-      "impressions": 862,
-      "position": 10.382830626450117
+      "clicks": 9,
+      "impressions": 647,
+      "position": 12.391035548686244
     },
     {
       "page": "https://www.getpermitbridge.com/hvac-technician/florida",
-      "clicks": 9,
-      "impressions": 283,
-      "position": 20.593639575971732
+      "clicks": 7,
+      "impressions": 231,
+      "position": 19.515151515151516
     },
     {
       "page": "https://www.getpermitbridge.com/guides/hvac-license-reciprocity-by-state",
-      "clicks": 5,
-      "impressions": 200,
-      "position": 15.325
+      "clicks": 4,
+      "impressions": 173,
+      "position": 16.09826589595376
     },
     {
       "page": "https://www.getpermitbridge.com/guides/ohio-ocilb-reciprocity-agreements",
-      "clicks": 4,
-      "impressions": 181,
-      "position": 15.939226519337016
+      "clicks": 3,
+      "impressions": 136,
+      "position": 19.139705882352942
     },
     {
       "page": "https://www.getpermitbridge.com/registered-nurse/california-to-new-york",
-      "clicks": 4,
-      "impressions": 188,
-      "position": 8.409574468085108
-    },
-    {
-      "page": "https://www.getpermitbridge.com/guides/texas-rn-license-by-endorsement",
       "clicks": 3,
-      "impressions": 288,
-      "position": 24.961805555555557
-    },
-    {
-      "page": "https://www.getpermitbridge.com/hvac-technician/ohio",
-      "clicks": 3,
-      "impressions": 111,
-      "position": 28.774774774774773
+      "impressions": 158,
+      "position": 7.772151898734177
     },
     {
       "page": "https://www.getpermitbridge.com/registered-nurse/texas-to-florida",
       "clicks": 3,
-      "impressions": 152,
-      "position": 7.282894736842105
+      "impressions": 143,
+      "position": 7.4825174825174825
     },
     {
-      "page": "https://www.getpermitbridge.com/transfer/plumber/california/texas",
-      "clicks": 3,
-      "impressions": 46,
-      "position": 6.043478260869565
+      "page": "https://www.getpermitbridge.com/guides/texas-rn-license-by-endorsement",
+      "clicks": 2,
+      "impressions": 243,
+      "position": 29.633744855967077
+    },
+    {
+      "page": "https://www.getpermitbridge.com/hvac-technician/ohio",
+      "clicks": 2,
+      "impressions": 90,
+      "position": 32.66666666666667
     },
     {
       "page": "https://www.getpermitbridge.com/plumber/florida",
       "clicks": 2,
-      "impressions": 235,
-      "position": 23.608510638297872
+      "impressions": 203,
+      "position": 20.679802955665025
     },
     {
       "page": "https://www.getpermitbridge.com/registered-nurse/new-york-to-california",
       "clicks": 2,
-      "impressions": 214,
-      "position": 5.266355140186916
+      "impressions": 182,
+      "position": 5.582417582417582
     },
     {
       "page": "https://www.getpermitbridge.com/transfer/contractor/california/florida",
       "clicks": 2,
-      "impressions": 65,
-      "position": 7.184615384615385
+      "impressions": 49,
+      "position": 7.551020408163265
     },
     {
       "page": "https://www.getpermitbridge.com/transfer/hvac-technician/texas/ohio",
@@ -93,93 +87,92 @@
       "position": 2.857142857142857
     },
     {
+      "page": "https://www.getpermitbridge.com/transfer/plumber/california/texas",
+      "clicks": 2,
+      "impressions": 40,
+      "position": 6.2
+    },
+    {
       "page": "https://www.getpermitbridge.com/",
       "clicks": 1,
       "impressions": 12,
-      "position": 7.083333333333333
+      "position": 7
     },
     {
       "page": "https://www.getpermitbridge.com/guides/florida-cilb-option-c-10-year-endorsement",
       "clicks": 1,
-      "impressions": 16,
-      "position": 21
+      "impressions": 20,
+      "position": 25.05
     },
     {
       "page": "https://www.getpermitbridge.com/guides/texas-plumbing-license-tsbpe",
       "clicks": 1,
-      "impressions": 317,
-      "position": 37.87697160883281
+      "impressions": 253,
+      "position": 39.21343873517787
     },
     {
       "page": "https://www.getpermitbridge.com/hvac-technician/texas",
       "clicks": 1,
-      "impressions": 195,
-      "position": 30.54871794871795
+      "impressions": 126,
+      "position": 31.666666666666668
     },
     {
       "page": "https://www.getpermitbridge.com/plumber/texas",
       "clicks": 1,
-      "impressions": 73,
-      "position": 6.63013698630137
+      "impressions": 65,
+      "position": 6.615384615384615
     },
     {
       "page": "https://www.getpermitbridge.com/profession/hvac-technician",
       "clicks": 1,
-      "impressions": 76,
-      "position": 26.236842105263158
+      "impressions": 67,
+      "position": 30.19402985074627
     },
     {
       "page": "https://www.getpermitbridge.com/registered-nurse/georgia-to-illinois",
       "clicks": 1,
-      "impressions": 32,
-      "position": 2.34375
+      "impressions": 29,
+      "position": 2.2758620689655173
+    },
+    {
+      "page": "https://www.getpermitbridge.com/registered-nurse/texas-to-california",
+      "clicks": 1,
+      "impressions": 136,
+      "position": 6
+    },
+    {
+      "page": "https://www.getpermitbridge.com/transfer/contractor/florida/california",
+      "clicks": 1,
+      "impressions": 28,
+      "position": 10.464285714285714
     },
     {
       "page": "https://www.getpermitbridge.com/about",
       "clicks": 0,
-      "impressions": 5,
-      "position": 3.4
+      "impressions": 6,
+      "position": 4.333333333333334
     },
     {
       "page": "https://www.getpermitbridge.com/contact",
       "clicks": 0,
-      "impressions": 5,
-      "position": 6.4
-    },
-    {
-      "page": "https://www.getpermitbridge.com/disclaimer",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 1
-    },
-    {
-      "page": "https://www.getpermitbridge.com/electrician/arkansas",
-      "clicks": 0,
-      "impressions": 38,
-      "position": 5.2894736842105265
+      "impressions": 6,
+      "position": 4.666666666666666
     }
   ],
   "topQueries": [
     {
-      "query": "florida board of nursing license by endorsement",
-      "page": "https://www.getpermitbridge.com/guides/florida-rn-endorsement-vs-multistate-upgrade",
-      "clicks": 1,
-      "impressions": 6,
-      "position": 15.166666666666666
-    },
-    {
       "query": "florida endorsement nursing license",
       "page": "https://www.getpermitbridge.com/guides/florida-rn-endorsement-vs-multistate-upgrade",
       "clicks": 1,
-      "impressions": 4,
-      "position": 25.5
+      "impressions": 3,
+      "position": 31
     },
     {
       "query": "illinois nursing license by endorsement",
       "page": "https://www.getpermitbridge.com/guides/illinois-rn-license-by-endorsement",
       "clicks": 1,
-      "impressions": 41,
-      "position": 9.609756097560975
+      "impressions": 35,
+      "position": 10.942857142857143
     },
     {
       "query": "tsbpe login",
@@ -234,8 +227,8 @@
       "query": "air conditioning contractor license santa maria ca",
       "page": "https://www.getpermitbridge.com/hvac-technician/california",
       "clicks": 0,
-      "impressions": 3,
-      "position": 62
+      "impressions": 2,
+      "position": 57
     },
     {
       "query": "air conditioning contractors license",
@@ -283,8 +276,8 @@
       "query": "apply for illinois nursing license",
       "page": "https://www.getpermitbridge.com/guides/illinois-rn-license-by-endorsement",
       "clicks": 0,
-      "impressions": 4,
-      "position": 25
+      "impressions": 3,
+      "position": 49.333333333333336
     },
     {
       "query": "apply for illinois nursing license by endorsement",
@@ -325,8 +318,8 @@
       "query": "apprentice plumbing license texas",
       "page": "https://www.getpermitbridge.com/guides/texas-plumbing-license-tsbpe",
       "clicks": 0,
-      "impressions": 5,
-      "position": 75.4
+      "impressions": 2,
+      "position": 80.5
     },
     {
       "query": "architecture license reciprocity",
@@ -353,8 +346,8 @@
       "query": "arizona electrical license reciprocity",
       "page": "https://www.getpermitbridge.com/profession/electrician",
       "clicks": 0,
-      "impressions": 11,
-      "position": 88.27272727272727
+      "impressions": 12,
+      "position": 88.83333333333333
     },
     {
       "query": "arkansas electrical license reciprocal states",
@@ -362,6 +355,13 @@
       "clicks": 0,
       "impressions": 1,
       "position": 73
+    },
+    {
+      "query": "arkansas electrical license reciprocity",
+      "page": "https://www.getpermitbridge.com/electrician/arkansas",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 8.5
     },
     {
       "query": "arkansas electrical license reciprocity",
@@ -378,11 +378,11 @@
       "position": 78.46153846153847
     },
     {
-      "query": "bon illinois",
-      "page": "https://www.getpermitbridge.com/guides/illinois-rn-license-by-endorsement",
+      "query": "arkansas journeyman electrical license reciprocity",
+      "page": "https://www.getpermitbridge.com/electrician/arkansas",
       "clicks": 0,
       "impressions": 1,
-      "position": 15
+      "position": 1
     },
     {
       "query": "brn",
@@ -390,6 +390,13 @@
       "clicks": 0,
       "impressions": 2,
       "position": 29.5
+    },
+    {
+      "query": "brn 50",
+      "page": "https://www.getpermitbridge.com/guides/california-rn-license-by-endorsement",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 57
     },
     {
       "query": "brn account",
@@ -413,11 +420,18 @@
       "position": 10.5
     },
     {
-      "query": "brn breeze",
+      "query": "brn apply",
       "page": "https://www.getpermitbridge.com/guides/california-rn-license-by-endorsement",
       "clicks": 0,
       "impressions": 1,
-      "position": 37
+      "position": 8
+    },
+    {
+      "query": "brn breeze",
+      "page": "https://www.getpermitbridge.com/guides/california-rn-license-by-endorsement",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 40.5
     },
     {
       "query": "brn full form",
@@ -465,8 +479,8 @@
       "query": "c 36 license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 15,
-      "position": 9.533333333333333
+      "impressions": 9,
+      "position": 6
     },
     {
       "query": "c 42 license",
@@ -479,15 +493,15 @@
       "query": "c-36 license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 3,
-      "position": 28.666666666666668
+      "impressions": 2,
+      "position": 35
     },
     {
       "query": "c-36 plumbing license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 9,
-      "position": 37.888888888888886
+      "impressions": 8,
+      "position": 40.375
     },
     {
       "query": "c34 license",
@@ -500,29 +514,29 @@
       "query": "c36 contractors license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 23,
-      "position": 24.91304347826087
+      "impressions": 19,
+      "position": 21.42105263157895
     },
     {
       "query": "c36 license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 22,
-      "position": 45.27272727272727
+      "impressions": 19,
+      "position": 42.63157894736842
     },
     {
       "query": "c36 plumbing license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 13,
-      "position": 39.92307692307692
+      "impressions": 8,
+      "position": 36.75
     },
     {
       "query": "c42 license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 2,
-      "position": 84.5
+      "impressions": 1,
+      "position": 85
     },
     {
       "query": "ca brn",
@@ -563,15 +577,15 @@
       "query": "california electrical license reciprocity",
       "page": "https://www.getpermitbridge.com/hvac-technician/california",
       "clicks": 0,
-      "impressions": 3,
-      "position": 70.33333333333333
+      "impressions": 2,
+      "position": 57.5
     },
     {
       "query": "california electrical license reciprocity",
       "page": "https://www.getpermitbridge.com/states",
       "clicks": 0,
-      "impressions": 5,
-      "position": 84.2
+      "impressions": 4,
+      "position": 89.75
     },
     {
       "query": "california endorsement",
@@ -605,8 +619,8 @@
       "query": "california hvac license",
       "page": "https://www.getpermitbridge.com/hvac-technician/california",
       "clicks": 0,
-      "impressions": 5,
-      "position": 41.4
+      "impressions": 4,
+      "position": 36.75
     },
     {
       "query": "california hvac license requirements",
@@ -626,8 +640,22 @@
       "query": "california lvn license by endorsement",
       "page": "https://www.getpermitbridge.com/guides/california-rn-license-by-endorsement",
       "clicks": 0,
+      "impressions": 2,
+      "position": 73.5
+    },
+    {
+      "query": "california nurse license by endorsement",
+      "page": "https://www.getpermitbridge.com/guides/california-rn-license-by-endorsement",
+      "clicks": 0,
       "impressions": 1,
-      "position": 68
+      "position": 86
+    },
+    {
+      "query": "california nursing license by endorsement",
+      "page": "https://www.getpermitbridge.com/guides/california-rn-license-by-endorsement",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 90
     },
     {
       "query": "california nursing license transfer",
@@ -637,46 +665,32 @@
       "position": 79
     },
     {
-      "query": "california plumbing certification",
-      "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 9
-    },
-    {
       "query": "california plumbing contractor license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 6,
-      "position": 42.5
+      "impressions": 3,
+      "position": 46.333333333333336
     },
     {
       "query": "california plumbing license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 77,
-      "position": 39.18181818181818
-    },
-    {
-      "query": "california plumbing license test",
-      "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 19
+      "impressions": 52,
+      "position": 37.84615384615385
     },
     {
       "query": "california refrigeration license",
       "page": "https://www.getpermitbridge.com/hvac-technician/california",
       "clicks": 0,
-      "impressions": 4,
-      "position": 48.5
+      "impressions": 2,
+      "position": 44.5
     },
     {
       "query": "california state plumbing license",
       "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
       "clicks": 0,
-      "impressions": 25,
-      "position": 57.44
+      "impressions": 18,
+      "position": 52.94444444444444
     },
     {
       "query": "can homeowners enroll hvac equipment installed by a different contractor?",
@@ -696,8 +710,8 @@
       "query": "can i use my california contractors license in arizona",
       "page": "https://www.getpermitbridge.com/profession/contractor",
       "clicks": 0,
-      "impressions": 3,
-      "position": 61.333333333333336
+      "impressions": 4,
+      "position": 66
     },
     {
       "query": "certified electrician in salt lake city ut",
@@ -705,13 +719,6 @@
       "clicks": 0,
       "impressions": 5,
       "position": 8.6
-    },
-    {
-      "query": "certified plumbing contractor",
-      "page": "https://www.getpermitbridge.com/guides/california-plumbing-license-c36",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 94
     },
     {
       "query": "chicago board of nursing license verification",
@@ -735,25 +742,18 @@
       "position": 51
     },
     {
-      "query": "colorado electrical license reciprocal states",
-      "page": "https://www.getpermitbridge.com/profession/electrician",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 61
-    },
-    {
       "query": "colorado electrical license reciprocity",
       "page": "https://www.getpermitbridge.com/guides/journeyman-electrician-license-reciprocity",
       "clicks": 0,
-      "impressions": 2,
-      "position": 85
+      "impressions": 3,
+      "position": 77.66666666666667
     },
     {
       "query": "colorado electrical license reciprocity",
       "page": "https://www.getpermitbridge.com/profession/electrician",
       "clicks": 0,
-      "impressions": 11,
-      "position": 65.9090909090909
+      "impressions": 13,
+      "position": 66.84615384615384
     },
     {
       "query": "colorado reciprocity electrical license",
@@ -771,31 +771,24 @@
     },
     {
       "query": "contractor license reciprocity",
-      "page": "https://www.getpermitbridge.com/guides",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 97
-    },
-    {
-      "query": "contractor license reciprocity",
       "page": "https://www.getpermitbridge.com/profession/contractor",
       "clicks": 0,
-      "impressions": 1,
-      "position": 94
+      "impressions": 2,
+      "position": 90.5
     },
     {
       "query": "contractor license reciprocity",
       "page": "https://www.getpermitbridge.com/states",
       "clicks": 0,
-      "impressions": 1,
-      "position": 78
+      "impressions": 2,
+      "position": 89
     },
     {
       "query": "contractor license reciprocity by state",
       "page": "https://www.getpermitbridge.com/guides",
       "clicks": 0,
-      "impressions": 3,
-      "position": 91.33333333333333
+      "impressions": 4,
+      "position": 91.5
     },
     {
       "query": "contractor license reciprocity by state",
@@ -808,15 +801,15 @@
       "query": "contractor license reciprocity by state",
       "page": "https://www.getpermitbridge.com/profession/contractor",
       "clicks": 0,
-      "impressions": 15,
-      "position": 78.8
+      "impressions": 16,
+      "position": 78.6875
     },
     {
       "query": "contractor license reciprocity by state",
       "page": "https://www.getpermitbridge.com/states",
       "clicks": 0,
-      "impressions": 9,
-      "position": 90.77777777777777
+      "impressions": 11,
+      "position": 89.81818181818181
     },
     {
       "query": "contractor reciprocity by state",
@@ -829,15 +822,15 @@
       "query": "contractor reciprocity by state",
       "page": "https://www.getpermitbridge.com/profession/contractor",
       "clicks": 0,
-      "impressions": 1,
-      "position": 88
+      "impressions": 2,
+      "position": 83.5
     },
     {
       "query": "contractor reciprocity by state",
       "page": "https://www.getpermitbridge.com/states",
       "clicks": 0,
-      "impressions": 1,
-      "position": 89
+      "impressions": 2,
+      "position": 88.5
     },
     {
       "query": "conveyancer license",
@@ -850,8 +843,8 @@
       "query": "credentialing nurses by state",
       "page": "https://www.getpermitbridge.com/profession/nurse",
       "clicks": 0,
-      "impressions": 4,
-      "position": 62.75
+      "impressions": 2,
+      "position": 73
     },
     {
       "query": "cslb c36",
@@ -859,6 +852,13 @@
       "clicks": 0,
       "impressions": 1,
       "position": 37
+    },
+    {
+      "query": "dc electrical license reciprocity",
+      "page": "https://www.getpermitbridge.com/profession/electrician",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 88
     }
   ]
 }
