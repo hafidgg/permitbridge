@@ -1,6 +1,20 @@
+## The C-36 (C36) Plumbing License at a Glance
+
+Each quote below is from a page of California's Contractors State License Board (CSLB). The Source column names the page and the section it comes from.
+
+| Item | What CSLB says | Source |
+|---|---|---|
+| Classification name | "C-36 - Plumbing Contractor" | [C-36 classification page](https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C36), page heading |
+| Education | "There is no educational requirement to apply for or act as the qualifier on a license." | [Sole owner page](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx), "Exam Preparation" |
+| Work experience | "four years within the last ten years" | [Sole owner page](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx), "License Qualifier" |
+| Exams | "After CSLB accepts the application, the qualifier will need to pass a trade exam and/or a business and law exam" | [Sole owner page](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx), "Required Exam(s)" |
+| Application fee | "Non-refundable application fee of $450 due as well as a 2.3% fee added by the credit card company when this form is submitted online." | [Sole owner page](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx), "Fees" |
+| Initial license fee, sole owner | "Initial license fee of $200 for a sole owner is due after the qualifier passes the exam(s)." | [Sole owner page](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx), "Fees" |
+| Also required before the license is issued | "Contractor bond." "Workers’ compensation insurance or exemption." "Asbestos open book exam." | [Sole owner page](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx), "Additional Requirements for License Issuance (After Exam(s) Passed)" |
+
 ## The C-36 Plumbing Contractor Classification
 
-In California, plumbing contractors are licensed by the Contractors State License Board (CSLB) under the C-36 Plumbing Contractor classification. CSLB's [C-36 classification page](https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C36) describes the trade this way: "A plumbing contractor provides a means for a supply of safe water, ample in volume and of suitable temperature for the purpose intended and the proper disposal of fluid waste from the premises in all structures and fixed works."
+CSLB's [C-36 classification page](https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C36) describes the trade this way: "A plumbing contractor provides a means for a supply of safe water, ample in volume and of suitable temperature for the purpose intended and the proper disposal of fluid waste from the premises in all structures and fixed works."
 
 The same page lists work the classification includes. Three examples from that list:
 
@@ -16,16 +30,16 @@ The same page states: "There is no educational requirement to apply for or act a
 
 ## Experience: Four Years Within the Last Ten
 
-According to the sole owner page, the qualifier must have "four years within the last ten years" of work experience "in the trade being applied for". The page lists the roles that count: journeyperson, foreperson, supervising employee, contractor and owner-builder.
+According to the sole owner page, the qualifier must have "four years within the last ten years" of work experience "in the trade being applied for". The page lists these roles: journeyperson, foreperson, supervising employee, contractor, owner-builder. CSLB's [Certification of Work Experience form](https://www.cslb.ca.gov/Resources/FormsAndApplications/CertificationOfWorkExperience.pdf) states: "The qualifying individual's work experience must have been completed at the level of journeyman, foreman, supervising employee, or contractor, as defined below". The form also defines "owner-builder".
 
-Two of the page's definitions matter most to plumbers:
+The sole owner page defines each role. Two of its definitions:
 
 - "Journeyperson: An experienced worker who is fully qualified, as opposed to a trainee, and who can perform the trade without supervision; or someone who has completed an apprenticeship program."
 - "Contractor: Someone with a current or previous contractor license, either in California or in another state."
 
-The owner-builder role is defined as "Someone who performs B-General Building classification work solely on their own property", so it relates to the B-General Building classification.
+The page defines an owner-builder as "Someone who performs B-General Building classification work solely on their own property".
 
-Experience is documented on a separate form. The sole owner page states: "A Certification of Work Experience form must be used to report and confirm the journey-level work experience requirement. This form must be submitted with the application and can be found on the CSLB website." The [Certification of Work Experience form](https://www.cslb.ca.gov/Resources/FormsAndApplications/CertificationOfWorkExperience.pdf) defines a contractor as "an individual who is currently a licensed California contractor, a former licensed California contractor, or an out-of-state licensed contractor."
+The sole owner page states: "A Certification of Work Experience form must be used to report and confirm the journey-level work experience requirement. This form must be submitted with the application and can be found on the CSLB website." The form defines a contractor as "an individual who is currently a licensed California contractor, a former licensed California contractor, or an out-of-state licensed contractor."
 
 ## Exams
 
@@ -36,23 +50,20 @@ The sole owner page describes the exams in this order:
 - "Information about scheduling the examination(s) will be mailed once the application is accepted by CSLB."
 - "Free exam study guides are available on CSLB's website"
 
-CSLB does not state the exam fee amounts on that page, because they are paid to the vendor.
-
-After the exams are passed, the page lists these "Additional Requirements for License Issuance":
+Under "Additional Requirements for License Issuance (After Exam(s) Passed)", the page lists these three items and the initial license fee:
 
 - "Contractor bond."
 - "Workers’ compensation insurance or exemption."
 - "Asbestos open book exam."
+- "Initial license fee of $200 for a sole owner. This fee may be reduced by 50% per our Military Assistance Program for approved status of military service."
 
 ## Fees for a Sole Owner
 
-The amounts below are the ones CSLB states for a **sole owner** license. Other entity types have different fees, so check CSLB's fee list for those.
+The amounts below are the ones CSLB states for a **sole owner** license. CSLB's [fee list](https://www.cslb.ca.gov/About_Us/Library/Fees.aspx) shows $350 for "Initial License Fee (Non-Sole Owner)"; check that list for other entity types.
 
-- **Application:** "Non-refundable application fee of $450 due as well as a 2.3% fee added by the credit card company when this form is submitted online." CSLB's [fee list](https://www.cslb.ca.gov/About_Us/Library/Fees.aspx) shows the same $450 for "Original Application (exam or waiver for one classification)".
+- **Application:** "Non-refundable application fee of $450 due as well as a 2.3% fee added by the credit card company when this form is submitted online." The fee list shows the same $450 for "Original Application (exam or waiver for one classification)".
 - **Initial license:** "Initial license fee of $200 for a sole owner is due after the qualifier passes the exam(s)." The page adds: "If approved for the military expedite and initial license fee reduction provision, these initial license fees will be reduced by 50%."
 - **Renewal:** "Renewal fee of $450 for a sole owner license will be due every two years after licensure."
-
-For comparison, the fee list shows "Initial License Fee (Non-Sole Owner)" at $350.
 
 ## Reciprocity: Which States, and On What Terms
 
@@ -63,13 +74,24 @@ CSLB's [Reciprocity Requirements page](https://www.cslb.ca.gov/Contractors/Appli
 3. "The contractor must submit to CSLB the Request for Verification of License form that is completed by the licensing entity under which they are already licensed."
 4. "The contractor must complete the Application for Original Contractor's License."
 
-The first requirement depends on CSLB's [Reciprocal Classifications List](https://www.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocal_Classifications_List.aspx). It explains how to read the list: "The column to the left includes the license class codes and category descriptions for each state. The column to the right lists the corresponding license classification for California." Its own example is: "For example, a C-7 Carpentry license in Arizona corresponds to a C-5 Framing and Rough Carpentry license in California."
+The first requirement depends on CSLB's [Reciprocal Classifications List](https://www.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocal_Classifications_List.aspx). It explains how to read the list: "The column to the left includes the license class codes and category descriptions for each state. The column to the right lists the corresponding license classification for California." Its own example is: "For example, a C-7 Carpentry license in Arizona corresponds to a C-5 Framing and Rough Carpentry license in California." The Reciprocal Classifications List page also states: "If an applicant is granted reciprocity, the CSLB may waive the trade portion of the exam, but retains the right to require the exam. The applicant will still be required to take the business law portion of CSLB's exam."
 
-On October 30, 2026, the rows mapping to C-36 that we found on that list were all under Arizona, for example Arizona's C-37 "Plumbing, Including Solar". The list's own introduction names the states differently from the Requirements page: "The following are the Reciprocal License Classifications for California and three other states: Arizona, Louisiana, Nevada, or North Carolina." Check the current list for your state and classification before you apply.
+On December 28, 2026, the rows mapping to C-36 that we found on that list were all under Arizona, for example Arizona's C-37 "Plumbing, Including Solar". The list's introduction says: "The following are the Reciprocal License Classifications for California and five other states: Arizona, Louisiana, Mississippi, Nevada, or North Carolina." Check the current list for your state and classification before you apply.
 
-CSLB has a second reciprocity route for contractors who have passed the NASCLA Commercial General Builders Examination. Its first requirement is: "The contractor is applying for the CSLB General Building classification." That route is for General Building, not C-36.
+The Reciprocity Requirements page has a second set of requirements, headed "Contractors, Regardless of State, Who Have Passed the NASCLA Commercial General Builders Examination". The first is: "The contractor is applying for the CSLB General Building classification."
 
-The page also covers the opposite direction: "If a California contractor wants to apply for reciprocity in another state, they must ask that state for its reciprocity form and have it forwarded to CSLB."
+The same page also covers the opposite direction: "If a California contractor wants to apply for reciprocity in another state, they must ask that state for its reciprocity form and have it forwarded to CSLB."
+
+## What the CSLB Pages Do Not Say
+
+We looked for these points in the six CSLB pages listed under Sources on December 28, 2026 and did not find them:
+
+- Whether an individual plumber who is not a contractor needs a license.
+- How long CSLB takes to process an application. The sole owner page has a menu link named "CSLB Processing Times", which leads to a separate page we did not use for this guide.
+- The amount of the exam fees.
+- The amount of the contractor bond.
+- The passing score or the number of questions on the exams.
+- Whether a city or county asks for anything in addition to the CSLB license.
 
 ## How to Use This Guide
 
@@ -99,11 +121,15 @@ The page also covers the opposite direction: "If a California contractor wants t
 
 ## Sources
 
-- CSLB, [C-36 Plumbing Contractor classification](https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C36)
-- CSLB, [Apply for a Sole Owner License](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx)
-- CSLB, [Certification of Work Experience (PDF)](https://www.cslb.ca.gov/Resources/FormsAndApplications/CertificationOfWorkExperience.pdf)
-- CSLB, [List of fees](https://www.cslb.ca.gov/About_Us/Library/Fees.aspx)
-- CSLB, [Reciprocity Requirements](https://www.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocity_Requirements.aspx)
-- CSLB, [Reciprocal Classifications List](https://www.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocal_Classifications_List.aspx)
+All are published by the Contractors State License Board (CSLB), State of California.
 
-Last verified: October 30, 2026.
+| Source | Used for | Read on |
+|---|---|---|
+| [C-36 Plumbing Contractor classification](https://www.cslb.ca.gov/about_us/library/licensing_classifications/Licensing_Classifications_Detail.aspx?Class=C36) | Classification name, definition and scope | December 28, 2026 |
+| [Apply for a Sole Owner License](https://www.cslb.ca.gov/Contractors/Applicants/Apply_for_a_Sole_Owner_License/default.aspx) | Application, qualifier, experience, exams, sole owner fees, issuance requirements | December 28, 2026 |
+| [Certification of Work Experience, rev. 12/2024 (PDF)](https://www.cslb.ca.gov/Resources/FormsAndApplications/CertificationOfWorkExperience.pdf) | Experience levels, definition of a contractor | December 28, 2026 |
+| [List of All CSLB Fees](https://www.cslb.ca.gov/About_Us/Library/Fees.aspx) | Application fee, non-sole owner initial license fee | December 28, 2026 |
+| [Reciprocity Requirements](https://www.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocity_Requirements.aspx) | Reciprocal states, requirements, NASCLA route | December 28, 2026 |
+| [Reciprocal Classifications List](https://www.cslb.ca.gov/Contractors/Applicants/Reciprocity/Reciprocal_Classifications_List.aspx) | State classes that correspond to C-36 | December 28, 2026 |
+
+Last researched or updated: December 28, 2026.
