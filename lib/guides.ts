@@ -43,13 +43,13 @@ export function getAllGuides(): GuideSummary[] {
       title: "California Plumbing License (C-36): Experience, Exams, Fees and Reciprocity",
       metaTitle: "California C-36 Plumbing License: Experience, Exams & Fees",
       description:
-        "CSLB C-36 plumbing contractor license: four years within the last ten, trade and business and law exams, $450 application fee and $200 sole owner initial fee.",
+        "CSLB C-36 plumbing contractor license: four years within the last ten, trade and/or business and law exams, $450 application fee, $200 sole owner initial fee.",
       category: "State Guide",
       publishedAt: "2026-10-30",
-      updatedAt: "2026-10-30",
-      readingMinutes: 5,
+      updatedAt: "2026-12-28",
+      readingMinutes: 7,
       searchKeywords: ["plumber", "plumbing", "California", "CSLB", "C-36", "contractor license", "reciprocity"],
-      linkedFrom: ["/profession/plumber", "/plumber/california"],
+      linkedFrom: ["/profession/plumber", "/plumber/california", "/state/california"],
     },
     {
       slug: "texas-plumbing-license-tsbpe",
