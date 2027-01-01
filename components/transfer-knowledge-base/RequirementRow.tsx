@@ -31,7 +31,7 @@ export function RequirementRow({
   additionalSources?: { url: string; title: string }[];
   valueFormatter?: (value: unknown) => string;
 }) {
-  // Unknown fields are listed once on the page ("Not published by the board: ..."), not as rows.
+  // Unknown fields are listed once on the page ("Not found on the board's pages: ..."), not as rows.
   if (field.value === "Unknown") return null;
   // No registered source, no row: the page lists it as not published instead.
   if (!source) return null;

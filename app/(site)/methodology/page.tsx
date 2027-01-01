@@ -35,7 +35,7 @@ export default function MethodologyPage() {
             it cites. When a board states a rule plainly on its own official page, we treat that as authoritative.
             A non-official (secondary) source appears only where it is labeled &quot;Secondary Source&quot;, and never
             supports a fee, an exam requirement, required years of experience or a processing time: if only a
-            secondary source states one of those, the page says the board does not publish it. A detail whose source
+            secondary source states one of those, the page says it was not found on the board&apos;s pages. A detail whose source
             we have not registered and checked is not shown at all.
           </p>
 
@@ -60,7 +60,7 @@ export default function MethodologyPage() {
           <h2>4. When a board does not publish something</h2>
           <p>
             Boards often leave things out, especially processing times. We do not fill those gaps with estimates
-            presented as fact. When a board does not publish a figure, the page says so, for example: &quot;
+            presented as fact. When we cannot find a figure on the board&apos;s pages, the page says so, for example: &quot;
             {PROCESSING_TIME_NOT_PUBLISHED}.&quot;
           </p>
           <p>

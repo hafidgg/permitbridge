@@ -45,7 +45,7 @@ function isPublished(field: VerifiedField<unknown>, boardOnly = false): boolean 
 type Row = { label: string; field: VerifiedField<unknown>; boardOnly?: boolean; usd?: boolean; note?: string };
 
 function FieldRow({ label, field, boardOnly, usd, note }: Row) {
-  // Unpublished fields are listed once per tier ("Not published by the board: ..."), not as rows.
+  // Unpublished fields are listed once per tier ("Not found on the board's pages: ..."), not as rows.
   if (!isPublished(field, boardOnly)) return null;
   const source = getSourceByUrl(field.sourceUrl!)!;
   const displayValue =
@@ -127,7 +127,7 @@ function TierSection({ tier, facts }: { tier: string; facts: ProfessionStateFact
           <FieldRow key={r.label} {...r} />
         ))}
       </div>
-      {unpublished.length > 0 && <p className="mt-3 text-sm text-muted-foreground">Not published by the board: {unpublished.join(", ")}.</p>}
+      {unpublished.length > 0 && <p className="mt-3 text-sm text-muted-foreground">Not found on the board's pages: {unpublished.join(", ")}.</p>}
       {heldLabels.length > 0 && (
         <p className="mt-2 text-sm text-muted-foreground">Not shown until we can re-check them against the board&apos;s own page: {heldLabels.join(", ")}.</p>
       )}
