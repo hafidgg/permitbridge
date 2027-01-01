@@ -29,7 +29,7 @@ const HOMEPAGE_FAQS = [
   {
     question: "How often is the data updated?",
     answer:
-      "Every profession and state page shows a “last updated” date. Each fact is checked against the official source it cites, and pages without a registered official source are not published.",
+      "Profession, state, guide and transfer pages show the date their information was last researched or updated. Each fact is checked against the official source it cites, and pages without a registered official source are not published.",
   },
   {
     question: "Which professions does PermitBridge cover?",

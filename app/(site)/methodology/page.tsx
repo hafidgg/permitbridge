@@ -7,11 +7,11 @@ import { formatDate, PROCESSING_TIME_NOT_PUBLISHED } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Methodology: How We Verify Licensing Rules",
-  description: `How ${SITE_NAME} researches and verifies license-transfer rules: official licensing board sources, a source link on every page, the date each page was last researched or updated, and what we show when a board does not publish something.`,
+  description: `How ${SITE_NAME} verifies license-transfer rules: official board sources, a source link and date on each page, and what we show when we cannot find something.`,
   path: "/methodology",
 });
 
-const LAST_UPDATED = "2026-11-20";
+const LAST_UPDATED = "2027-01-01";
 
 export default function MethodologyPage() {
   return (
@@ -41,8 +41,9 @@ export default function MethodologyPage() {
 
           <h2>2. Taken from the board&apos;s own wording</h2>
           <p>
-            Each rule is taken from the board&apos;s own published wording. Pages are researched by the site operator,{" "}
-            {OPERATOR_NAME}, from those official sources; this is research, not legal advice and not a legal review. A
+            Each rule is taken from the board&apos;s own published wording. Pages are researched and drafted by the site
+            operator, {OPERATOR_NAME}, with the help of AI tools, including Claude, from those official sources, and he
+            reviews and publishes every page; this is research, not legal advice and not a legal review. A
             page is published only when its key requirements are tied to a registered, authoritative source from the
             right state. A value that cannot be confirmed in its official source is left off the page. Automated
             checks at build time block specific values known to have no official source, such as generic transfer-time
@@ -57,7 +58,7 @@ export default function MethodologyPage() {
             page always wins over ours.
           </p>
 
-          <h2>4. When a board does not publish something</h2>
+          <h2>4. When we cannot find something on the board&apos;s pages</h2>
           <p>
             Boards often leave things out, especially processing times. We do not fill those gaps with estimates
             presented as fact. When we cannot find a figure on the board&apos;s pages, the page says so, for example: &quot;

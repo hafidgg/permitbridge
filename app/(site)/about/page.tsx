@@ -23,7 +23,8 @@ export default function AboutPage() {
             electrician, HVAC, plumbing and contractor licenses).
           </p>
           <p>
-            It is written and maintained by {OPERATOR_NAME}, an independent researcher. {SITE_NAME} is not a law firm, a
+            It is written and maintained by {OPERATOR_NAME}, an independent researcher based in Morocco, who is not a
+            lawyer or a licensed professional in the United States. {SITE_NAME} is not a law firm, a
             licensing board, or a government agency, and it is not affiliated with any licensing authority mentioned on
             the site. No licensing board has reviewed or endorsed these pages.
           </p>
@@ -45,8 +46,12 @@ export default function AboutPage() {
               you can check each requirement yourself.
             </li>
             <li>
-              If I can&apos;t confirm a detail in an official source, I leave it off the page. When a board does not publish
-              something, such as a processing time, the page says so. When a question can only be answered by the board
+              I use AI tools, including Claude, to help research, organize and draft the pages. Transfer, state, profession
+              and guide pages link to the official sources they rely on, and I review and publish every page.
+            </li>
+            <li>
+              If I can&apos;t confirm a detail in an official source, I leave it off the page. When I cannot find
+              something on the board&apos;s pages, such as a processing time, the page says so. When a question can only be answered by the board
               itself, the page says it is pending an official answer instead of guessing.
             </li>
             <li>
@@ -65,7 +70,8 @@ export default function AboutPage() {
           </p>
           <h2>Corrections</h2>
           <p>
-            Guide, transfer and state pages have a &quot;Report an error on this page&quot; link next to their date. It opens
+            Guide pages, transfer pages, and the electrician, plumber and HVAC state pages have a &quot;Report an error on
+            this page&quot; link next to their date. It opens
             an email to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (also listed on the{" "}
             <Link href="/contact">Contact</Link> page) with the page address filled in. Tell me what is wrong and, if you
             have it, which official source says otherwise. I re-check the rule against the board and update the page and
