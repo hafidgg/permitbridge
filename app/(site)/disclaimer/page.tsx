@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/disclaimer",
 });
 
-const LAST_UPDATED = "2026-10-23";
+const LAST_UPDATED = "2027-01-01";
 
 export default function DisclaimerPage() {
   return (
@@ -43,22 +43,23 @@ export default function DisclaimerPage() {
 
           <h2>No Guarantee of Accuracy</h2>
           <p>
-            While we make a good-faith effort to keep every page accurate and current, and display a "last updated"
-            date on each page, we make no warranty, express or implied, regarding the completeness or accuracy of
-            any information on the Site.
+            Guide, transfer, state and profession pages show the date their information was last researched or
+            updated. While we make a good-faith effort to keep every page accurate and current, we make no warranty,
+            express or implied, regarding the completeness or accuracy of any information on the Site.
           </p>
 
           <h2>Official Sources</h2>
           <p>
-            Wherever possible, each page links to the official licensing board source its requirements were taken
+            Transfer, state, profession and guide pages link to the official source each requirement was taken
             from. Use that link to confirm the current rule; if the board&apos;s page and ours disagree, the board is
             right. See our <Link href="/methodology">methodology</Link> for how rules are sourced and checked.
           </p>
 
           <h2>Advertising</h2>
           <p>
-            The Site may display advertising. Advertising does not influence our licensing information or scoring.
-            See our <Link href="/privacy">Privacy Policy</Link> for how advertising cookies are used.
+            The Site does not currently show advertising. If advertising is added in the future, it will be clearly
+            labeled and will not influence what is published or how a board&apos;s requirements are described.
+            See our <Link href="/privacy">Privacy Policy</Link> for how advertising cookies would be used.
           </p>
 
           <h2>Contact</h2>

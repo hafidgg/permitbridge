@@ -110,6 +110,8 @@ export function articleJsonLd(args: {
   path: string;
   publishedAt: string;
   updatedAt: string;
+  /** Set only where the page shows a byline; otherwise the organization is the author. */
+  authorName?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -119,7 +121,7 @@ export function articleJsonLd(args: {
     url: `${SITE_URL}${args.path}`,
     datePublished: args.publishedAt,
     dateModified: args.updatedAt,
-    author: { "@type": "Organization", name: SITE_NAME },
+    author: args.authorName ? { "@type": "Person", name: args.authorName } : { "@type": "Organization", name: SITE_NAME },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
