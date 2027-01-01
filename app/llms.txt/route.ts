@@ -47,7 +47,7 @@ export async function GET() {
     "## Key facts",
     "",
     `- Covers ${professions.length} professions across ${states.length} US states, expanding over time.`,
-    "- Every factual claim on a page is either backed by a cited official source (visible on the page, with a direct link) or explicitly marked as an estimate pending verification — PermitBridge does not present unsourced figures as confirmed fact.",
+    "- Every factual claim on a page is backed by a cited official source (visible on the page, with a direct link). A value that cannot be confirmed in its official source is left off the page, and when we cannot find something on the board's pages, the page says so.",
     "- The most rigorously sourced content — taken from official state licensing board pages, with field-level citations — covers Registered Nurse (RN) license transfers and electrician license reciprocity by state.",
     "",
     "## Professions covered",

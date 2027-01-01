@@ -41,6 +41,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
           path: `/guides/${guide.slug}`,
           publishedAt: guide.publishedAt,
           updatedAt: guide.updatedAt,
+          authorName: OPERATOR_NAME,
         })}
       />
 
