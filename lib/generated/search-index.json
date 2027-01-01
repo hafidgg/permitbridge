@@ -132,7 +132,7 @@
   {
     "type": "transfer",
     "title": "Contractor: California → Florida",
-    "description": "Certification by Endorsement — 10-Year Licensure History (Option C). No exam required. Processing time not published by the board.",
+    "description": "Certification by Endorsement — 10-Year Licensure History (Option C). No exam required. Processing time not found on the board's pages.",
     "url": "/transfer/contractor/california/florida",
     "keywords": [
       "General Contractor License",
@@ -146,7 +146,7 @@
   {
     "type": "transfer",
     "title": "Contractor: Florida → California",
-    "description": "NASCLA Exam-Based Waiver (Conditional). Exam required. Processing time not published by the board.",
+    "description": "NASCLA Exam-Based Waiver (Conditional). Exam required. Processing time not found on the board's pages.",
     "url": "/transfer/contractor/florida/california",
     "keywords": [
       "General Contractor License",
@@ -160,7 +160,7 @@
   {
     "type": "transfer",
     "title": "HVAC Technician: Florida → California",
-    "description": "Full New Application Required — No Reciprocity or Exam Waiver Available for C-20. Exam required. Processing time not published by the board.",
+    "description": "Full New Application Required — No Reciprocity or Exam Waiver Available for C-20. Exam required. Processing time not found on the board's pages.",
     "url": "/transfer/hvac-technician/florida/california",
     "keywords": [
       "HVAC Contractor License",
@@ -174,7 +174,7 @@
   {
     "type": "transfer",
     "title": "HVAC Technician: Florida → Texas",
-    "description": "Full Standard Application Required — No Reciprocity, No Abbreviated Out-of-State Path for This Classification. Exam required. Processing time not published by the board.",
+    "description": "Full Standard Application Required — No Reciprocity, No Abbreviated Out-of-State Path for This Classification. Exam required. Processing time not found on the board's pages.",
     "url": "/transfer/hvac-technician/florida/texas",
     "keywords": [
       "HVAC Contractor License",
@@ -188,7 +188,7 @@
   {
     "type": "transfer",
     "title": "Plumber: California → Texas",
-    "description": "No Direct Path — California's C-36 Is a Contractor License, but Texas Licenses Only Individual Plumbers. Exam required. Processing time not published by the board.",
+    "description": "No Direct Path — California's C-36 Is a Contractor License, but Texas Licenses Only Individual Plumbers. Exam required. Processing time not found on the board's pages.",
     "url": "/transfer/plumber/california/texas",
     "keywords": [
       "Plumber License",
@@ -202,7 +202,7 @@
   {
     "type": "transfer",
     "title": "Plumber: Florida → Texas",
-    "description": "No Direct Path — Florida's State Plumbing License Is a Contractor License, but Texas Licenses Only Individual Plumbers. Exam required. Processing time not published by the board.",
+    "description": "No Direct Path — Florida's State Plumbing License Is a Contractor License, but Texas Licenses Only Individual Plumbers. Exam required. Processing time not found on the board's pages.",
     "url": "/transfer/plumber/florida/texas",
     "keywords": [
       "Plumber License",

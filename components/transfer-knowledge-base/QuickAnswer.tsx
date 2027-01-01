@@ -1,6 +1,6 @@
 import { CheckCircle2, HelpCircle } from "lucide-react";
 import { formatUsd } from "@/lib/utils";
-import { MECHANISM_LABEL } from "@/lib/knowledge-base/transfer-rule-labels";
+import { MECHANISM_LABEL, stateDisplayName } from "@/lib/knowledge-base/transfer-rule-labels";
 import { getSourceByUrl } from "@/lib/knowledge-base/transfer-rule-data";
 import type { TransferRule } from "@/types/transfer-rule";
 import type { SourceRecord, VerifiedField } from "@/types/knowledge-base";
@@ -12,7 +12,7 @@ const REQUIREMENT_STATUS_TEXT: Record<string, string> = {
   conditional: "Depends — see conditions below",
 };
 
-const NOT_PUBLISHED = "Not published by the board";
+const NOT_PUBLISHED = "Not found on the board's pages";
 
 /** The field's source when it is a registered board source; a non-board (supplementary) or unregistered one doesn't count. */
 function boardSource(field: VerifiedField<unknown>): SourceRecord | undefined {
@@ -33,7 +33,7 @@ function fmt(value: unknown, formatter?: (v: unknown) => string): string {
  * Every statement here is read directly off the TransferRule object —
  * no prose is generated from imagination, per Step 3's explicit rule.
  * Each figure names the board source it comes from; one without a board
- * source reads "Not published by the board".
+ * source reads "Not found on the board's pages".
  */
 export function QuickAnswer({ rule }: { rule: TransferRule }) {
   const mechanism = rule.transferMechanism.value === "Unknown" ? "unknown" : (rule.transferMechanism.value as string);
@@ -52,9 +52,12 @@ export function QuickAnswer({ rule }: { rule: TransferRule }) {
     item("Is an exam required?", rule.examRequirement, (v) => fmt(v)),
     item(
       "Is a new application required?",
-      rule.transferMechanism,
-      () => (mechanism === "compact_privilege" ? "A simplified compact application, not a full endorsement application — see details below." : "Yes, a licensure application to the destination state's board."),
-      mechanismSource
+      mechanism === "compact_privilege" ? rule.compactStatus : rule.transferMechanism,
+      // Compact pairs: the registered sources say when a new license is needed, not which application to file.
+      () =>
+        mechanism === "compact_privilege"
+          ? `Yes, if you move and declare ${stateDisplayName(rule.destinationState)} your new primary state of residence. See Compact Status below for what the board's pages say about which application to file.`
+          : "Yes, a licensure application to the destination state's board."
     ),
     item("What does it cost?", rule.applicationFeeUsd, (v) => fmt(v, (n) => formatUsd(n as number))),
   ];

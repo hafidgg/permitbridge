@@ -1,7 +1,7 @@
 /**
  * Fields carrying a displayHold are never shown: the loader replaces their value with "Unknown" (so no page,
  * table, FAQ or JSON-LD can render it) and reports which fields were held, so pages can say "being re-checked"
- * instead of "not published by the board". The stored value stays in data/ as the research record.
+ * instead of "not found on the board's pages". The stored value stays in data/ as the research record.
  */
 import type { VerifiedField } from "@/types/knowledge-base";
 

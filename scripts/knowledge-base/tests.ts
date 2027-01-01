@@ -6033,7 +6033,7 @@ await test("[PERMANENT] board procedures cite registered in-state sources and re
 
 // 2026-10-22: a field whose registered source can't be re-read (the board's page blocks automated reads) carries a
 // displayHold. The loaders must turn it into "Unknown" so no page, table, FAQ or JSON-LD shows it, and list it in
-// heldFields so pages say "being re-checked" rather than "not published by the board". Stored values stay on disk.
+// heldFields so pages say "being re-checked" rather than "not found on the board's pages". Stored values stay on disk.
 // If this fails: fix the loader, don't drop the hold. Lift a hold only after re-reading the source's raw text.
 await test("[PERMANENT] displayHold fields are never shown and are reported as held, not as unpublished", () => {
   // illinois-to-georgia itself is withdrawn (410, 2026-10-22); apply the same helper the loader uses to its raw record.

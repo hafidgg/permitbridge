@@ -29,7 +29,7 @@ export function formatDayRange(range: [number, number]): string {
   return `${range[0]}–${range[1]} days`;
 }
 
-export const PROCESSING_TIME_NOT_PUBLISHED = "Processing time not published by the board";
+export const PROCESSING_TIME_NOT_PUBLISHED = "Processing time not found on the board's pages";
 
 /** Processing time for display — the day range only when the official source states it. */
 export function formatProcessingTime(rule: { estimatedProcessingDays: [number, number]; processingDaysSourced?: boolean }): string {

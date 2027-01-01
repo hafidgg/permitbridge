@@ -78,6 +78,8 @@ visibleForbidden.push(
     label: "claim removed as unsourced",
     re: /§\s?7065\.1|form 13A-1|\$25,000 (?:contractor'?s )?bond|some or all of the Texas requirements|unless TDLR waives|evaluated case by case|ORC 4740\.08|4796\.01 defines|Class A is unrestricted|about 10 business days|precondition to issuance of any class of individual electrical license/i,
   },
+  // 2027-01: no board page we read names a "simplified compact application", and we can only say a fact was not found, not that it is unpublished.
+  { label: "overclaim replaced 2027-01", re: /simplified compact application|not published by the board/i },
   // Research-process wording that belongs in notes, not on a page (file names, "this pass", "read here as", ...).
   {
     label: "research-process wording",
