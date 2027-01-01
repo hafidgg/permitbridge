@@ -29,7 +29,7 @@ export interface SourcedRoute {
   feeItemized?: boolean;
   /** The registered source that states feeUsd; the table links the fee to it. */
   feeSource?: SourceRecord;
-  exam: "Required" | "Not required" | "Depends on the license" | "Not published by the board" | "Being re-checked";
+  exam: "Required" | "Not required" | "Depends on the license" | "Not found on the board's pages" | "Being re-checked";
   board: SourceRecord | undefined;
 }
 
@@ -85,7 +85,7 @@ function rnRoutes(): SourcedRoute[] {
         feeUsd: fee.value !== "Unknown" && boardSourced(fee.sourceUrl) ? (fee.value as number) : null,
         feeHeld: held.has("applicationFeeUsd"),
         feeSource: fee.value !== "Unknown" && fee.sourceUrl ? getSourceByUrl(fee.sourceUrl) : undefined,
-        exam: held.has("examRequirement") ? "Being re-checked" : (examStatus && RN_EXAM[examStatus]) || "Not published by the board",
+        exam: held.has("examRequirement") ? "Being re-checked" : (examStatus && RN_EXAM[examStatus]) || "Not found on the board's pages",
         board: rule.transferMechanism.sourceUrl ? getSourceByUrl(rule.transferMechanism.sourceUrl) : undefined,
       },
     ];

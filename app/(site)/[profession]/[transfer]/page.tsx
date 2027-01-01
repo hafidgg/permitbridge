@@ -242,7 +242,7 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
   );
 
   // A processing time, fee, exam or experience figure cited only to a non-board
-  // site (or an unregistered one) is not shown: it counts as not published by the board.
+  // site (or an unregistered one) is not shown: it counts as not found on the board's pages.
   // Any field whose source isn't a registered SourceRecord is not shown either (2026-10-22: an unlabelled
   // third-party value reached CA->FL). A supplementary source may support other fields, always labelled.
   const isUnpublished = (key: (typeof ALL_TRANSFER_FIELD_KEYS)[number]): boolean => {
@@ -265,8 +265,14 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
   const otherTransfers = getAllPublicTransferRuleSlugs().filter((s) => s.transfer !== resolvedParams.transfer);
 
   const faqs = [
-    { question: `Can a Registered Nurse transfer a license from ${from} to ${to}?`, answer: `Yes, via ${MECHANISM_LABEL[mechanismValue] ?? "a state-specific process"}. See the full requirements below — some details are still pending official confirmation.` },
-    { question: `Is an exam required to transfer an RN license from ${from} to ${to}?`, answer: isUnpublished("examRequirement") ? "The board does not publish this." : (rule.examRequirement.value as any).status === "required" ? "Yes, an exam is required." : "No new exam is required." },
+    {
+      question: `Can a Registered Nurse transfer a license from ${from} to ${to}?`,
+      // Compact pairs (today only TX->FL): must agree with QuickAnswer and the record's compactStatus text.
+      answer: mechanismValue === "compact_privilege"
+        ? `Yes, but a new application is required if you move and declare ${to} your new primary state of residence. The ${board?.agencyName ?? "board"} pages we read do not name which application to file.`
+        : `Yes, via ${MECHANISM_LABEL[mechanismValue] ?? "a state-specific process"}. See the full requirements below — some details are still pending official confirmation.`,
+    },
+    { question: `Is an exam required to transfer an RN license from ${from} to ${to}?`, answer: isUnpublished("examRequirement") ? "Not found on the board's pages." : (rule.examRequirement.value as any).status === "required" ? "Yes, an exam is required." : "No new exam is required." },
   ];
 
   return (
@@ -375,7 +381,7 @@ export default async function TransferRulePage({ params }: { params: Promise<Pag
             ))}
           </div>
           {unpublishedLabels.length > 0 && (
-            <p className="mt-4 text-sm text-muted-foreground">Not published by the board: {unpublishedLabels.join(", ")}.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Not found on the board's pages: {unpublishedLabels.join(", ")}.</p>
           )}
           {heldLabels.length > 0 && (
             <p className="mt-2 text-sm text-muted-foreground">

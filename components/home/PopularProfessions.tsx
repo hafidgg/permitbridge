@@ -9,7 +9,7 @@ export function PopularProfessions({ professions }: { professions: ProfessionSum
       <div className="mb-8 flex items-end justify-between">
         <div>
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Popular Professions</h2>
-          <p className="mt-2 text-muted-foreground">Start with your license type to see every state's rules.</p>
+          <p className="mt-2 text-muted-foreground">Start with your license type to see the states we have researched.</p>
         </div>
         <Link href="/professions" className="text-sm font-medium text-primary hover:underline">
           View all professions →

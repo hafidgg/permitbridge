@@ -40,7 +40,7 @@ export function SourcedRoutesTable({ routes, showProfession = true }: { routes: 
                 ) : r.feeItemized ? (
                   "—"
                 ) : (
-                  "Not published by the board"
+                  "Not found on the board's pages"
                 )}
               </td>
               <td className="px-4 py-3">{r.exam}</td>
